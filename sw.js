@@ -1,5 +1,5 @@
-const CACHE_NAME = 'reciteplayer-v4';
-const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = 'reciteplayer-v5';
+const CORE_ASSETS = ['./', './index.html', './supabase-config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -17,6 +17,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (event.request.url.includes('supabase.co')) return;
   event.respondWith(
     fetch(event.request)
       .then((res) => {
