@@ -211,6 +211,14 @@
     </div>
   </header>
 
+  <!-- Draft Test Banner (shown when Admin clicks "Tester avant publication") -->
+  <div id="draftPreviewBanner" class="hidden sticky top-14 z-30 bg-amber-50/95 backdrop-blur-md border-b border-amber-200 px-4 py-2 flex items-center justify-between gap-2 text-xs">
+    <span class="font-bold text-amber-900 truncate">Mode Test (brouillon non publié)</span>
+    <button id="btnReturnToStudioFromDraft" type="button" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold shrink-0 transition active:scale-95">
+      Retour pour publier
+    </button>
+  </div>
+
   <!-- Left Side Bookmark Ribbon (20% larger, sharp left edge, rounded right tip, solid green) -->
   <button id="btnOpenLibrary" type="button" aria-label="Mes textes" title="Mes textes" class="fixed left-0 top-20 z-30 p-0 bg-transparent border-0 cursor-pointer bookmark-ribbon text-emerald-500 hover:text-emerald-600 transition-transform hover:translate-x-1 active:scale-95 focus:outline-none min-h-[44px] flex items-center">
     <svg class="w-[53px] h-[34px] block" viewBox="0 0 44 28" fill="none" aria-hidden="true">
@@ -756,9 +764,9 @@
             </svg>
           </button>
 
-          <button data-t-tab="security" type="button" title="Mot de passe" aria-label="Mot de passe" class="t-tab-btn w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:bg-slate-200/70 transition active:scale-95">
+          <button data-t-tab="security" type="button" title="Sécurité &amp; Audio" aria-label="Sécurité et Audio" class="t-tab-btn w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:bg-slate-200/70 transition active:scale-95">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/>
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
           </button>
         </nav>
@@ -856,11 +864,17 @@
                 <input id="tPackTitle" type="text" required placeholder="Titre du texte" class="px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                 <input id="tPackAuthor" type="text" placeholder="Auteur (optionnel)" class="px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
-              <div class="grid grid-cols-2 gap-2">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <select id="tPackLang" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold">
                   <option value="fr-FR">Français (fr-FR)</option>
                   <option value="ar-SA">Arabe RTL (ar-SA)</option>
                   <option value="en-US">Anglais (en-US)</option>
+                </select>
+                <select id="tPackKind" aria-label="Type de texte" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold">
+                  <option value="poem" selected>Type : Poésie / Récitation</option>
+                  <option value="story">Type : Histoire / Conte</option>
+                  <option value="dialogue">Type : Dialogue / Théâtre</option>
+                  <option value="prose_classic">Type : Texte classique / Lecture</option>
                 </select>
                 <input id="tPackLevel" type="text" placeholder="Niveau (ex: CM1)" class="px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
@@ -875,6 +889,15 @@
                 </select>
                 <select id="tPackVoice" aria-label="Voix" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold"></select>
               </div>
+
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200/80 space-y-1.5">
+                <div class="flex items-center justify-between text-xs">
+                  <label for="tPackDefaultSpeed" class="font-semibold text-slate-700">Vitesse par défaut de ce texte</label>
+                  <span id="tPackDefaultSpeedVal" class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold tabular-nums">1.00×</span>
+                </div>
+                <input id="tPackDefaultSpeed" type="range" min="0.75" max="2" step="0.05" value="1" class="w-full accent-indigo-600 cursor-pointer h-2 bg-slate-200 rounded-lg" />
+              </div>
+
               <textarea id="tPackText" rows="5" required placeholder="Collez le texte ici (vers par ligne ou paragraphe continu)..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
 
               <div id="tPackProgressWrap" class="hidden space-y-1.5">
@@ -892,9 +915,12 @@
                   <input id="tPackAutoAudio" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded" />
                   <span>Générer voix naturelle (Cloudflare)</span>
                 </label>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                   <button id="btnPreviewTts" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition">
                     Écouter extrait
+                  </button>
+                  <button id="btnTestPackPreview" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-bold transition">
+                    Tester avant publication
                   </button>
                   <button id="btnSubmitAddPack" type="submit" class="min-h-[38px] px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
                     Publier
@@ -929,11 +955,27 @@
                   <input id="qPackLevel" type="text" placeholder="ex: Coran" value="Coran" class="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white" />
                 </div>
               </div>
+
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200/80 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <label for="qPackDefaultSpeed" class="font-semibold text-slate-700">Vitesse par défaut de cette sourate</label>
+                  <span id="qPackDefaultSpeedVal" class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold tabular-nums">1.00×</span>
+                </div>
+                <input id="qPackDefaultSpeed" type="range" min="0.75" max="2" step="0.05" value="1" class="w-full accent-indigo-600 cursor-pointer h-2 bg-slate-200 rounded-lg" />
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer pt-1">
+                  <input id="qOptionalBasmalah" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded" />
+                  <span>Afficher Bismillah au début (optionnelle à la récitation)</span>
+                </label>
+              </div>
+
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <span class="text-[11px] text-slate-500">Texte arabe Uthmani + audio Tartil officiel (0 stockage Supabase)</span>
-                <div class="flex items-center gap-2">
+                <span class="text-[11px] text-slate-500">Texte Uthmani + Tartil officiel (0 stockage Supabase)</span>
+                <div class="flex flex-wrap items-center gap-2">
                   <button id="btnPreviewQuran" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition">
                     Écouter 1er verset
+                  </button>
+                  <button id="btnTestQuranPreview" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-bold transition">
+                    Tester avant publication
                   </button>
                   <button id="btnSubmitAddQuran" type="submit" class="min-h-[38px] px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
                     Charger &amp; Publier
@@ -1346,6 +1388,8 @@
       libraryLangFilter: 'all', // 'all' | 'fr' | 'ar' | 'en'
       student: null,
       bestScores: {},
+      packSpeeds: {},
+      draftBackupPack: null,
       teacherPin: null,
       teacherSettings: { default_qari: 'ar.husary', audio_retention_packs: 15 },
       sb: null
@@ -1602,7 +1646,7 @@
     function savePrefs() {
       try {
         localStorage.setItem('reciteplayer_prefs', JSON.stringify({
-          speed: state.speed,
+          packSpeeds: state.packSpeeds,
           voiceTone: state.voiceTone,
           pauseSeconds: state.pauseSeconds,
           hintMode: state.hintMode,
@@ -1622,9 +1666,8 @@
         const raw = localStorage.getItem('reciteplayer_prefs');
         if (!raw) return;
         const p = JSON.parse(raw);
-        if (typeof p.speed === 'number') {
-          state.speed = Math.min(2, Math.max(0.75, p.speed));
-          if (el.speedSlider) el.speedSlider.value = String(state.speed);
+        if (p.packSpeeds && typeof p.packSpeeds === 'object') {
+          state.packSpeeds = p.packSpeeds;
         }
         if (p.voiceTone) {
           state.voiceTone = p.voiceTone;
@@ -1826,7 +1869,7 @@
             }
             return;
           }
-          words.push({ display: tok, norm, segIdx, status: 'pending', hinted: false });
+          words.push({ display: tok, norm, segIdx, optional: Boolean(seg.optional), status: 'pending', hinted: false });
         });
       });
       return words;
@@ -2010,6 +2053,20 @@
       renderPackListInto(el.libraryList, closeLibrary, { langFilter: state.libraryLangFilter });
     }
 
+    function clampSpeed(val) {
+      const n = parseFloat(val);
+      return Number.isFinite(n) ? Math.min(2, Math.max(0.75, Math.round(n * 100) / 100)) : 1.0;
+    }
+
+    function getPackKey(pack) {
+      return (pack && (pack.id || pack.title)) || 'default';
+    }
+
+    function getPackDefaultSpeed(pack) {
+      const d = pack && pack.settings && Number(pack.settings.defaultSpeed);
+      return Number.isFinite(d) ? clampSpeed(d) : 1.0;
+    }
+
     function loadPack(pack) {
       stopAudio();
       stopRecitation(false);
@@ -2018,6 +2075,23 @@
       state.uiLang = detectUiLang(pack);
       state.voiceTone = getPackTone(pack);
       if (el.voiceToneSelect) el.voiceToneSelect.value = state.voiceTone;
+
+      const pKey = getPackKey(pack);
+      if (pack && pack._isDraftPreview) {
+        state.speed = getPackDefaultSpeed(pack);
+      } else {
+        state.speed = (state.packSpeeds && typeof state.packSpeeds[pKey] === 'number')
+          ? clampSpeed(state.packSpeeds[pKey])
+          : getPackDefaultSpeed(pack);
+      }
+      if (typeof updateQuickSpeedUI === 'function') updateQuickSpeedUI();
+      applyPlaybackRate(state.audioEl);
+
+      const draftBanner = document.getElementById('draftPreviewBanner');
+      if (draftBanner) {
+        draftBanner.classList.toggle('hidden', !(pack && pack._isDraftPreview));
+      }
+
       state.words = tokenizePack(pack);
       state.cursor = 0;
       state.hintsUsed = 0;
@@ -2080,7 +2154,11 @@
       pack.segments.forEach((seg, idx) => {
         const isActive = idx === state.activeSegmentIdx;
         const segEl = document.createElement(layout === 'prose' ? 'span' : 'p');
-        if (layout === 'prose') {
+        if (seg.optional) {
+          segEl.className = isActive
+            ? 'cursor-pointer rounded-xl px-3 py-1.5 text-center text-slate-600 text-base pb-2 mb-2 border-b border-slate-100 phrase-fluid-active transition'
+            : 'cursor-pointer rounded-xl px-3 py-1.5 text-center text-slate-500 text-base pb-2 mb-2 border-b border-slate-100 hover:bg-slate-50 transition';
+        } else if (layout === 'prose') {
           segEl.className = isActive
             ? 'cursor-pointer rounded-lg px-1.5 py-0.5 phrase-fluid-active font-medium transition'
             : 'cursor-pointer rounded px-0.5 hover:bg-slate-100/70 active:bg-slate-100 transition';
@@ -2193,6 +2271,10 @@
 
       const seg = pack.segments[idx];
       const audioSrc = getSegmentAudioSrc(seg);
+      if (seg.optional && !audioSrc && state.playingAll && idx + 1 < pack.segments.length) {
+        playSegment(idx + 1);
+        return;
+      }
       if (audioSrc) {
         state.audioEl.onended = null;
         state.audioEl.onerror = null;
@@ -2254,6 +2336,9 @@
           .filter((w) => w.segIdx === segIdx);
 
         const segHolder = document.createElement(layout === 'prose' ? 'span' : 'p');
+        if (seg.optional) {
+          segHolder.className = 'text-center text-base text-slate-500 pb-2 mb-2 border-b border-slate-100';
+        }
 
         segWords.forEach((w, wIdx) => {
           const chip = document.createElement('span');
@@ -2261,11 +2346,19 @@
           if (w.status === 'correct') {
             chip.className = 'text-emerald-700 font-semibold';
             chip.textContent = w.display;
+          } else if (w.status === 'skipped_ok') {
+            chip.className = 'text-slate-400 italic';
+            chip.textContent = w.display;
           } else if (w.status === 'hinted') {
             chip.className = 'bg-amber-100/80 text-amber-900 px-1 rounded font-semibold';
             chip.textContent = w.display;
           } else if (w.status === 'skipped') {
             chip.className = 'text-rose-600 line-through';
+            chip.textContent = w.display;
+          } else if (w.optional) {
+            chip.className = isCurrent
+              ? 'bg-slate-100 text-slate-700 border-b border-dashed border-slate-400 px-1 rounded'
+              : 'text-slate-500';
             chip.textContent = w.display;
           } else if (isCurrent && w.hinted) {
             chip.className = 'bg-amber-50 text-amber-950 font-bold border-b-2 border-amber-500 px-1 rounded';
@@ -2345,6 +2438,28 @@
           cursor++;
           advanced = true;
           continue;
+        }
+
+        // If standing on optional words (e.g., Basmalah at start of a Surah), allow jumping past them
+        if (curr.optional) {
+          let optEnd = cursor + 1;
+          while (optEnd < wordsArr.length && wordsArr[optEnd].optional) optEnd++;
+          if (optEnd < wordsArr.length) {
+            const targetOpt = wordsArr[optEnd];
+            const optTokLen = (merged && wordsMatch(merged, targetOpt.norm, lang, opts))
+              ? 2
+              : (wordsMatch(spoken, targetOpt.norm, lang, opts) ? 1 : 0);
+            if (optTokLen > 0) {
+              for (let s = cursor; s < optEnd; s++) wordsArr[s].status = 'skipped_ok';
+              targetOpt.status = targetOpt.hinted ? 'hinted' : 'correct';
+              matchedTargetNorms.push(targetOpt.norm);
+              consumedTokenCounts.push(optTokLen);
+              cursor = optEnd + 1;
+              if (optTokLen === 2) i++;
+              advanced = true;
+              continue;
+            }
+          }
         }
 
         let matchedAhead = false;
@@ -2448,9 +2563,38 @@
       }
     }
 
+    const hintBlobCache = new Map();
+
+    function getHintVoiceForPack(pack) {
+      const explicit = pack && (pack.voice || (pack.settings && pack.settings.voice));
+      if (explicit) return explicit;
+      const lang = ((pack && pack.language) || 'fr-FR').slice(0, 2).toLowerCase();
+      if (lang === 'ar') {
+        return getPackTone(pack) === 'tartil' ? 'ar-SA-HamedNeural' : 'ar-SA-ZariyahNeural';
+      }
+      if (lang === 'en') return 'en-US-AriaNeural';
+      return 'fr-FR-DeniseNeural';
+    }
+
     function triggerHint() {
       if (state.finished || state.cursor >= state.words.length) return;
-      const target = state.words[state.cursor];
+      let target = state.words[state.cursor];
+      if (target.optional) {
+        while (state.cursor < state.words.length && state.words[state.cursor].optional) {
+          if (state.words[state.cursor].status === 'pending') {
+            state.words[state.cursor].status = 'skipped_ok';
+          }
+          state.cursor++;
+        }
+        state.lastProgressTs = Date.now();
+        renderReciteBoard();
+        updateReciteCounters();
+        if (state.cursor >= state.words.length) {
+          finishAndGrade();
+        }
+        return;
+      }
+
       if (!target.hinted) {
         target.hinted = true;
         state.hintsUsed++;
@@ -2470,10 +2614,8 @@
         const wordMap = state.pack && state.pack.wordAudio;
         const clip = wordMap && (wordMap[target.norm] || wordMap[normalizeWord(cleanWord, lang)]);
 
-        if (!clip && !('speechSynthesis' in window)) return;
-
         state.isSpeakingHint = true;
-        state.ignoreUntilTs = Date.now() + 2600;
+        state.ignoreUntilTs = Date.now() + 3000;
         setReciteStatus('bg-amber-400', t().statusHint(cleanWord));
 
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -2492,14 +2634,11 @@
           }
         };
 
-        if (clip) {
-          state.hintAudioEl.src = clip;
-          state.hintAudioEl.playbackRate = Math.min(Math.max(state.speed || 1.0, 0.85), 1.05);
-          state.hintAudioEl.onended = resumeAfterHint;
-          state.hintAudioEl.onerror = resumeAfterHint;
-          state.hintAudioEl.play().catch(resumeAfterHint);
-          setTimeout(resumeAfterHint, 2400);
-        } else {
+        const fallbackToBrowserHint = () => {
+          if (!('speechSynthesis' in window)) {
+            resumeAfterHint();
+            return;
+          }
           const u = new SpeechSynthesisUtterance(cleanWord);
           u.lang = lang;
           u.rate = 0.92;
@@ -2508,6 +2647,47 @@
           u.onerror = resumeAfterHint;
           window.speechSynthesis.speak(u);
           setTimeout(resumeAfterHint, 2200);
+        };
+
+        const playHintClipUrl = (url) => {
+          state.hintAudioEl.src = url;
+          state.hintAudioEl.playbackRate = Math.min(Math.max(state.speed || 1.0, 0.85), 1.15);
+          state.hintAudioEl.onended = resumeAfterHint;
+          state.hintAudioEl.onerror = fallbackToBrowserHint;
+          state.hintAudioEl.play().catch(fallbackToBrowserHint);
+          setTimeout(resumeAfterHint, 2600);
+        };
+
+        if (clip) {
+          playHintClipUrl(clip);
+          return;
+        }
+
+        const voiceId = getHintVoiceForPack(state.pack);
+        const hintTone = getPackTone(state.pack) === 'story' ? 'story' : 'recitation';
+        const cacheKey = `${voiceId}::${hintTone}::${cleanWord}`;
+        if (hintBlobCache.has(cacheKey)) {
+          playHintClipUrl(hintBlobCache.get(cacheKey));
+          return;
+        }
+
+        if (typeof synthesizeSegmentMp3 === 'function' && location.protocol.startsWith('http')) {
+          synthesizeSegmentMp3(cleanWord, lang, hintTone, voiceId)
+            .then((blob) => {
+              if (!state.isListening && !state.isSpeakingHint) return;
+              const objUrl = URL.createObjectURL(blob);
+              if (hintBlobCache.size >= 60) {
+                const oldestKey = hintBlobCache.keys().next().value;
+                const oldUrl = hintBlobCache.get(oldestKey);
+                hintBlobCache.delete(oldestKey);
+                try { URL.revokeObjectURL(oldUrl); } catch (e) {}
+              }
+              hintBlobCache.set(cacheKey, objUrl);
+              playHintClipUrl(objUrl);
+            })
+            .catch(fallbackToBrowserHint);
+        } else {
+          fallbackToBrowserHint();
         }
       }
     }
@@ -2696,14 +2876,17 @@
       if ('vibrate' in navigator) { try { navigator.vibrate(15); } catch (e) {} }
 
       for (let i = state.cursor; i < state.words.length; i++) {
-        if (state.words[i].status === 'pending') state.words[i].status = 'skipped';
+        if (state.words[i].status === 'pending') {
+          state.words[i].status = state.words[i].optional ? 'skipped_ok' : 'skipped';
+        }
       }
       renderReciteBoard();
 
-      const total = state.words.length || 1;
-      const correctCount = state.words.filter((w) => w.status === 'correct').length;
-      const hintedCount = state.words.filter((w) => w.status === 'hinted').length;
-      const missedCount = state.words.filter((w) => w.status === 'skipped').length;
+      const gradedWords = state.words.filter((w) => !(w.optional && w.status !== 'correct'));
+      const total = gradedWords.length || 1;
+      const correctCount = gradedWords.filter((w) => w.status === 'correct').length;
+      const hintedCount = gradedWords.filter((w) => w.status === 'hinted').length;
+      const missedCount = gradedWords.filter((w) => w.status === 'skipped').length;
       const penalty = (state.pack.settings && typeof state.pack.settings.hintPenaltyPoints === 'number')
         ? state.pack.settings.hintPenaltyPoints
         : 0.5;
@@ -2733,6 +2916,7 @@
         const span = document.createElement('span');
         span.textContent = w.display;
         if (w.status === 'correct') span.className = 'text-emerald-700 font-semibold';
+        else if (w.status === 'skipped_ok') span.className = 'text-slate-400 italic';
         else if (w.status === 'hinted') span.className = 'bg-amber-100 text-amber-900 px-1 rounded font-semibold';
         else span.className = 'bg-rose-100 text-rose-800 px-1 rounded font-semibold underline decoration-rose-400';
         el.gradeReviewText.appendChild(span);
@@ -2814,6 +2998,9 @@
           .filter((w) => w.segIdx === segIdx);
 
         const segHolder = document.createElement(layout === 'prose' ? 'span' : 'p');
+        if (seg.optional) {
+          segHolder.className = 'text-center text-base text-slate-500 pb-2 mb-2 border-b border-slate-100';
+        }
 
         segWords.forEach((w, wIdx) => {
           const chip = document.createElement('span');
@@ -2822,6 +3009,12 @@
 
           if (w.status === 'correct') {
             chip.className = 'repeat-word text-emerald-700 font-semibold';
+          } else if (w.status === 'skipped_ok') {
+            chip.className = 'repeat-word text-slate-400 italic';
+          } else if (w.optional) {
+            chip.className = isCurrent
+              ? 'repeat-word bg-slate-100 text-slate-700 border-b border-dashed border-slate-400 px-1 rounded cursor-pointer'
+              : 'repeat-word text-slate-500 cursor-pointer';
           } else if (state.repeatBlurStyle === 'words') {
             const masked = shouldWordMaskInRepeat(w.globalIdx, totalWords, progress);
             chip.className = isCurrent
@@ -3259,11 +3452,16 @@
     }
 
     function setPlaybackSpeed(spd, persist = true) {
-      const parsed = parseFloat(spd);
-      state.speed = Number.isFinite(parsed) ? Math.min(2, Math.max(0.75, Math.round(parsed * 100) / 100)) : 1.0;
+      state.speed = clampSpeed(spd);
       applyPlaybackRate(state.audioEl);
       updateQuickSpeedUI();
-      if (persist) savePrefs();
+      if (persist) {
+        if (state.pack && !state.pack._isDraftPreview) {
+          if (!state.packSpeeds || typeof state.packSpeeds !== 'object') state.packSpeeds = {};
+          state.packSpeeds[getPackKey(state.pack)] = state.speed;
+        }
+        savePrefs();
+      }
     }
 
     if (el.btnQuickSpeed && el.quickSpeedMenu) {
@@ -4330,15 +4528,16 @@
     };
 
     const QURAN_QARIS = [
-      { id: 'ar.husary', label: 'Al-Husary · الحصري (Tartil pédagogique)' },
-      { id: 'ar.husarymujawwad', label: 'Al-Husary (Mujawwad) · الحصري المجود' },
-      { id: 'ar.alafasy', label: 'Mishary Alafasy · مشاري العفاسي' },
-      { id: 'ar.abdulsamad', label: 'Abdul Basit · عبد الباسط عبد الصمد' },
-      { id: 'ar.mahermuaiqly', label: 'Maher Al-Muaiqly · ماهر المعيقلي' },
-      { id: 'ar.hudhaify', label: 'Al-Hudhaify · علي الحذيفي' },
-      { id: 'ar.abdurrahmaansudais', label: 'As-Sudais · عبد الرحمن السديس' },
-      { id: 'ar.shaatree', label: 'Ash-Shatri · أبو بكر الشاطري' },
-      { id: 'ar.aymanswoaid', label: 'Ayman Sowaid · أيمن سويد' }
+      { id: 'ar.alafasy', label: 'Mishary Alafasy · العفاسي (Clair & mélodieux · enfants)' },
+      { id: 'ar.mahermuaiqly', label: 'Maher Al-Muaiqly · المعيقلي (Rapide & fluide · enfants)' },
+      { id: 'ar.abdurrahmaansudais', label: 'As-Sudais · السديس (Rythme vif & énergique)' },
+      { id: 'ar.ahmedajamy', label: 'Ahmed Al-Ajamy · العجمي (Dynamique & rapide)' },
+      { id: 'ar.saoodshuraym', label: 'Ash-Shuraym · الشريم (Hadr rapide & précis)' },
+      { id: 'ar.husary', label: 'Al-Husary · الحصري (Tartil pédagogique · posé)' },
+      { id: 'ar.aymanswoaid', label: 'Ayman Sowaid · أيمن سويد (Tajwid académique)' },
+      { id: 'ar.abdulsamad', label: 'Abdul Basit · عبد الباسط (Classique)' },
+      { id: 'ar.hudhaify', label: 'Al-Hudhaify · الحذيفي (Posé & articulé)' },
+      { id: 'ar.husarymujawwad', label: 'Al-Husary Mujawwad · الحصري المجود (Lent)' }
     ];
 
     let cachedSurahList = null;
@@ -4686,8 +4885,80 @@
     const tPackLangEl = document.getElementById('tPackLang');
     if (tPackLangEl) tPackLangEl.addEventListener('change', populateTtsVoiceSelect);
 
+    const tPackKindEl = document.getElementById('tPackKind');
+    function syncKindToToneLayout() {
+      if (!tPackKindEl) return;
+      const toneEl = document.getElementById('tPackTone');
+      const layoutEl = document.getElementById('tPackLayout');
+      const kind = tPackKindEl.value;
+      if (kind === 'story') {
+        if (toneEl) toneEl.value = 'story';
+        if (layoutEl) layoutEl.value = 'prose';
+      } else if (kind === 'dialogue') {
+        if (toneEl) toneEl.value = 'story';
+        if (layoutEl) layoutEl.value = 'verses';
+      } else if (kind === 'prose_classic') {
+        if (toneEl) toneEl.value = 'recitation';
+        if (layoutEl) layoutEl.value = 'prose';
+      } else {
+        if (toneEl) toneEl.value = 'recitation';
+        if (layoutEl) layoutEl.value = 'verses';
+      }
+    }
+    if (tPackKindEl) tPackKindEl.addEventListener('change', syncKindToToneLayout);
+
+    function wireDefaultSpeedSlider(sliderId, badgeId) {
+      const sl = document.getElementById(sliderId);
+      const badge = document.getElementById(badgeId);
+      if (!sl || !badge) return;
+      const sync = () => {
+        const v = clampSpeed(sl.value);
+        badge.textContent = `${v.toFixed(2)}×`;
+      };
+      sl.addEventListener('input', sync);
+      sync();
+    }
+    wireDefaultSpeedSlider('tPackDefaultSpeed', 'tPackDefaultSpeedVal');
+    wireDefaultSpeedSlider('qPackDefaultSpeed', 'qPackDefaultSpeedVal');
+
     const qSurahSelectEl = document.getElementById('qSurahSelect');
     if (qSurahSelectEl) qSurahSelectEl.addEventListener('change', syncSurahAyahBounds);
+
+    function enterDraftPreviewMode(draftPack) {
+      stopStudioPreviewAudio();
+      if (state.pack && !state.pack._isDraftPreview) {
+        state.draftBackupPack = state.pack;
+      }
+      draftPack._isDraftPreview = true;
+      teacherStudioDialog.close();
+      loadPack(draftPack);
+      showToast('Mode Test : essayez Écouter, Répéter ou Réciter avant de publier.');
+    }
+
+    const btnReturnFromDraft = document.getElementById('btnReturnToStudioFromDraft');
+    if (btnReturnFromDraft) {
+      btnReturnFromDraft.addEventListener('click', () => {
+        stopAudio();
+        stopRecitation(false);
+        stopRepeatLoop(false);
+        if (state.pack && state.pack._isDraftPreview && Array.isArray(state.pack.segments)) {
+          state.pack.segments.forEach((s) => {
+            if (s.audioUrl && String(s.audioUrl).startsWith('blob:')) {
+              try { URL.revokeObjectURL(s.audioUrl); } catch (e) {}
+            }
+          });
+        }
+        const draftBanner = document.getElementById('draftPreviewBanner');
+        if (draftBanner) draftBanner.classList.add('hidden');
+        if (state.draftBackupPack) {
+          const restore = state.draftBackupPack;
+          state.draftBackupPack = null;
+          loadPack(restore);
+        }
+        openTeacherStudioModal();
+        switchTeacherTab('packs');
+      });
+    }
 
     async function synthesizeSegmentMp3(text, lang, tone, voice) {
       const res = await fetch('/api/tts', {
@@ -4708,6 +4979,29 @@
       return blob;
     }
 
+    function parsePackDraftInputs() {
+      const title = document.getElementById('tPackTitle').value.trim() || 'Brouillon';
+      const author = document.getElementById('tPackAuthor').value.trim();
+      const language = document.getElementById('tPackLang').value;
+      const kind = (document.getElementById('tPackKind') && document.getElementById('tPackKind').value) || 'poem';
+      const level = document.getElementById('tPackLevel').value.trim();
+      const tone = (document.getElementById('tPackTone') && document.getElementById('tPackTone').value) || 'recitation';
+      const layout = (document.getElementById('tPackLayout') && document.getElementById('tPackLayout').value) || 'verses';
+      const voice = (document.getElementById('tPackVoice') && document.getElementById('tPackVoice').value) || '';
+      const defaultSpeed = clampSpeed((document.getElementById('tPackDefaultSpeed') && document.getElementById('tPackDefaultSpeed').value) || 1);
+      const autoAudio = document.getElementById('tPackAutoAudio') ? document.getElementById('tPackAutoAudio').checked : true;
+      const rawText = document.getElementById('tPackText').value.trim();
+      let lines = rawText.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+      if (layout === 'prose') {
+        const sentenceLines = [];
+        lines.forEach((paragraph) => {
+          paragraph.split(/(?<=[.!?…؟])\s+/).map((s) => s.trim()).filter(Boolean).forEach((s) => sentenceLines.push(s));
+        });
+        if (sentenceLines.length > 0) lines = sentenceLines;
+      }
+      return { title, author, language, kind, level, tone, layout, voice, defaultSpeed, autoAudio, lines };
+    }
+
     const btnPreviewTts = document.getElementById('btnPreviewTts');
     if (btnPreviewTts) {
       btnPreviewTts.addEventListener('click', async () => {
@@ -4715,6 +5009,7 @@
         const lang = (document.getElementById('tPackLang') && document.getElementById('tPackLang').value) || 'fr-FR';
         const tone = (document.getElementById('tPackTone') && document.getElementById('tPackTone').value) || 'recitation';
         const voice = (document.getElementById('tPackVoice') && document.getElementById('tPackVoice').value) || '';
+        const defaultSpeed = clampSpeed((document.getElementById('tPackDefaultSpeed') && document.getElementById('tPackDefaultSpeed').value) || 1);
         const rawText = (document.getElementById('tPackText') && document.getElementById('tPackText').value.trim()) || '';
         const firstLine = rawText.split(/\n+/).map((l) => l.trim()).find(Boolean)
           || (lang.startsWith('ar') ? 'بِسْمِ اللَّهِ، أَقْرَأُ دَرْسِي بِصَوْتٍ وَاضِحٍ.' : (lang.startsWith('en') ? 'Hello, I am reciting my lesson clearly.' : 'Bonjour, voici un aperçu de la voix naturelle.'));
@@ -4726,11 +5021,20 @@
           const blob = await synthesizeSegmentMp3(firstLine, lang, tone, voice);
           const url = URL.createObjectURL(blob);
           previewAudioObj = new Audio(url);
+          previewAudioObj.playbackRate = Math.min(2.2, Math.max(0.55, defaultSpeed * (tone === 'story' ? 1.03 : 0.96)));
+          if ('preservesPitch' in previewAudioObj) previewAudioObj.preservesPitch = true;
           previewAudioObj.onended = () => URL.revokeObjectURL(url);
           await previewAudioObj.play();
         } catch (err) {
-          speakWithBrowserFallback(firstLine, lang, tone, () => {});
-          showTeacherFeedback(`Aperçu navigateur (TTS Cloudflare indisponible ici : ${err.message})`, 'info');
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(firstLine);
+            u.lang = lang;
+            u.rate = defaultSpeed * (tone === 'story' ? 1.02 : 0.91);
+            u.pitch = tone === 'story' ? 1.05 : 0.96;
+            window.speechSynthesis.speak(u);
+          }
+          showTeacherFeedback(`Aperçu navigateur à ${defaultSpeed.toFixed(2)}× (TTS Cloudflare indisponible ici : ${err.message})`, 'info');
         } finally {
           btnPreviewTts.disabled = false;
           btnPreviewTts.textContent = prevText;
@@ -4738,31 +5042,69 @@
       });
     }
 
+    const btnTestPackPreview = document.getElementById('btnTestPackPreview');
+    if (btnTestPackPreview) {
+      btnTestPackPreview.addEventListener('click', async () => {
+        const d = parsePackDraftInputs();
+        if (d.lines.length === 0) {
+          showTeacherFeedback('Collez d’abord le texte à tester.', 'error');
+          return;
+        }
+        const segments = d.lines.map((text, idx) => ({ id: `seg-${idx + 1}`, text }));
+        const progWrap = document.getElementById('tPackProgressWrap');
+        const progText = document.getElementById('tPackProgressText');
+        const progPct = document.getElementById('tPackProgressPct');
+        const progBar = document.getElementById('tPackProgressBar');
+        const prevTxt = btnTestPackPreview.textContent;
+        btnTestPackPreview.disabled = true;
+        btnTestPackPreview.textContent = 'Préparation...';
+
+        try {
+          if (d.autoAudio) {
+            if (progWrap) progWrap.classList.remove('hidden');
+            for (let i = 0; i < segments.length; i++) {
+              const pct = Math.round(((i + 0.5) / segments.length) * 100);
+              if (progText) progText.textContent = `Aperçu audio : ${i + 1} / ${segments.length}...`;
+              if (progPct) progPct.textContent = `${pct}%`;
+              if (progBar) progBar.style.width = `${pct}%`;
+              try {
+                const mp3Blob = await synthesizeSegmentMp3(segments[i].text, d.language, d.tone, d.voice);
+                segments[i].audioUrl = URL.createObjectURL(mp3Blob);
+              } catch (segErr) {
+                if (i === 0) break;
+              }
+            }
+          }
+          enterDraftPreviewMode({
+            schemaVersion: 1,
+            id: `draft-${Date.now()}`,
+            title: d.title,
+            author: d.author,
+            language: d.language,
+            dir: d.language.startsWith('ar') ? 'rtl' : 'ltr',
+            level: d.level,
+            voice: d.voice,
+            settings: { defaultPauseSeconds: 3.0, hintPenaltyPoints: 0.5, tone: d.tone, layout: d.layout, kind: d.kind, voice: d.voice, defaultSpeed: d.defaultSpeed },
+            segments
+          });
+        } finally {
+          if (progWrap) progWrap.classList.add('hidden');
+          if (progBar) progBar.style.width = '0%';
+          btnTestPackPreview.disabled = false;
+          btnTestPackPreview.textContent = prevTxt;
+        }
+      });
+    }
+
     document.getElementById('teacherAddPackForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!state.sb || !state.teacherPin) return;
-      const title = document.getElementById('tPackTitle').value.trim();
-      const author = document.getElementById('tPackAuthor').value.trim();
-      const language = document.getElementById('tPackLang').value;
-      const level = document.getElementById('tPackLevel').value.trim();
-      const tone = (document.getElementById('tPackTone') && document.getElementById('tPackTone').value) || 'recitation';
-      const layout = (document.getElementById('tPackLayout') && document.getElementById('tPackLayout').value) || 'verses';
-      const voice = (document.getElementById('tPackVoice') && document.getElementById('tPackVoice').value) || '';
-      const autoAudio = document.getElementById('tPackAutoAudio') ? document.getElementById('tPackAutoAudio').checked : true;
-      const rawText = document.getElementById('tPackText').value.trim();
-      let lines = rawText.split(/\n+/).map((l) => l.trim()).filter(Boolean);
-      if (layout === 'prose') {
-        const sentenceLines = [];
-        lines.forEach((paragraph) => {
-          paragraph.split(/(?<=[.!?…؟])\s+/).map((s) => s.trim()).filter(Boolean).forEach((s) => sentenceLines.push(s));
-        });
-        if (sentenceLines.length > 0) lines = sentenceLines;
-      }
-      if (lines.length === 0) return;
+      const d = parsePackDraftInputs();
+      if (d.lines.length === 0) return;
 
-      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `pack-${Date.now()}`;
+      const slug = d.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `pack-${Date.now()}`;
       const packId = `${slug}-${Date.now().toString(36)}`;
-      const segments = lines.map((text, idx) => ({ id: `seg-${idx + 1}`, text }));
+      const segments = d.lines.map((text, idx) => ({ id: `seg-${idx + 1}`, text }));
 
       const submitBtn = document.getElementById('btnSubmitAddPack');
       const progWrap = document.getElementById('tPackProgressWrap');
@@ -4775,7 +5117,7 @@
       let audioNotice = '';
 
       try {
-        if (autoAudio) {
+        if (d.autoAudio) {
           if (progWrap) progWrap.classList.remove('hidden');
           let uploadedCount = 0;
           for (let i = 0; i < segments.length; i++) {
@@ -4784,7 +5126,7 @@
             if (progPct) progPct.textContent = `${pct}%`;
             if (progBar) progBar.style.width = `${pct}%`;
             try {
-              const mp3Blob = await synthesizeSegmentMp3(segments[i].text, language, tone, voice);
+              const mp3Blob = await synthesizeSegmentMp3(segments[i].text, d.language, d.tone, d.voice);
               const storagePath = `${packId}/${segments[i].id}.mp3`;
               const { error: upErr } = await state.sb.storage
                 .from('pack-audio')
@@ -4807,13 +5149,22 @@
 
         const packObj = {
           id: packId,
-          title,
-          author,
-          language,
-          dir: language.startsWith('ar') ? 'rtl' : 'ltr',
-          level,
-          voice,
-          settings: { defaultPauseSeconds: 3.0, hintPenaltyPoints: 0.5, tone, layout, voice, ttsAudioStored },
+          title: d.title,
+          author: d.author,
+          language: d.language,
+          dir: d.language.startsWith('ar') ? 'rtl' : 'ltr',
+          level: d.level,
+          voice: d.voice,
+          settings: {
+            defaultPauseSeconds: 3.0,
+            hintPenaltyPoints: 0.5,
+            tone: d.tone,
+            layout: d.layout,
+            kind: d.kind,
+            voice: d.voice,
+            defaultSpeed: d.defaultSpeed,
+            ttsAudioStored
+          },
           segments
         };
 
@@ -4828,18 +5179,22 @@
         }
 
         e.target.reset();
+        syncKindToToneLayout();
         populateTtsVoiceSelect();
+        const spdBadge = document.getElementById('tPackDefaultSpeedVal');
+        if (spdBadge) spdBadge.textContent = '1.00×';
 
         if (ttsAudioStored) {
           const pruneNote = prunedCount > 0 ? ` (${prunedCount} ancien(s) audio(s) nettoyé(s))` : '';
-          showTeacherFeedback(`Texte « ${title} » publié avec voix naturelle !${pruneNote}`, 'success');
-        } else if (autoAudio) {
-          showTeacherFeedback(`Texte « ${title} » publié (sans audio : ${audioNotice}). Vérifiez Cloudflare /api/tts & schema.sql.`, 'info');
+          showTeacherFeedback(`Texte « ${d.title} » publié avec voix naturelle !${pruneNote}`, 'success');
+        } else if (d.autoAudio) {
+          showTeacherFeedback(`Texte « ${d.title} » publié (sans audio : ${audioNotice}). Vérifiez Cloudflare /api/tts & schema.sql.`, 'info');
         } else {
-          showTeacherFeedback(`Texte « ${title} » publié dans le cloud !`, 'success');
+          showTeacherFeedback(`Texte « ${d.title} » publié dans le cloud !`, 'success');
         }
 
         await loadTeacherData();
+        state.draftBackupPack = null;
         loadPack({ schemaVersion: 1, ...packObj });
       } catch (err) {
         showTeacherFeedback(err.message || 'Erreur lors de la publication.', 'error');
@@ -4850,6 +5205,76 @@
       }
     });
 
+    async function fetchAndBuildQuranPack() {
+      const surah = Number(document.getElementById('qSurahSelect').value) || 1;
+      const from = Math.max(1, Number(document.getElementById('qAyahFrom').value) || 1);
+      const to = Math.max(from, Number(document.getElementById('qAyahTo').value) || from);
+      const qari = document.getElementById('qQariSelect').value || 'ar.husary';
+      const level = (document.getElementById('qPackLevel').value || '').trim() || 'Coran';
+      const defaultSpeed = clampSpeed((document.getElementById('qPackDefaultSpeed') && document.getElementById('qPackDefaultSpeed').value) || 1);
+      const optBasmalah = document.getElementById('qOptionalBasmalah') ? document.getElementById('qOptionalBasmalah').checked : true;
+
+      const res = await fetch(`https://api.alquran.cloud/v1/surah/${surah}/${encodeURIComponent(qari)}`);
+      const j = await res.json();
+      if (!j || j.code !== 200 || !j.data || !Array.isArray(j.data.ayahs)) {
+        throw new Error('Impossible de charger la sourate');
+      }
+      const sData = j.data;
+      const selected = sData.ayahs.filter((a) => a.numberInSurah >= from && a.numberInSurah <= to);
+      if (selected.length === 0) throw new Error('Plage de versets vide');
+
+      const segments = [];
+      selected.forEach((a, idx) => {
+        let txt = String(a.text || '').trim();
+        if (idx === 0 && surah !== 1 && surah !== 9 && from === 1 && optBasmalah) {
+          const words = txt.split(/\s+/);
+          const first4Norm = words.slice(0, 4).map((w) => normalizeWord(w, 'ar-SA'));
+          if (
+            words.length > 4 &&
+            first4Norm[0] === 'بسم' &&
+            first4Norm[1] === 'الله' &&
+            first4Norm[2] === 'الرحمن' &&
+            first4Norm[3] === 'الرحيم'
+          ) {
+            segments.push({
+              id: 'ayah-0-basmalah',
+              text: words.slice(0, 4).join(' '),
+              optional: true
+            });
+            txt = words.slice(4).join(' ');
+          }
+        }
+        segments.push({
+          id: `ayah-${a.numberInSurah}`,
+          text: txt,
+          audioUrl: a.audio
+        });
+      });
+
+      const qariObj = QURAN_QARIS.find((q) => q.id === qari);
+      return {
+        id: `quran-${surah}-${from}-${to}-${Date.now().toString(36)}`,
+        title: `${sData.name} (${from}–${to})`,
+        author: qariObj ? qariObj.label.split(' · ')[0] : qari,
+        language: 'ar-SA',
+        dir: 'rtl',
+        level,
+        settings: {
+          defaultPauseSeconds: 3.0,
+          hintPenaltyPoints: 0.5,
+          tone: 'tartil',
+          layout: 'verses',
+          qari,
+          surah,
+          ayahFrom: from,
+          ayahTo: to,
+          defaultSpeed,
+          ttsAudioStored: false
+        },
+        segments
+      };
+    }
+
     const btnPreviewQuran = document.getElementById('btnPreviewQuran');
     if (btnPreviewQuran) {
       btnPreviewQuran.addEventListener('click', async () => {
@@ -4857,6 +5282,7 @@
         const surah = Number(document.getElementById('qSurahSelect').value) || 1;
         const from = Math.max(1, Number(document.getElementById('qAyahFrom').value) || 1);
         const qari = document.getElementById('qQariSelect').value || 'ar.husary';
+        const defaultSpeed = clampSpeed((document.getElementById('qPackDefaultSpeed') && document.getElementById('qPackDefaultSpeed').value) || 1);
         const prevTxt = btnPreviewQuran.textContent;
         btnPreviewQuran.disabled = true;
         btnPreviewQuran.textContent = 'Chargement...';
@@ -4867,6 +5293,8 @@
           const match = ayahs.find((a) => a.numberInSurah === from) || ayahs[0];
           if (!match || !match.audio) throw new Error('Audio introuvable');
           previewAudioObj = new Audio(match.audio);
+          previewAudioObj.playbackRate = defaultSpeed;
+          if ('preservesPitch' in previewAudioObj) previewAudioObj.preservesPitch = true;
           await previewAudioObj.play();
         } catch (err) {
           showTeacherFeedback(`Erreur aperçu Coran : ${err.message}`, 'error');
@@ -4877,59 +5305,38 @@
       });
     }
 
+    const btnTestQuranPreview = document.getElementById('btnTestQuranPreview');
+    if (btnTestQuranPreview) {
+      btnTestQuranPreview.addEventListener('click', async () => {
+        const prevTxt = btnTestQuranPreview.textContent;
+        btnTestQuranPreview.disabled = true;
+        btnTestQuranPreview.textContent = 'Chargement...';
+        try {
+          const packObj = await fetchAndBuildQuranPack();
+          enterDraftPreviewMode({ schemaVersion: 1, ...packObj });
+        } catch (err) {
+          showTeacherFeedback(err.message || 'Erreur lors du test Coran.', 'error');
+        } finally {
+          btnTestQuranPreview.disabled = false;
+          btnTestQuranPreview.textContent = prevTxt;
+        }
+      });
+    }
+
     document.getElementById('teacherAddQuranForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!state.sb || !state.teacherPin) return;
-      const surah = Number(document.getElementById('qSurahSelect').value) || 1;
-      const from = Math.max(1, Number(document.getElementById('qAyahFrom').value) || 1);
-      const to = Math.max(from, Number(document.getElementById('qAyahTo').value) || from);
-      const qari = document.getElementById('qQariSelect').value || 'ar.husary';
-      const level = (document.getElementById('qPackLevel').value || '').trim() || 'Coran';
       const btn = document.getElementById('btnSubmitAddQuran');
       if (btn) { btn.disabled = true; btn.textContent = 'Chargement...'; }
 
       try {
-        const res = await fetch(`https://api.alquran.cloud/v1/surah/${surah}/${encodeURIComponent(qari)}`);
-        const j = await res.json();
-        if (!j || j.code !== 200 || !j.data || !Array.isArray(j.data.ayahs)) {
-          throw new Error('Impossible de charger la sourate');
-        }
-        const sData = j.data;
-        const selected = sData.ayahs.filter((a) => a.numberInSurah >= from && a.numberInSurah <= to);
-        if (selected.length === 0) throw new Error('Plage de versets vide');
-
-        const qariObj = QURAN_QARIS.find((q) => q.id === qari);
-        const packId = `quran-${surah}-${from}-${to}-${Date.now().toString(36)}`;
-        const packObj = {
-          id: packId,
-          title: `${sData.name} (${from}–${to})`,
-          author: qariObj ? qariObj.label.split(' · ')[0] : qari,
-          language: 'ar-SA',
-          dir: 'rtl',
-          level,
-          settings: {
-            defaultPauseSeconds: 3.0,
-            hintPenaltyPoints: 0.5,
-            tone: 'tartil',
-            layout: 'verses',
-            qari,
-            surah,
-            ayahFrom: from,
-            ayahTo: to,
-            ttsAudioStored: false
-          },
-          segments: selected.map((a) => ({
-            id: `ayah-${a.numberInSurah}`,
-            text: a.text,
-            audioUrl: a.audio
-          }))
-        };
-
+        const packObj = await fetchAndBuildQuranPack();
         const { error } = await state.sb.rpc('teacher_upsert_pack', { p_pin: state.teacherPin, p_pack: packObj });
         if (error) throw error;
         showTeacherFeedback(`Sourate « ${packObj.title} » publiée avec Tartil authentique !`, 'success');
         await fetchCloudPacks();
         await loadTeacherData();
+        state.draftBackupPack = null;
         loadPack({ schemaVersion: 1, ...packObj });
       } catch (err) {
         showTeacherFeedback(err.message || 'Erreur lors du chargement Coran.', 'error');
