@@ -163,97 +163,82 @@
 </head>
 <body class="h-[100dvh] flex flex-col bg-slate-50 select-none">
 
-  <!-- ==================== MINIMAL TOP BAR ==================== -->
-  <header class="h-14 shrink-0 bg-white border-b border-slate-200/80 px-2.5 sm:px-5 flex items-center justify-between gap-2 relative z-30">
+  <!-- ==================== MINIMAL iOS TOP BAR ==================== -->
+  <header class="h-14 shrink-0 bg-white/85 backdrop-blur-md border-b border-slate-200/70 px-3 sm:px-5 flex items-center justify-between gap-2 relative z-30">
     <!-- Left: App Brand & Student First Name -->
-    <div class="flex items-center gap-2 min-w-0 flex-1">
-      <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+    <div class="flex items-center gap-2.5 min-w-0 flex-1">
+      <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
         </svg>
       </div>
-      <div class="min-w-0 flex flex-col justify-center leading-tight max-w-[78px] sm:max-w-[160px]">
-        <span id="packTitle" class="text-xs sm:text-sm font-bold text-slate-900 truncate leading-none">RecitApp</span>
+      <div class="min-w-0 flex flex-col justify-center leading-tight max-w-[82px] sm:max-w-[160px]">
+        <span id="packTitle" class="text-xs sm:text-sm font-bold text-slate-900 truncate leading-none tracking-tight">RecitApp</span>
         <span id="headerStudentName" class="text-[10px] sm:text-[11px] font-medium text-slate-400 truncate leading-tight mt-0.5">Invité</span>
       </div>
     </div>
 
-    <!-- Center: 3-Mode Toggle (Écouter | Répéter | Réciter) -->
-    <div role="tablist" aria-label="Mode" class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 shrink-0 overflow-x-auto max-w-full">
-      <button id="tabListen" type="button" role="tab" aria-selected="true" aria-controls="listenView" class="tab-pill tab-pill-active min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-indigo-700 shadow-sm shrink-0">
-        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+    <!-- Center: 3-Mode iOS Segmented Control (Écouter | Répéter | Réciter) -->
+    <div role="tablist" aria-label="Mode" class="flex items-center bg-slate-100/90 p-1 rounded-2xl border border-slate-200/60 shrink-0 overflow-x-auto max-w-full">
+      <button id="tabListen" type="button" role="tab" aria-selected="true" aria-controls="listenView" class="tab-pill tab-pill-active min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white text-indigo-600 shadow-xs shrink-0">
+        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
         </svg>
         <span id="labelTabListen">Écouter</span>
       </button>
-      <button id="tabRepeat" type="button" role="tab" aria-selected="false" aria-controls="repeatView" class="tab-pill min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-500 hover:text-slate-900 shrink-0">
-        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+      <button id="tabRepeat" type="button" role="tab" aria-selected="false" aria-controls="repeatView" class="tab-pill min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-500 hover:text-slate-900 shrink-0">
+        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/>
         </svg>
         <span id="labelTabRepeat">Répéter</span>
       </button>
-      <button id="tabRecite" type="button" role="tab" aria-selected="false" aria-controls="reciteView" class="tab-pill min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-500 hover:text-slate-900 shrink-0">
-        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+      <button id="tabRecite" type="button" role="tab" aria-selected="false" aria-controls="reciteView" class="tab-pill min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-500 hover:text-slate-900 shrink-0">
+        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
         </svg>
         <span id="labelTabRecite">Réciter</span>
       </button>
     </div>
 
-    <!-- Right: Speech Speed Popover + Language Pill + Settings Gear -->
-    <div class="flex-1 flex items-center justify-end gap-1 sm:gap-1.5">
-      <div class="relative">
-        <button id="btnQuickSpeed" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Vitesse" title="Vitesse" class="min-h-[40px] min-w-[40px] px-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 active:scale-95 flex items-center justify-center gap-1 transition">
-          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
-          </svg>
-          <span id="quickSpeedLabel" class="text-[11px] font-bold">1×</span>
-        </button>
-        <div id="quickSpeedMenu" class="hidden absolute right-0 top-full mt-1.5 w-36 bg-white rounded-2xl border border-slate-200 shadow-xl p-1.5 z-40 space-y-1">
-          <button data-quick-speed="0.75" type="button" class="quick-speed-opt w-full min-h-[42px] px-3 py-1.5 rounded-xl text-left text-xs font-bold flex items-center justify-between transition"><span>0.75×</span></button>
-          <button data-quick-speed="0.9" type="button" class="quick-speed-opt w-full min-h-[42px] px-3 py-1.5 rounded-xl text-left text-xs font-bold flex items-center justify-between transition"><span>0.9×</span></button>
-          <button data-quick-speed="1" type="button" class="quick-speed-opt w-full min-h-[42px] px-3 py-1.5 rounded-xl text-left text-xs font-bold flex items-center justify-between transition"><span>1.0×</span></button>
-          <button data-quick-speed="1.15" type="button" class="quick-speed-opt w-full min-h-[42px] px-3 py-1.5 rounded-xl text-left text-xs font-bold flex items-center justify-between transition"><span>1.15×</span></button>
-        </div>
-      </div>
-      <span id="langBadge" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100 shrink-0">FR</span>
+    <!-- Right: Language Pill + Settings Icon -->
+    <div class="flex-1 flex items-center justify-end gap-1.5">
+      <span id="langBadge" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700 shrink-0">FR</span>
       <button id="btnOpenSettings" type="button" aria-label="Réglages" class="w-10 h-10 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 active:scale-95 flex items-center justify-center transition">
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>
         </svg>
       </button>
     </div>
   </header>
 
-  <!-- Left Side Rounded Green Bookmark Ribbon (No Container, Empty Inside) -->
+  <!-- Left Side Bookmark Ribbon (20% larger, sharp left edge, rounded right tip, solid green) -->
   <button id="btnOpenLibrary" type="button" aria-label="Mes textes" title="Mes textes" class="fixed left-0 top-20 z-30 p-0 bg-transparent border-0 cursor-pointer bookmark-ribbon text-emerald-500 hover:text-emerald-600 transition-transform hover:translate-x-1 active:scale-95 focus:outline-none min-h-[44px] flex items-center">
-    <svg class="w-11 h-7 block" viewBox="0 0 44 28" fill="none" aria-hidden="true">
-      <path d="M0 6C0 2.686 2.686 0 6 0H39.5C41.8 0 43.1 2.6 41.8 4.5L36.2 12.6C35.5 13.5 35.5 14.5 36.2 15.4L41.8 23.5C43.1 25.4 41.8 28 39.5 28H6C2.686 28 0 25.314 0 22V6Z" fill="currentColor"/>
+    <svg class="w-[53px] h-[34px] block" viewBox="0 0 44 28" fill="none" aria-hidden="true">
+      <path d="M0 0H39.5C41.8 0 43.1 2.6 41.8 4.5L36.2 12.6C35.5 13.5 35.5 14.5 36.2 15.4L41.8 23.5C43.1 25.4 41.8 28 39.5 28H0V0Z" fill="currentColor"/>
     </svg>
   </button>
 
   <!-- Left Library Sidebar Drawer -->
-  <div id="libraryBackdrop" class="fixed inset-0 z-50 hidden bg-slate-900/35 backdrop-blur-xs">
-    <aside id="libraryDrawer" class="drawer-panel -translate-x-full absolute left-0 top-0 bottom-0 w-76 max-w-[88vw] bg-white shadow-2xl flex flex-col">
-      <div class="h-14 shrink-0 px-4 border-b border-slate-200 flex items-center justify-between">
+  <div id="libraryBackdrop" class="fixed inset-0 z-50 hidden bg-slate-900/30 backdrop-blur-xs">
+    <aside id="libraryDrawer" class="drawer-panel -translate-x-full absolute left-0 top-0 bottom-0 w-76 max-w-[88vw] bg-[#f2f2f7] shadow-2xl flex flex-col">
+      <div class="h-14 shrink-0 px-4 bg-white/90 backdrop-blur-md border-b border-slate-200/70 flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 3.5A1.5 1.5 0 016.5 2h11A1.5 1.5 0 0119 3.5v17a1 1 0 01-1.56.83L12 17.65l-5.44 3.68A1 1 0 015 20.5v-17z"/>
+          <svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
           </svg>
-          <span id="lblLibraryTitle" class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Mes textes</span>
+          <span id="lblLibraryTitle" class="text-sm font-bold text-slate-900 tracking-tight">Mes textes</span>
         </div>
         <button id="btnCloseLibrary" type="button" aria-label="Fermer" class="w-10 h-10 rounded-xl hover:bg-slate-100 text-slate-500 hover:text-slate-900 active:scale-95 flex items-center justify-center transition">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
           </svg>
         </button>
       </div>
       <!-- 3 Language Filter Tabs -->
       <div id="libraryLangTabs" class="px-3.5 pt-3 pb-1 grid grid-cols-3 gap-1.5 shrink-0" role="tablist" aria-label="Langue">
-        <button data-lib-lang="fr" type="button" role="tab" aria-selected="false" class="lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 active:scale-95 transition">Français</button>
-        <button data-lib-lang="ar" type="button" role="tab" aria-selected="false" class="lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 active:scale-95 transition">العربية</button>
-        <button data-lib-lang="en" type="button" role="tab" aria-selected="false" class="lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 active:scale-95 transition">English</button>
+        <button data-lib-lang="fr" type="button" role="tab" aria-selected="false" class="lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100 active:scale-95 transition">Français</button>
+        <button data-lib-lang="ar" type="button" role="tab" aria-selected="false" class="lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100 active:scale-95 transition">العربية</button>
+        <button data-lib-lang="en" type="button" role="tab" aria-selected="false" class="lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100 active:scale-95 transition">English</button>
       </div>
       <div id="libraryBody" class="flex-1 overflow-y-auto p-3.5 space-y-3">
         <div id="libraryList" class="space-y-1.5"></div>
@@ -262,16 +247,36 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-lg"></div>
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white text-xs sm:text-sm font-semibold shadow-lg"></div>
 
   <!-- ==================== MAIN SINGLE-VIEWPORT STAGE ==================== -->
   <main class="flex-1 min-h-0 max-w-3xl w-full mx-auto px-3 sm:px-5 py-3 sm:py-4 flex flex-col">
 
     <!-- LISTEN VIEW -->
     <section id="listenView" role="tabpanel" class="flex-1 min-h-0 flex flex-col gap-3">
-      <!-- Book-Style Reading Page (Top-Aligned) -->
-      <div class="flex-1 min-h-0 bg-white rounded-2xl border border-slate-200/90 shadow-sm px-5 sm:px-9 pt-5 sm:pt-7 pb-5 overflow-y-auto">
-        <div id="listenBookHeader" class="text-center mb-4 pb-3 border-b border-slate-100">
+      <!-- Book-Style Reading Page (Top-Aligned, Top-Right Speed Slider Popover) -->
+      <div class="relative flex-1 min-h-0 bg-white rounded-3xl border border-slate-200/75 shadow-xs px-5 sm:px-9 pt-5 sm:pt-7 pb-5 overflow-y-auto">
+        <!-- Top-Right Speed Control Inside Text Block -->
+        <div class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20">
+          <button id="btnQuickSpeed" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Vitesse" title="Vitesse" class="min-h-[38px] px-2.5 rounded-xl bg-slate-100/80 hover:bg-slate-200/75 text-slate-600 hover:text-slate-900 active:scale-95 flex items-center justify-center gap-1.5 transition backdrop-blur-xs">
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+            </svg>
+            <span id="quickSpeedLabel" class="text-[11px] font-semibold tabular-nums">1.0×</span>
+          </button>
+          <div id="quickSpeedMenu" class="hidden absolute right-0 top-full mt-1.5 w-60 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 shadow-xl p-3.5 z-30 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span id="lblQuickSpeedTitle" class="font-semibold text-slate-600">Vitesse</span>
+              <span id="quickSpeedMenuVal" class="font-bold text-indigo-600 tabular-nums">1.00×</span>
+            </div>
+            <input id="quickSpeedSlider" type="range" min="0.75" max="2" step="0.05" value="1" class="w-full accent-indigo-600 cursor-pointer h-2 bg-slate-200 rounded-lg" />
+            <div class="flex items-center justify-between text-[10px] font-semibold text-slate-400">
+              <span>0.75×</span><span>1.0×</span><span>1.5×</span><span>2.0×</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="listenBookHeader" class="text-center mb-4 pb-3 px-14 border-b border-slate-100">
           <h1 id="listenBookTitle" class="book-title text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"></h1>
           <p id="listenBookAuthor" class="text-xs text-slate-400 font-medium mt-1 hidden"></p>
         </div>
@@ -280,19 +285,19 @@
 
       <!-- Bottom Kid-Friendly Action Dock -->
       <div class="shrink-0 flex items-center justify-center gap-3 pb-1">
-        <button id="btnStopAudio" type="button" aria-label="Stop" class="hidden w-12 h-12 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center transition">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+        <button id="btnStopAudio" type="button" aria-label="Stop" class="hidden w-12 h-12 rounded-2xl bg-slate-200 hover:bg-slate-300 active:scale-95 text-slate-700 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="12" height="12" x="6" y="6" rx="2"/></svg>
         </button>
 
-        <button id="btnPlayAll" type="button" class="flex-1 max-w-xs h-12 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm sm:text-base font-bold shadow-sm transition flex items-center justify-center gap-2">
-          <svg id="iconPlayAll" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <button id="btnPlayAll" type="button" class="flex-1 max-w-xs h-12 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-sm sm:text-base font-semibold shadow-sm transition flex items-center justify-center gap-2">
+          <svg id="iconPlayAll" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
           <span id="labelPlayAll">Écouter</span>
         </button>
 
-        <button id="btnGoToRecite" type="button" class="h-12 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-sm sm:text-base font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+        <button id="btnGoToRecite" type="button" class="h-12 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-sm sm:text-base font-semibold shadow-sm transition flex items-center justify-center gap-1.5">
           <span id="labelGoToRecite">Réciter</span>
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
           </svg>
         </button>
       </div>
@@ -300,7 +305,7 @@
 
     <!-- REPEAT VIEW (PROGRESSIVE BLUR LOOP) -->
     <section id="repeatView" role="tabpanel" class="hidden flex-1 min-h-0 flex flex-col gap-3 relative">
-      <div class="flex-1 min-h-0 bg-white rounded-2xl border border-slate-200/90 shadow-sm px-4 sm:px-8 pt-3.5 sm:pt-4 pb-5 flex flex-col">
+      <div class="flex-1 min-h-0 bg-white rounded-3xl border border-slate-200/75 shadow-xs px-4 sm:px-8 pt-3.5 sm:pt-4 pb-5 flex flex-col">
         <!-- Minimal Status + Round & Blur Pill Row -->
         <div class="shrink-0 flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100 text-xs font-semibold">
           <div class="flex items-center gap-2 min-w-0">
@@ -322,22 +327,22 @@
 
       <!-- Bottom Kid-Friendly Repeat Dock -->
       <div class="shrink-0 flex items-center justify-center gap-3 pb-1">
-        <button id="btnRepeatListen" type="button" aria-label="Écouter le modèle" title="Écouter le modèle" class="w-12 h-12 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 flex items-center justify-center transition">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+        <button id="btnRepeatListen" type="button" aria-label="Écouter le modèle" title="Écouter le modèle" class="w-12 h-12 rounded-2xl bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-700 border border-indigo-200/80 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
           </svg>
         </button>
 
-        <button id="btnRepeatMic" type="button" class="relative flex-1 max-w-xs h-13 py-3 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm sm:text-base font-bold shadow-sm transition flex items-center justify-center gap-2">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+        <button id="btnRepeatMic" type="button" class="relative flex-1 max-w-xs h-13 py-3 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-sm sm:text-base font-semibold shadow-sm transition flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
           </svg>
           <span id="labelRepeatMic">Répéter</span>
         </button>
 
-        <button id="btnRepeatReset" type="button" aria-label="Recommencer" title="Recommencer" class="w-12 h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+        <button id="btnRepeatReset" type="button" aria-label="Recommencer" title="Recommencer" class="w-12 h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-600 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
           </svg>
         </button>
       </div>
@@ -352,7 +357,7 @@
       </div>
 
       <!-- Clean Word Board Card -->
-      <div class="flex-1 min-h-0 bg-white rounded-2xl border border-slate-200/90 shadow-sm px-4 sm:px-8 pt-3.5 sm:pt-4 pb-5 flex flex-col">
+      <div class="flex-1 min-h-0 bg-white rounded-3xl border border-slate-200/75 shadow-xs px-4 sm:px-8 pt-3.5 sm:pt-4 pb-5 flex flex-col">
         <!-- Minimal Status Row + Top-Right Visibility SVG Toggle Icons -->
         <div class="shrink-0 flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100 text-xs font-semibold">
           <div class="flex items-center gap-2 min-w-0">
@@ -363,27 +368,24 @@
           <div class="flex items-center gap-2.5 shrink-0">
             <span id="progressCounter" class="text-slate-500 font-bold">0 / 0</span>
 
-            <!-- Top-Right Recite Visibility Toggle Icons: Visible | 1st Letter | Blur (Mobile-comfortable 40x40px targets) -->
-            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80" role="group" aria-label="Text visibility">
-              <!-- Visible (Eye) -->
+            <!-- Top-Right Recite Visibility Toggle Icons: Visible | 1st Letter | Blur -->
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/70" role="group" aria-label="Text visibility">
+              <!-- Visible (Lucide Eye) -->
               <button data-recite-mask="visible" id="btnReciteVisible" type="button" title="Visible" aria-label="Visible" class="recite-mask-btn w-10 h-10 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-900 active:scale-95 transition">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>
                 </svg>
               </button>
-              <!-- 1st Letter (A·) -->
+              <!-- 1st Letter (Lucide Type) -->
               <button data-recite-mask="initials" id="btnReciteInitials" type="button" title="1re lettre" aria-label="1re lettre" class="recite-mask-btn w-10 h-10 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-900 active:scale-95 transition">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 17.5L9 6.5l4.5 11M6 14h6" />
-                  <circle cx="16.5" cy="15.5" r="1.2" fill="currentColor" stroke="none" />
-                  <circle cx="20" cy="15.5" r="1.2" fill="currentColor" stroke="none" />
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/>
                 </svg>
               </button>
-              <!-- Blur / Hidden (Eye-Off) -->
+              <!-- Blur / Hidden (Lucide Eye-Off) -->
               <button data-recite-mask="blur" id="btnReciteBlur" type="button" title="Flou" aria-label="Flou" class="recite-mask-btn w-10 h-10 rounded-lg flex items-center justify-center bg-white text-indigo-700 shadow-sm active:scale-95 transition">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>
                 </svg>
               </button>
             </div>
@@ -399,22 +401,22 @@
 
       <!-- Bottom Kid-Friendly Mic Dock -->
       <div class="shrink-0 flex items-center justify-center gap-3 pb-1">
-        <button id="btnManualHint" type="button" aria-label="Indice" title="Indice (1 mot)" class="w-12 h-12 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 flex items-center justify-center transition">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+        <button id="btnManualHint" type="button" aria-label="Indice" title="Indice (1 mot)" class="w-12 h-12 rounded-2xl bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-700 border border-amber-200 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>
           </svg>
         </button>
 
-        <button id="btnToggleMic" type="button" class="relative flex-1 max-w-xs h-13 py-3 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm sm:text-base font-bold shadow-sm transition flex items-center justify-center gap-2">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+        <button id="btnToggleMic" type="button" class="relative flex-1 max-w-xs h-13 py-3 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-sm sm:text-base font-semibold shadow-sm transition flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
           </svg>
           <span id="labelToggleMic">Commencer</span>
         </button>
 
-        <button id="btnResetRecite" type="button" aria-label="Recommencer" title="Recommencer" class="w-12 h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+        <button id="btnResetRecite" type="button" aria-label="Recommencer" title="Recommencer" class="w-12 h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-600 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
           </svg>
         </button>
       </div>
@@ -457,179 +459,187 @@
     </div>
   </div>
 
-  <!-- ==================== COLLAPSED SETTINGS SIDEBAR MODAL ==================== -->
-  <div id="settingsBackdrop" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-xs">
-    <aside id="settingsDrawer" class="drawer-panel translate-x-full absolute right-0 top-0 bottom-0 w-80 max-w-[90vw] bg-white shadow-2xl flex flex-col">
+  <!-- ==================== iOS GROUPED SETTINGS DRAWER ==================== -->
+  <div id="settingsBackdrop" class="fixed inset-0 z-50 hidden bg-slate-900/30 backdrop-blur-xs">
+    <aside id="settingsDrawer" class="drawer-panel translate-x-full absolute right-0 top-0 bottom-0 w-80 max-w-[90vw] bg-[#f2f2f7] shadow-2xl flex flex-col">
       <!-- Drawer Header -->
-      <div class="h-14 shrink-0 px-4 border-b border-slate-200 flex items-center justify-between">
-        <span id="lblSettingsTitle" class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Réglages</span>
-        <button id="btnCloseSettings" type="button" aria-label="Fermer" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center transition">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      <div class="h-14 shrink-0 px-4 bg-white/90 backdrop-blur-md border-b border-slate-200/70 flex items-center justify-between">
+        <span id="lblSettingsTitle" class="text-sm font-bold text-slate-900 tracking-tight">Réglages</span>
+        <button id="btnCloseSettings" type="button" aria-label="Fermer" class="w-10 h-10 rounded-xl hover:bg-slate-100 text-slate-500 hover:text-slate-900 active:scale-95 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
           </svg>
         </button>
       </div>
 
-      <!-- Drawer Content -->
-      <div id="settingsBody" class="flex-1 overflow-y-auto p-4 space-y-5 text-sm">
-        <!-- Student Account Bar -->
-        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+      <!-- Drawer Content (iOS Grouped Sections) -->
+      <div id="settingsBody" class="flex-1 overflow-y-auto p-3.5 space-y-4 text-sm">
+        <!-- Student Account Card -->
+        <div class="p-3 rounded-2xl bg-white border border-slate-200/60 shadow-2xs flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+              <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
               </svg>
             </div>
             <div class="min-w-0">
               <div id="studentNameDisplay" class="text-xs font-bold text-slate-900 truncate">Invité</div>
-              <div id="studentSyncStatus" class="text-[10px] text-slate-500 truncate">Mode local</div>
+              <div id="studentSyncStatus" class="text-[10px] text-slate-400 truncate">Mode local</div>
             </div>
           </div>
-          <button id="btnStudentAuthAction" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shrink-0 transition">
+          <button id="btnStudentAuthAction" type="button" class="min-h-[34px] px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-[11px] font-semibold shrink-0 transition">
             Connexion
           </button>
         </div>
 
-        <!-- Pack Section -->
-        <div class="space-y-2.5">
-          <h3 id="lblSecPack" class="text-xs font-bold uppercase tracking-wider text-slate-400">Texte</h3>
-          <div class="flex gap-2">
-            <label for="jsonFileInput" id="lblLoadJson" class="flex-1 cursor-pointer py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold text-center transition">
-              Charger .json
-            </label>
-            <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
-            <button id="btnDownloadJson" type="button" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-              Exporter
-            </button>
+        <!-- Group 1: Library / Texts -->
+        <div class="space-y-1.5">
+          <h3 id="lblSecPack" class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Texte</h3>
+          <div class="bg-white rounded-2xl border border-slate-200/60 shadow-2xs p-3 space-y-2.5">
+            <div class="flex gap-2">
+              <label for="jsonFileInput" id="lblLoadJson" class="flex-1 min-h-[38px] cursor-pointer py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-semibold text-center flex items-center justify-center transition">
+                Charger .json
+              </label>
+              <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+              <button id="btnDownloadJson" type="button" class="min-h-[38px] py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-semibold transition">
+                Exporter
+              </button>
+            </div>
+            <div id="demoButtons" class="flex flex-col gap-1.5"></div>
           </div>
-          <div id="demoButtons" class="flex flex-col gap-1.5 pt-1"></div>
         </div>
 
-        <!-- Listen Settings -->
-        <div class="space-y-3 pt-4 border-t border-slate-100">
-          <h3 id="lblSecListen" class="text-xs font-bold uppercase tracking-wider text-slate-400">Mode Écoute</h3>
+        <!-- Group 2: Listen Mode -->
+        <div class="space-y-1.5">
+          <h3 id="lblSecListen" class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Mode Écoute</h3>
+          <div class="bg-white rounded-2xl border border-slate-200/60 shadow-2xs divide-y divide-slate-100 overflow-hidden">
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <label for="voiceToneSelect" id="lblVoiceTone" class="font-medium text-slate-700 text-xs">Ton de la voix</label>
+              <select id="voiceToneSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
+                <option id="optToneRecitation" value="recitation" selected>Récitation (poésie)</option>
+                <option id="optToneStory" value="story">Narration (histoire)</option>
+              </select>
+            </div>
 
-          <div class="flex items-center justify-between">
-            <label for="voiceToneSelect" id="lblVoiceTone" class="font-semibold text-slate-700 text-xs">Ton de la voix</label>
-            <select id="voiceToneSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-900 focus:outline-none">
-              <option id="optToneRecitation" value="recitation" selected>Récitation (poésie)</option>
-              <option id="optToneStory" value="story">Narration (histoire)</option>
-            </select>
-          </div>
+            <div class="px-3.5 py-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="speedSlider" id="lblSpeed" class="font-medium text-slate-700 text-xs">Vitesse</label>
+                <span id="speedSliderVal" class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-600 text-xs font-bold tabular-nums">1.00×</span>
+              </div>
+              <input id="speedSlider" type="range" min="0.75" max="2" step="0.05" value="1" class="w-full accent-indigo-600 cursor-pointer h-2 bg-slate-200 rounded-lg" />
+              <div class="flex items-center justify-between text-[10px] font-medium text-slate-400">
+                <span>0.75×</span><span>1.0×</span><span>1.5×</span><span>2.0×</span>
+              </div>
+            </div>
 
-          <div class="flex items-center justify-between">
-            <label for="speedSelect" id="lblSpeed" class="font-semibold text-slate-700 text-xs">Vitesse</label>
-            <select id="speedSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-indigo-700 focus:outline-none">
-              <option value="0.65">0.65x</option>
-              <option value="0.75">0.75x</option>
-              <option value="0.85">0.85x</option>
-              <option value="1" selected>1.0x</option>
-              <option value="1.15">1.15x</option>
-              <option value="1.25">1.25x</option>
-            </select>
-          </div>
+            <div class="px-3.5 py-2.5 flex items-center justify-between">
+              <span id="lblLoop" class="font-medium text-slate-700 text-xs">Répéter la phrase</span>
+              <button id="btnLoopSegment" type="button" aria-pressed="false" class="w-11 h-6 rounded-full bg-slate-200 transition relative">
+                <span id="loopKnob" class="block w-5 h-5 rounded-full bg-white shadow transform translate-x-0.5 transition"></span>
+              </button>
+            </div>
 
-          <div class="flex items-center justify-between">
-            <span id="lblLoop" class="font-semibold text-slate-700 text-xs">Répéter la phrase</span>
-            <button id="btnLoopSegment" type="button" aria-pressed="false" class="w-11 h-6 rounded-full bg-slate-200 transition relative">
-              <span id="loopKnob" class="block w-5 h-5 rounded-full bg-white shadow transform translate-x-0.5 transition"></span>
-            </button>
-          </div>
-
-          <div class="space-y-1.5">
-            <span id="lblDisplay" class="font-semibold text-slate-700 text-xs block">Affichage du texte</span>
-            <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
-              <button data-mask="visible" id="lblMaskVisible" type="button" class="mask-btn py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm">Visible</button>
-              <button data-mask="initials" id="lblMaskInitials" type="button" class="mask-btn py-1.5 rounded-lg text-xs font-bold text-slate-600">1re lettre</button>
-              <button data-mask="blur" id="lblMaskBlur" type="button" class="mask-btn py-1.5 rounded-lg text-xs font-bold text-slate-600">Flou</button>
+            <div class="px-3.5 py-2.5 space-y-1.5">
+              <span id="lblDisplay" class="font-medium text-slate-700 text-xs block">Affichage du texte</span>
+              <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
+                <button data-mask="visible" id="lblMaskVisible" type="button" class="mask-btn py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs">Visible</button>
+                <button data-mask="initials" id="lblMaskInitials" type="button" class="mask-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600">1re lettre</button>
+                <button data-mask="blur" id="lblMaskBlur" type="button" class="mask-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600">Flou</button>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Repeat (Progressive Blur) Settings -->
-        <div class="space-y-3 pt-4 border-t border-slate-100">
-          <h3 id="lblSecRepeat" class="text-xs font-bold uppercase tracking-wider text-slate-400">Mode Répétition</h3>
+        <!-- Group 3: Repeat Mode -->
+        <div class="space-y-1.5">
+          <h3 id="lblSecRepeat" class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Mode Répétition</h3>
+          <div class="bg-white rounded-2xl border border-slate-200/60 shadow-2xs divide-y divide-slate-100 overflow-hidden">
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <label for="repeatRoundsSelect" id="lblRepeatRounds" class="font-medium text-slate-700 text-xs">Tours jusqu'au flou total</label>
+              <select id="repeatRoundsSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-indigo-700 focus:outline-none">
+                <option value="5">5 tours</option>
+                <option value="8">8 tours</option>
+                <option value="10" selected>10 tours</option>
+                <option value="12">12 tours</option>
+                <option value="15">15 tours</option>
+              </select>
+            </div>
 
-          <div class="flex items-center justify-between">
-            <label for="repeatRoundsSelect" id="lblRepeatRounds" class="font-semibold text-slate-700 text-xs">Tours jusqu'au flou total</label>
-            <select id="repeatRoundsSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-indigo-700 focus:outline-none">
-              <option value="5">5 tours</option>
-              <option value="8">8 tours</option>
-              <option value="10" selected>10 tours</option>
-              <option value="12">12 tours</option>
-              <option value="15">15 tours</option>
-            </select>
-          </div>
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <label for="repeatBlurStyleSelect" id="lblRepeatBlurStyle" class="font-medium text-slate-700 text-xs">Type de flou</label>
+              <select id="repeatBlurStyleSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
+                <option id="optBlurGradual" value="gradual" selected>Flou progressif</option>
+                <option id="optBlurWords" value="words">Mots masqués</option>
+              </select>
+            </div>
 
-          <div class="flex items-center justify-between">
-            <label for="repeatBlurStyleSelect" id="lblRepeatBlurStyle" class="font-semibold text-slate-700 text-xs">Type de flou</label>
-            <select id="repeatBlurStyleSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-900 focus:outline-none">
-              <option id="optBlurGradual" value="gradual" selected>Flou progressif</option>
-              <option id="optBlurWords" value="words">Mots masqués</option>
-            </select>
-          </div>
-
-          <div class="flex items-center justify-between">
-            <span id="lblRepeatAutoListen" class="font-semibold text-slate-700 text-xs">Écouter avant chaque tour</span>
-            <button id="btnRepeatAutoListen" type="button" aria-pressed="false" class="w-11 h-6 rounded-full bg-slate-200 transition relative">
-              <span id="repeatAutoListenKnob" class="block w-5 h-5 rounded-full bg-white shadow transform translate-x-0.5 transition"></span>
-            </button>
+            <div class="px-3.5 py-2.5 flex items-center justify-between">
+              <span id="lblRepeatAutoListen" class="font-medium text-slate-700 text-xs">Écouter avant chaque tour</span>
+              <button id="btnRepeatAutoListen" type="button" aria-pressed="false" class="w-11 h-6 rounded-full bg-slate-200 transition relative">
+                <span id="repeatAutoListenKnob" class="block w-5 h-5 rounded-full bg-white shadow transform translate-x-0.5 transition"></span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Recite & Hint Settings -->
-        <div class="space-y-3 pt-4 border-t border-slate-100">
-          <h3 id="lblSecRecite" class="text-xs font-bold uppercase tracking-wider text-slate-400">Récitation &amp; Indices</h3>
+        <!-- Group 4: Recite & Hints -->
+        <div class="space-y-1.5">
+          <h3 id="lblSecRecite" class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Récitation &amp; Indices</h3>
+          <div class="bg-white rounded-2xl border border-slate-200/60 shadow-2xs divide-y divide-slate-100 overflow-hidden">
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <label for="pauseSelect" id="lblPause" class="font-medium text-slate-700 text-xs">Délai d'indice silencieux</label>
+              <select id="pauseSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
+                <option value="1.5">1.5s</option>
+                <option value="2">2s</option>
+                <option value="3" selected>3s</option>
+                <option value="4">4s</option>
+                <option value="5">5s</option>
+                <option id="optPauseOff" value="0">Désactivé</option>
+              </select>
+            </div>
 
-          <div class="flex items-center justify-between">
-            <label for="pauseSelect" id="lblPause" class="font-semibold text-slate-700 text-xs">Délai d'indice silencieux</label>
-            <select id="pauseSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-900 focus:outline-none">
-              <option value="1.5">1.5s</option>
-              <option value="2">2s</option>
-              <option value="3" selected>3s</option>
-              <option value="4">4s</option>
-              <option value="5">5s</option>
-              <option id="optPauseOff" value="0">Désactivé</option>
-            </select>
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <label for="hintModeSelect" id="lblHintMode" class="font-medium text-slate-700 text-xs">Style d'indice</label>
+              <select id="hintModeSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
+                <option id="optHintBoth" value="both" selected>Voix + Affichage</option>
+                <option id="optHintAudio" value="audio">Voix seule</option>
+                <option id="optHintVisual" value="visual">Affichage seul</option>
+              </select>
+            </div>
+
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <label for="strictnessSelect" id="lblStrictness" class="font-medium text-slate-700 text-xs">Précision vocale</label>
+              <select id="strictnessSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
+                <option id="optStrictAccurate" value="accurate" selected>Précis (prononciation)</option>
+                <option id="optStrictForgiving" value="forgiving">Souple</option>
+              </select>
+            </div>
+
+            <div class="p-2.5">
+              <button id="btnSkipWord" type="button" class="w-full min-h-[38px] py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-semibold transition">
+                Passer le mot
+              </button>
+            </div>
           </div>
-
-          <div class="flex items-center justify-between">
-            <label for="hintModeSelect" id="lblHintMode" class="font-semibold text-slate-700 text-xs">Style d'indice</label>
-            <select id="hintModeSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-900 focus:outline-none">
-              <option id="optHintBoth" value="both" selected>Voix + Affichage</option>
-              <option id="optHintAudio" value="audio">Voix seule</option>
-              <option id="optHintVisual" value="visual">Affichage seul</option>
-            </select>
-          </div>
-
-          <div class="flex items-center justify-between">
-            <label for="strictnessSelect" id="lblStrictness" class="font-semibold text-slate-700 text-xs">Précision vocale</label>
-            <select id="strictnessSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-bold text-slate-900 focus:outline-none">
-              <option id="optStrictAccurate" value="accurate" selected>Précis (prononciation)</option>
-              <option id="optStrictForgiving" value="forgiving">Souple</option>
-            </select>
-          </div>
-
-          <button id="btnSkipWord" type="button" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-            Passer le mot
-          </button>
         </div>
 
-        <!-- Practice Without Mic -->
-        <div class="space-y-2.5 pt-4 border-t border-slate-100">
-          <h3 id="lblSecTest" class="text-xs font-bold uppercase tracking-wider text-slate-400">Tester sans micro</h3>
-          <form id="testInputForm" class="flex gap-1.5">
-            <input id="testSpeechInput" type="text" placeholder="Tape des mots..." class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <button id="btnTestGo" type="submit" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">OK</button>
-          </form>
-          <p class="text-[11px] text-slate-400"><span id="lblHeard">Entendu :</span> <span id="liveTranscript" class="text-slate-600 italic">—</span></p>
+        <!-- Group 5: Practice Without Mic -->
+        <div class="space-y-1.5">
+          <h3 id="lblSecTest" class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Tester sans micro</h3>
+          <div class="bg-white rounded-2xl border border-slate-200/60 shadow-2xs p-3 space-y-2">
+            <form id="testInputForm" class="flex gap-1.5">
+              <input id="testSpeechInput" type="text" placeholder="Tape des mots..." class="flex-1 min-w-0 min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button id="btnTestGo" type="submit" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold">OK</button>
+            </form>
+            <p class="text-[11px] text-slate-400"><span id="lblHeard">Entendu :</span> <span id="liveTranscript" class="text-slate-600 italic">—</span></p>
+          </div>
         </div>
 
         <!-- Teacher / Parent Studio Launcher (Admin Panel Always FR) -->
-        <div class="pt-4 border-t border-slate-100">
-          <button id="btnOpenTeacherStudio" type="button" class="w-full py-2.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 text-xs font-bold flex items-center justify-center gap-2 transition">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+        <div class="pt-1 pb-2">
+          <button id="btnOpenTeacherStudio" type="button" class="w-full min-h-[44px] py-2.5 px-3 rounded-2xl bg-white hover:bg-indigo-50 text-indigo-600 border border-slate-200/70 shadow-2xs text-xs font-semibold flex items-center justify-center gap-2 transition active:scale-[0.99]">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
             <span id="lblTeacherStudioBtn">Espace Parent / Enseignant</span>
           </button>
@@ -644,14 +654,14 @@
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
             </svg>
           </div>
           <h2 id="studentLoginTitle" class="text-base sm:text-lg font-extrabold text-slate-900">Connexion Élève</h2>
         </div>
-        <button id="btnCloseStudentDialog" type="button" aria-label="Fermer" class="hidden w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        <button id="btnCloseStudentDialog" type="button" aria-label="Fermer" class="hidden w-9 h-9 rounded-xl hover:bg-slate-100 text-slate-500 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
       <form id="studentLoginForm" class="space-y-3">
@@ -685,65 +695,63 @@
   <!-- ==================== TEACHER / PARENT STUDIO DIALOG (ALWAYS FRENCH) ==================== -->
   <dialog id="teacherStudioDialog" lang="fr" dir="ltr" class="recite-dialog" aria-labelledby="teacherStudioTitle">
     <div id="teacherStudioPanel" class="bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
-      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-100 flex items-center justify-between shrink-0 bg-white">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-100 flex items-center justify-between shrink-0 bg-white/95 backdrop-blur-md">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
-            <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
             </svg>
           </div>
           <div>
-            <h2 id="teacherStudioTitle" class="text-sm sm:text-base font-extrabold text-slate-900">Tableau de bord Parent / Enseignant</h2>
-            <p class="text-[11px] text-slate-500">Résultats, comparaisons et gestion des élèves</p>
+            <h2 id="teacherStudioTitle" class="text-sm sm:text-base font-bold text-slate-900 tracking-tight">Tableau de bord Parent / Enseignant</h2>
+            <p class="text-[11px] text-slate-400">Résultats, comparaisons et gestion</p>
           </div>
         </div>
         <button id="btnCloseTeacherDialog" type="button" aria-label="Fermer" class="w-10 h-10 rounded-xl hover:bg-slate-100 text-slate-500 hover:text-slate-900 active:scale-95 flex items-center justify-center transition">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
 
       <!-- Inline Feedback Banner (renders inside dialog top-layer so never blurred behind backdrop) -->
       <div id="teacherFeedback" role="status" class="hidden mx-4 sm:mx-6 mt-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold border flex items-center justify-between gap-2 shrink-0"></div>
 
-      <!-- PIN Unlock View -->
+      <!-- Passcode Unlock View (no default password shown; optional 'b' hint) -->
       <form id="teacherPinForm" class="p-5 sm:p-6 space-y-4">
-        <p class="text-xs text-slate-600">Entrez le code Parent/Enseignant (par défaut : <code class="px-1.5 py-0.5 rounded bg-slate-100 font-bold">1234</code>).</p>
-        <input id="teacherPinInput" type="password" inputmode="numeric" required placeholder="Code PIN" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <p class="text-xs text-slate-600">Entrez le mot de passe Parent / Enseignant.</p>
+        <input id="teacherPinInput" type="password" required autocomplete="current-password" placeholder="Mot de passe" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         <p id="teacherPinError" class="hidden text-xs font-semibold text-rose-600"></p>
-        <div class="flex justify-end">
-          <button type="submit" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold shadow-sm">Déverrouiller</button>
+        <p id="teacherPinHint" class="hidden text-[11px] text-slate-500 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">Indice : <span class="font-bold text-slate-800">b</span></p>
+        <div class="flex items-center justify-between gap-2">
+          <button id="btnForgotPin" type="button" class="text-[11px] font-medium text-slate-400 hover:text-slate-600 transition">Mot de passe oublié ?</button>
+          <button type="submit" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold shadow-sm">Déverrouiller</button>
         </div>
       </form>
 
-      <!-- Unlocked Full-Screen Dashboard View with Vertical Icon Sidebar -->
+      <!-- Unlocked Full-Screen Dashboard View with Clean Icon-Only Vertical Sidebar -->
       <div id="teacherStudioBody" class="hidden flex-1 min-h-0 flex flex-row">
-        <nav aria-label="Navigation tableau de bord" class="w-16 sm:w-20 shrink-0 border-r border-slate-200/80 bg-slate-50/95 py-3 px-1.5 flex flex-col items-center gap-2">
-          <button data-t-tab="dashboard" type="button" title="Tableau de bord" aria-label="Tableau de bord" class="t-tab-btn w-13 min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 bg-indigo-100 text-indigo-700 shadow-2xs transition">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+        <nav aria-label="Navigation tableau de bord" class="w-16 shrink-0 border-r border-slate-200/70 bg-slate-50/90 py-3 px-2 flex flex-col items-center gap-2.5">
+          <button data-t-tab="dashboard" type="button" title="Tableau de bord" aria-label="Tableau de bord" class="t-tab-btn w-12 h-12 rounded-2xl flex items-center justify-center bg-indigo-600 text-white shadow-xs transition active:scale-95">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
             </svg>
-            <span class="text-[10px] font-bold leading-none">Stats</span>
           </button>
 
-          <button data-t-tab="students" type="button" title="Élèves" aria-label="Élèves" class="t-tab-btn w-13 min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:bg-slate-200/70 transition">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+          <button data-t-tab="students" type="button" title="Élèves" aria-label="Élèves" class="t-tab-btn w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:bg-slate-200/70 transition active:scale-95">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
-            <span class="text-[10px] font-bold leading-none">Élèves</span>
           </button>
 
-          <button data-t-tab="packs" type="button" title="Textes" aria-label="Textes" class="t-tab-btn w-13 min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:bg-slate-200/70 transition">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          <button data-t-tab="packs" type="button" title="Textes" aria-label="Textes" class="t-tab-btn w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:bg-slate-200/70 transition active:scale-95">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
             </svg>
-            <span class="text-[10px] font-bold leading-none">Textes</span>
           </button>
 
-          <button data-t-tab="security" type="button" title="Sécurité &amp; PIN" aria-label="Sécurité &amp; PIN" class="t-tab-btn w-13 min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:bg-slate-200/70 transition">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          <button data-t-tab="security" type="button" title="Mot de passe" aria-label="Mot de passe" class="t-tab-btn w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:bg-slate-200/70 transition active:scale-95">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/>
             </svg>
-            <span class="text-[10px] font-bold leading-none">Code</span>
           </button>
         </nav>
 
@@ -857,13 +865,13 @@
             <div id="tCloudPacksList" class="space-y-1.5 pt-2 border-t border-slate-100"></div>
           </div>
 
-          <!-- Tab: Security / PIN -->
-          <div id="tTabSecurity" class="hidden space-y-4">
+          <!-- Tab: Security / Password -->
+          <div id="tTabSecurity" class="hidden max-w-2xl mx-auto space-y-4">
             <form id="teacherChangePinForm" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
-              <div class="font-bold text-slate-800">Modifier le code PIN Parent / Enseignant</div>
+              <div class="font-bold text-slate-800">Modifier le mot de passe Parent / Enseignant</div>
               <div class="flex gap-2 items-center">
-                <input id="tNewPin" type="password" inputmode="numeric" minlength="4" required placeholder="Nouveau code PIN (4+ chiffres)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold transition">Changer PIN</button>
+                <input id="tNewPin" type="password" minlength="4" required placeholder="Nouveau mot de passe (4+ car.)" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button type="submit" class="min-h-[42px] px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-bold transition">Modifier</button>
               </div>
             </form>
           </div>
@@ -1244,6 +1252,9 @@
       btnQuickSpeed: document.getElementById('btnQuickSpeed'),
       quickSpeedLabel: document.getElementById('quickSpeedLabel'),
       quickSpeedMenu: document.getElementById('quickSpeedMenu'),
+      quickSpeedSlider: document.getElementById('quickSpeedSlider'),
+      quickSpeedMenuVal: document.getElementById('quickSpeedMenuVal'),
+      lblQuickSpeedTitle: document.getElementById('lblQuickSpeedTitle'),
       tabListen: document.getElementById('tabListen'),
       tabRepeat: document.getElementById('tabRepeat'),
       tabRecite: document.getElementById('tabRecite'),
@@ -1291,7 +1302,8 @@
       lblVoiceTone: document.getElementById('lblVoiceTone'),
       optToneRecitation: document.getElementById('optToneRecitation'),
       optToneStory: document.getElementById('optToneStory'),
-      speedSelect: document.getElementById('speedSelect'),
+      speedSlider: document.getElementById('speedSlider'),
+      speedSliderVal: document.getElementById('speedSliderVal'),
       segmentsList: document.getElementById('segmentsList'),
       btnGoToRecite: document.getElementById('btnGoToRecite'),
       labelGoToRecite: document.getElementById('labelGoToRecite'),
@@ -1407,6 +1419,7 @@
       el.optToneRecitation.textContent = L.toneRecitation;
       el.optToneStory.textContent = L.toneStory;
       el.lblSpeed.textContent = L.speed;
+      if (el.lblQuickSpeedTitle) el.lblQuickSpeedTitle.textContent = L.speed;
       el.lblLoop.textContent = L.loop;
       el.lblDisplay.textContent = L.display;
       el.lblMaskVisible.textContent = L.visible;
@@ -1500,8 +1513,8 @@
         if (!raw) return;
         const p = JSON.parse(raw);
         if (typeof p.speed === 'number') {
-          state.speed = p.speed;
-          el.speedSelect.value = String(p.speed);
+          state.speed = Math.min(2, Math.max(0.75, p.speed));
+          if (el.speedSlider) el.speedSlider.value = String(state.speed);
         }
         if (p.voiceTone) {
           state.voiceTone = p.voiceTone;
@@ -2016,7 +2029,7 @@
 
     function applyPlaybackRate(audio) {
       const mult = getTonePlaybackMultiplier();
-      audio.playbackRate = Math.min(1.6, Math.max(0.55, state.speed * mult));
+      audio.playbackRate = Math.min(2.2, Math.max(0.55, state.speed * mult));
       if ('preservesPitch' in audio) audio.preservesPitch = true;
       if ('mozPreservesPitch' in audio) audio.mozPreservesPitch = true;
       if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
@@ -3083,49 +3096,71 @@
       }, { passive: true });
     })();
 
+    let quickSpeedCloseTimer = null;
+
+    function formatSpeedPill(spd) {
+      const rounded = Math.round((Number(spd) || 1) * 100) / 100;
+      if (Math.abs(rounded - Math.round(rounded * 10) / 10) < 0.001) {
+        return `${rounded.toFixed(1)}×`;
+      }
+      return `${rounded.toFixed(2)}×`;
+    }
+
     function updateQuickSpeedUI() {
-      const spd = Number(state.speed) || 1.0;
-      if (el.quickSpeedLabel) {
-        el.quickSpeedLabel.textContent = `${spd === 1 ? '1' : spd}×`;
-      }
-      if (el.quickSpeedMenu) {
-        el.quickSpeedMenu.querySelectorAll('.quick-speed-opt').forEach((btn) => {
-          const val = parseFloat(btn.dataset.quickSpeed);
-          const active = Math.abs(val - spd) < 0.01;
-          btn.className = active
-            ? 'quick-speed-opt w-full min-h-[42px] px-3 py-1.5 rounded-xl text-left text-xs font-extrabold bg-indigo-50 text-indigo-700 flex items-center justify-between transition'
-            : 'quick-speed-opt w-full min-h-[42px] px-3 py-1.5 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition';
-        });
-      }
+      const spd = Math.min(2, Math.max(0.75, Math.round((Number(state.speed) || 1.0) * 100) / 100));
+      const fullLabel = `${spd.toFixed(2)}×`;
+      if (el.quickSpeedLabel) el.quickSpeedLabel.textContent = formatSpeedPill(spd);
+      if (el.quickSpeedMenuVal) el.quickSpeedMenuVal.textContent = fullLabel;
+      if (el.quickSpeedSlider) el.quickSpeedSlider.value = String(spd);
+      if (el.speedSlider) el.speedSlider.value = String(spd);
+      if (el.speedSliderVal) el.speedSliderVal.textContent = fullLabel;
     }
 
     function hideQuickSpeedMenu() {
+      if (quickSpeedCloseTimer) {
+        clearTimeout(quickSpeedCloseTimer);
+        quickSpeedCloseTimer = null;
+      }
       if (!el.quickSpeedMenu) return;
       el.quickSpeedMenu.classList.add('hidden');
       if (el.btnQuickSpeed) el.btnQuickSpeed.setAttribute('aria-expanded', 'false');
     }
 
-    function setPlaybackSpeed(spd) {
-      state.speed = parseFloat(spd) || 1.0;
-      if (el.speedSelect) el.speedSelect.value = String(state.speed);
+    function setPlaybackSpeed(spd, persist = true) {
+      const parsed = parseFloat(spd);
+      state.speed = Number.isFinite(parsed) ? Math.min(2, Math.max(0.75, Math.round(parsed * 100) / 100)) : 1.0;
       applyPlaybackRate(state.audioEl);
       updateQuickSpeedUI();
-      savePrefs();
+      if (persist) savePrefs();
     }
 
     if (el.btnQuickSpeed && el.quickSpeedMenu) {
       el.btnQuickSpeed.addEventListener('click', (e) => {
         e.stopPropagation();
+        if (quickSpeedCloseTimer) {
+          clearTimeout(quickSpeedCloseTimer);
+          quickSpeedCloseTimer = null;
+        }
         const willOpen = el.quickSpeedMenu.classList.contains('hidden');
         updateQuickSpeedUI();
         el.quickSpeedMenu.classList.toggle('hidden', !willOpen);
         el.btnQuickSpeed.setAttribute('aria-expanded', String(willOpen));
       });
+      if (el.quickSpeedSlider) {
+        el.quickSpeedSlider.addEventListener('input', (e) => {
+          if (quickSpeedCloseTimer) {
+            clearTimeout(quickSpeedCloseTimer);
+            quickSpeedCloseTimer = null;
+          }
+          setPlaybackSpeed(e.target.value, false);
+        });
+        el.quickSpeedSlider.addEventListener('change', (e) => {
+          setPlaybackSpeed(e.target.value, true);
+          quickSpeedCloseTimer = setTimeout(hideQuickSpeedMenu, 220);
+        });
+      }
       el.quickSpeedMenu.addEventListener('click', (e) => {
-        const opt = e.target.closest('.quick-speed-opt');
-        if (!opt) return;
-        setPlaybackSpeed(opt.dataset.quickSpeed);
-        hideQuickSpeedMenu();
+        e.stopPropagation();
       });
       document.addEventListener('click', (e) => {
         if (!el.quickSpeedMenu.classList.contains('hidden') && !el.quickSpeedMenu.contains(e.target) && !el.btnQuickSpeed.contains(e.target)) {
@@ -3169,9 +3204,14 @@
       savePrefs();
     });
 
-    el.speedSelect.addEventListener('change', (e) => {
-      setPlaybackSpeed(e.target.value);
-    });
+    if (el.speedSlider) {
+      el.speedSlider.addEventListener('input', (e) => {
+        setPlaybackSpeed(e.target.value, false);
+      });
+      el.speedSlider.addEventListener('change', (e) => {
+        setPlaybackSpeed(e.target.value, true);
+      });
+    }
 
     document.querySelectorAll('.mask-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -3559,8 +3599,8 @@
     function switchTeacherTab(tab) {
       document.querySelectorAll('.t-tab-btn').forEach((b) => {
         b.className = b.dataset.tTab === tab
-          ? 't-tab-btn w-13 min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 bg-indigo-100 text-indigo-700 shadow-2xs transition'
-          : 't-tab-btn w-13 min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:bg-slate-200/70 transition';
+          ? 't-tab-btn w-12 h-12 rounded-2xl flex items-center justify-center bg-indigo-600 text-white shadow-xs transition active:scale-95'
+          : 't-tab-btn w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:bg-slate-200/70 transition active:scale-95';
       });
       document.getElementById('tTabDashboard').classList.toggle('hidden', tab !== 'dashboard');
       document.getElementById('tTabStudents').classList.toggle('hidden', tab !== 'students');
@@ -4026,6 +4066,8 @@
       closeSettings();
       clearTeacherFeedback();
       teacherPinError.classList.add('hidden');
+      const hintEl = document.getElementById('teacherPinHint');
+      if (hintEl) hintEl.classList.add('hidden');
       if (state.teacherPin) {
         teacherPinForm.classList.add('hidden');
         teacherStudioBody.classList.remove('hidden');
@@ -4040,6 +4082,14 @@
       }
       teacherStudioDialog.showModal();
     });
+
+    const btnForgotPin = document.getElementById('btnForgotPin');
+    if (btnForgotPin) {
+      btnForgotPin.addEventListener('click', () => {
+        const hintEl = document.getElementById('teacherPinHint');
+        if (hintEl) hintEl.classList.toggle('hidden');
+      });
+    }
 
     document.getElementById('btnCloseTeacherDialog').addEventListener('click', () => teacherStudioDialog.close());
     teacherStudioDialog.addEventListener('click', (e) => {
@@ -4064,7 +4114,7 @@
         const { data, error } = await state.sb.rpc('teacher_verify_pin', { p_pin: pin });
         if (error) throw error;
         if (!data) {
-          teacherPinError.textContent = 'Code PIN incorrect.';
+          teacherPinError.textContent = 'Mot de passe incorrect.';
           teacherPinError.classList.remove('hidden');
           return;
         }

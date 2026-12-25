@@ -3,7 +3,7 @@
 
 create extension if not exists pgcrypto;
 
--- 1. App configuration (stores Teacher/Parent passcode hash; default: '1234')
+-- 1. App configuration (stores Teacher/Parent passcode hash; default: 'bravo')
 create table if not exists public.app_config (
   key text primary key,
   value text not null,
@@ -11,7 +11,7 @@ create table if not exists public.app_config (
 );
 
 insert into public.app_config (key, value)
-values ('teacher_pin_hash', crypt('1234', gen_salt('bf')))
+values ('teacher_pin_hash', crypt('bravo', gen_salt('bf')))
 on conflict (key) do nothing;
 
 -- 2. Students (Name + Password only, no email required)
