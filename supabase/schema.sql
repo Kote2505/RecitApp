@@ -77,7 +77,7 @@ create or replace function public._verify_teacher_pin(p_pin text)
 returns boolean
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 declare
   v_hash text;
@@ -95,7 +95,7 @@ create or replace function public.student_login(p_name text, p_password text)
 returns table(id uuid, name text, display_name text)
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 begin
   return query
@@ -112,7 +112,7 @@ create or replace function public.teacher_verify_pin(p_pin text)
 returns boolean
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 begin
   return public._verify_teacher_pin(p_pin);
@@ -124,7 +124,7 @@ create or replace function public.teacher_update_pin(p_old_pin text, p_new_pin t
 returns boolean
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 begin
   if not public._verify_teacher_pin(p_old_pin) then
@@ -150,7 +150,7 @@ create or replace function public.teacher_create_student(
 returns table(id uuid, name text, display_name text, created_at timestamptz)
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 declare
   v_clean_name text := lower(trim(coalesce(p_name, '')));
@@ -181,7 +181,7 @@ create or replace function public.teacher_list_students(p_pin text)
 returns table(id uuid, name text, display_name text, created_at timestamptz)
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 begin
   if not public._verify_teacher_pin(p_pin) then
@@ -199,7 +199,7 @@ create or replace function public.teacher_delete_student(p_pin text, p_student_i
 returns boolean
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 begin
   if not public._verify_teacher_pin(p_pin) then
@@ -215,7 +215,7 @@ create or replace function public.teacher_upsert_pack(p_pin text, p_pack jsonb)
 returns text
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 declare
   v_id text := coalesce(nullif(trim(p_pack->>'id'), ''), 'pack-' || extract(epoch from now())::bigint::text);
@@ -253,7 +253,7 @@ create or replace function public.teacher_delete_pack(p_pin text, p_pack_id text
 returns boolean
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 begin
   if not public._verify_teacher_pin(p_pin) then
@@ -278,7 +278,7 @@ returns table(
 )
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 begin
   if not public._verify_teacher_pin(p_pin) then
