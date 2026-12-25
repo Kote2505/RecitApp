@@ -492,8 +492,8 @@
           </button>
         </div>
 
-        <!-- Group 1: Library / Texts -->
-        <div class="space-y-1.5">
+        <!-- Group 1: Library / Texts (Admin only) -->
+        <div id="secGroupPack" class="admin-only-setting space-y-1.5">
           <h3 id="lblSecPack" class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Texte</h3>
           <div class="bg-white rounded-2xl border border-slate-200/60 shadow-2xs p-3 space-y-2.5">
             <div class="flex gap-2">
@@ -513,7 +513,7 @@
         <div class="space-y-1.5">
           <h3 id="lblSecListen" class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Mode Écoute</h3>
           <div class="bg-white rounded-2xl border border-slate-200/60 shadow-2xs divide-y divide-slate-100 overflow-hidden">
-            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div id="secRowVoiceTone" class="admin-only-setting px-3.5 py-2.5 flex items-center justify-between gap-2">
               <label for="voiceToneSelect" id="lblVoiceTone" class="font-medium text-slate-700 text-xs">Ton de la voix</label>
               <select id="voiceToneSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
                 <option id="optToneRecitation" value="recitation" selected>Récitation (poésie)</option>
@@ -565,7 +565,7 @@
               </select>
             </div>
 
-            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div id="secRowRepeatBlurStyle" class="admin-only-setting px-3.5 py-2.5 flex items-center justify-between gap-2">
               <label for="repeatBlurStyleSelect" id="lblRepeatBlurStyle" class="font-medium text-slate-700 text-xs">Type de flou</label>
               <select id="repeatBlurStyleSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
                 <option id="optBlurGradual" value="gradual" selected>Flou progressif</option>
@@ -598,7 +598,7 @@
               </select>
             </div>
 
-            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div id="secRowHintMode" class="admin-only-setting px-3.5 py-2.5 flex items-center justify-between gap-2">
               <label for="hintModeSelect" id="lblHintMode" class="font-medium text-slate-700 text-xs">Style d'indice</label>
               <select id="hintModeSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
                 <option id="optHintBoth" value="both" selected>Voix + Affichage</option>
@@ -607,7 +607,7 @@
               </select>
             </div>
 
-            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div id="secRowStrictness" class="admin-only-setting px-3.5 py-2.5 flex items-center justify-between gap-2">
               <label for="strictnessSelect" id="lblStrictness" class="font-medium text-slate-700 text-xs">Précision vocale</label>
               <select id="strictnessSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
                 <option id="optStrictAccurate" value="accurate" selected>Précis (prononciation)</option>
@@ -623,8 +623,8 @@
           </div>
         </div>
 
-        <!-- Group 5: Practice Without Mic -->
-        <div class="space-y-1.5">
+        <!-- Group 5: Practice Without Mic (Admin only) -->
+        <div id="secGroupTest" class="admin-only-setting space-y-1.5">
           <h3 id="lblSecTest" class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Tester sans micro</h3>
           <div class="bg-white rounded-2xl border border-slate-200/60 shadow-2xs p-3 space-y-2">
             <form id="testInputForm" class="flex gap-1.5">
@@ -635,8 +635,8 @@
           </div>
         </div>
 
-        <!-- Teacher / Parent Studio Launcher (Admin Panel Always FR) -->
-        <div class="pt-1 pb-2">
+        <!-- Teacher / Parent Studio Launcher (Admin only) -->
+        <div id="secGroupTeacher" class="admin-only-setting pt-1 pb-2">
           <button id="btnOpenTeacherStudio" type="button" class="w-full min-h-[44px] py-2.5 px-3 rounded-2xl bg-white hover:bg-indigo-50 text-indigo-600 border border-slate-200/70 shadow-2xs text-xs font-semibold flex items-center justify-center gap-2 transition active:scale-[0.99]">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
@@ -677,16 +677,24 @@
         <button id="btnStudentSubmit" type="submit" class="w-full min-h-[44px] py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-bold shadow-sm transition">Se connecter</button>
       </form>
 
-      <!-- Hidden 2-Step Guest Access -->
+      <!-- Hidden 2-Step Extra Options: Admin or Guest -->
       <div class="pt-2 border-t border-slate-100 text-center space-y-2">
         <button id="btnShowGuestStep" type="button" class="min-h-[36px] px-3 text-[11px] font-medium text-slate-400 hover:text-slate-600 transition">
           Autres options
         </button>
-        <div id="guestExtraStep" class="hidden p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-start space-y-2.5">
-          <p id="lblGuestNote" class="text-[11px] text-slate-600 leading-snug">Sans compte élève, ta progression ne sera pas enregistrée pour ton enseignant.</p>
-          <button id="btnConfirmGuest" type="button" class="w-full min-h-[42px] py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition">
-            Continuer en mode invité
+        <div id="guestExtraStep" class="hidden p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-start space-y-2">
+          <button id="btnLoginOpenAdmin" type="button" class="w-full min-h-[42px] py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 text-xs font-bold flex items-center justify-center gap-2 transition">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span>Espace Enseignant / Admin</span>
           </button>
+          <div class="pt-1 space-y-1.5">
+            <p id="lblGuestNote" class="text-[11px] text-slate-500 leading-snug text-center">Sans compte élève, ta progression ne sera pas enregistrée.</p>
+            <button id="btnConfirmGuest" type="button" class="w-full min-h-[40px] py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold transition">
+              Continuer en mode invité
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -831,12 +839,22 @@
             </div>
           </div>
 
-          <!-- Tab: Packs -->
+          <!-- Tab: Packs (TTS Text + Quran Tartil) -->
           <div id="tTabPacks" class="hidden space-y-4">
-            <form id="teacherAddPackForm" class="space-y-2.5">
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200/70">
+              <button id="btnCreatorModeTts" type="button" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-white text-slate-900 shadow-2xs text-xs font-bold transition">
+                Texte libre (Voix TTS)
+              </button>
+              <button id="btnCreatorModeQuran" type="button" class="min-h-[40px] px-3 py-1.5 rounded-xl text-slate-600 hover:text-slate-900 text-xs font-semibold transition">
+                Coran (Tartil)
+              </button>
+            </div>
+
+            <!-- Creator 1: Free Text + Cloudflare Neural TTS -->
+            <form id="teacherAddPackForm" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input id="tPackTitle" type="text" required placeholder="Titre du texte" class="px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                <input id="tPackAuthor" type="text" placeholder="Auteur (optionnel)" class="px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="tPackTitle" type="text" required placeholder="Titre du texte" class="px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="tPackAuthor" type="text" placeholder="Auteur (optionnel)" class="px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <select id="tPackLang" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold">
@@ -844,9 +862,9 @@
                   <option value="ar-SA">Arabe RTL (ar-SA)</option>
                   <option value="en-US">Anglais (en-US)</option>
                 </select>
-                <input id="tPackLevel" type="text" placeholder="Niveau (ex: CM1)" class="px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="tPackLevel" type="text" placeholder="Niveau (ex: CM1)" class="px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
-              <div class="grid grid-cols-2 gap-2">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <select id="tPackTone" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold">
                   <option value="recitation" selected>Ton : Récitation (poésie)</option>
                   <option value="story">Ton : Narration (histoire)</option>
@@ -855,18 +873,103 @@
                   <option value="verses" selected>Format : Vers / Lignes</option>
                   <option value="prose">Format : Texte continu</option>
                 </select>
+                <select id="tPackVoice" aria-label="Voix" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold"></select>
               </div>
-              <textarea id="tPackText" rows="5" required placeholder="Collez le texte ici (vers par ligne ou paragraphe continu)..." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] text-slate-500">Voix : synthèse vocale auto (ou import .json)</span>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Publier</button>
+              <textarea id="tPackText" rows="5" required placeholder="Collez le texte ici (vers par ligne ou paragraphe continu)..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+
+              <div id="tPackProgressWrap" class="hidden space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-indigo-700">
+                  <span id="tPackProgressText">Génération audio...</span>
+                  <span id="tPackProgressPct">0%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-indigo-100 overflow-hidden">
+                  <div id="tPackProgressBar" class="h-full bg-indigo-600 transition-all duration-200" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <input id="tPackAutoAudio" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded" />
+                  <span>Générer voix naturelle (Cloudflare)</span>
+                </label>
+                <div class="flex items-center gap-2">
+                  <button id="btnPreviewTts" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition">
+                    Écouter extrait
+                  </button>
+                  <button id="btnSubmitAddPack" type="submit" class="min-h-[38px] px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                    Publier
+                  </button>
+                </div>
               </div>
             </form>
+
+            <!-- Creator 2: Quran Tartil Importer -->
+            <form id="teacherAddQuranForm" class="hidden p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label for="qSurahSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Sourate</label>
+                  <select id="qSurahSelect" required class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold"></select>
+                </div>
+                <div>
+                  <label for="qQariSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Récitant (Tartil)</label>
+                  <select id="qQariSelect" required class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold"></select>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label for="qAyahFrom" class="block text-[11px] font-bold text-slate-600 mb-1">Verset début</label>
+                  <input id="qAyahFrom" type="number" min="1" value="1" required class="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold" />
+                </div>
+                <div>
+                  <label for="qAyahTo" class="block text-[11px] font-bold text-slate-600 mb-1">Verset fin</label>
+                  <input id="qAyahTo" type="number" min="1" value="7" required class="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold" />
+                </div>
+                <div>
+                  <label for="qPackLevel" class="block text-[11px] font-bold text-slate-600 mb-1">Niveau</label>
+                  <input id="qPackLevel" type="text" placeholder="ex: Coran" value="Coran" class="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white" />
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span class="text-[11px] text-slate-500">Texte arabe Uthmani + audio Tartil officiel (0 stockage Supabase)</span>
+                <div class="flex items-center gap-2">
+                  <button id="btnPreviewQuran" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition">
+                    Écouter 1er verset
+                  </button>
+                  <button id="btnSubmitAddQuran" type="submit" class="min-h-[38px] px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                    Charger &amp; Publier
+                  </button>
+                </div>
+              </div>
+            </form>
+
             <div id="tCloudPacksList" class="space-y-1.5 pt-2 border-t border-slate-100"></div>
           </div>
 
-          <!-- Tab: Security / Password -->
+          <!-- Tab: Security, Qari & Storage -->
           <div id="tTabSecurity" class="hidden max-w-2xl mx-auto space-y-4">
+            <form id="teacherAudioSettingsForm" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+              <div class="font-bold text-slate-800">Audio, Qari par défaut &amp; Nettoyage Supabase</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="tDefaultQari" class="block text-[11px] font-bold text-slate-600 mb-1">Qari par défaut (Coran Tartil)</label>
+                  <select id="tDefaultQari" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold"></select>
+                </div>
+                <div>
+                  <label for="tAudioRetention" class="block text-[11px] font-bold text-slate-600 mb-1">Rétention audio TTS (nb max de textes)</label>
+                  <input id="tAudioRetention" type="number" min="1" max="200" value="15" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold" />
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500 leading-snug">Les audios des textes plus anciens au-delà de cette limite sont effacés automatiquement de Supabase lors des nouvelles publications.</p>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button id="btnPruneAudioNow" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition">
+                  Nettoyer anciens audios
+                </button>
+                <button type="submit" class="min-h-[40px] px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                  Enregistrer
+                </button>
+              </div>
+            </form>
+
             <form id="teacherChangePinForm" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
               <div class="font-bold text-slate-800">Modifier le mot de passe Parent / Enseignant</div>
               <div class="flex gap-2 items-center">
@@ -874,6 +977,12 @@
                 <button type="submit" class="min-h-[42px] px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-bold transition">Modifier</button>
               </div>
             </form>
+
+            <div class="pt-1 flex justify-end">
+              <button id="btnAdminLogout" type="button" class="min-h-[40px] px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+                Verrouiller la session Admin
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1238,6 +1347,7 @@
       student: null,
       bestScores: {},
       teacherPin: null,
+      teacherSettings: { default_qari: 'ar.husary', audio_retention_packs: 15 },
       sb: null
     };
 
@@ -1616,7 +1726,7 @@
       let s = raw.toLowerCase().trim();
       s = s.replace(/[.,!?;:«»"'()\[\]{}—–\-،؛؟…]/g, '');
       if (lang && lang.toLowerCase().startsWith('ar')) {
-        s = s.replace(/[\u064B-\u065F\u0670\u0640]/g, '');
+        s = s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u06DD]/g, '');
         s = s.replace(/[أإآٱ]/g, 'ا')
              .replace(/ة/g, 'ه')
              .replace(/ى/g, 'ي')
@@ -1836,7 +1946,8 @@
 
         const subSpan = document.createElement('div');
         subSpan.className = 'text-[10px] text-slate-400 truncate';
-        const toneLabel = getPackTone(p) === 'story' ? L.toneStory : L.toneRecitation;
+        const pTone = getPackTone(p);
+        const toneLabel = pTone === 'story' ? L.toneStory : (pTone === 'tartil' ? 'Coran (Tartil)' : L.toneRecitation);
         const srcTag = p._source === 'cloud' ? ` · ${L.libraryBadgeCloud}` : (p._source === 'custom' ? ` · ${L.libraryBadgeSaved}` : '');
         subSpan.textContent = `${toneLabel}${srcTag}`;
 
@@ -2019,11 +2130,17 @@
       el.segmentsList.appendChild(container);
     }
 
+    function getSegmentAudioSrc(seg) {
+      return (seg && (seg.audioUrl || seg.audioBase64)) || '';
+    }
+
     function getTonePlaybackMultiplier() {
+      if (state.voiceTone === 'tartil') return 1.0;
       return state.voiceTone === 'story' ? 1.03 : 0.96;
     }
 
     function getTonePauseMs() {
+      if (state.voiceTone === 'tartil') return 260;
       return state.voiceTone === 'story' ? 130 : 420;
     }
 
@@ -2033,6 +2150,19 @@
       if ('preservesPitch' in audio) audio.preservesPitch = true;
       if ('mozPreservesPitch' in audio) audio.mozPreservesPitch = true;
       if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
+    }
+
+    function speakWithBrowserFallback(text, lang, tone, onDone) {
+      if (!('speechSynthesis' in window)) return false;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang || 'fr-FR';
+      u.rate = state.speed * (tone === 'story' ? 1.02 : 0.91);
+      u.pitch = tone === 'story' ? 1.05 : 0.96;
+      u.onend = onDone;
+      u.onerror = onDone;
+      window.speechSynthesis.speak(u);
+      return true;
     }
 
     function playSegment(idx) {
@@ -2062,21 +2192,24 @@
       };
 
       const seg = pack.segments[idx];
-      if (seg.audioBase64) {
-        state.audioEl.src = seg.audioBase64;
+      const audioSrc = getSegmentAudioSrc(seg);
+      if (audioSrc) {
+        state.audioEl.onended = null;
+        state.audioEl.onerror = null;
+        state.audioEl.src = audioSrc;
         applyPlaybackRate(state.audioEl);
         state.audioEl.onended = advanceAfterSegment;
-        state.audioEl.play().catch(() => {
-          showToast(t().toastAudio);
-          stopAudio();
-        });
-      } else if ('speechSynthesis' in window) {
-        const u = new SpeechSynthesisUtterance(seg.text);
-        u.lang = pack.language || 'fr-FR';
-        u.rate = state.speed * (state.voiceTone === 'story' ? 1.02 : 0.91);
-        u.pitch = state.voiceTone === 'story' ? 1.05 : 0.96;
-        u.onend = advanceAfterSegment;
-        window.speechSynthesis.speak(u);
+        const fallbackToSpeech = () => {
+          if (!speakWithBrowserFallback(seg.text, pack.language, state.voiceTone, advanceAfterSegment)) {
+            showToast(t().toastAudio);
+            stopAudio();
+          }
+        };
+        state.audioEl.onerror = fallbackToSpeech;
+        state.audioEl.play().catch(fallbackToSpeech);
+      } else if (!speakWithBrowserFallback(seg.text, pack.language, state.voiceTone, advanceAfterSegment)) {
+        showToast(t().toastAudio);
+        stopAudio();
       }
     }
 
@@ -2759,26 +2892,25 @@
         }
       };
 
-      if (seg.audioBase64) {
+      const audioSrc = getSegmentAudioSrc(seg);
+      if (audioSrc) {
         state.audioEl.pause();
-        state.audioEl.src = seg.audioBase64;
+        state.audioEl.onended = null;
+        state.audioEl.onerror = null;
+        state.audioEl.src = audioSrc;
         applyPlaybackRate(state.audioEl);
         state.audioEl.onended = scheduleNext;
-        state.audioEl.play().catch(() => {
-          state.repeatPlayingAudio = false;
-          el.btnRepeatListen.classList.remove('siri-listen-active');
-          showToast(t().toastAudio);
-        });
-      } else if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(seg.text);
-        u.lang = pack.language || 'fr-FR';
-        const tone = getPackTone(pack);
-        u.rate = state.speed * getTonePlaybackMultiplier();
-        u.pitch = tone === 'recitation' ? 0.96 : 1.04;
-        u.onend = scheduleNext;
-        window.speechSynthesis.speak(u);
-      } else {
+        const fallbackToSpeech = () => {
+          const tone = getPackTone(pack);
+          if (!speakWithBrowserFallback(seg.text, pack.language, tone, scheduleNext)) {
+            state.repeatPlayingAudio = false;
+            el.btnRepeatListen.classList.remove('siri-listen-active');
+            showToast(t().toastAudio);
+          }
+        };
+        state.audioEl.onerror = fallbackToSpeech;
+        state.audioEl.play().catch(fallbackToSpeech);
+      } else if (!speakWithBrowserFallback(seg.text, pack.language, getPackTone(pack), scheduleNext)) {
         playRepeatModel(idx + 1);
       }
     }
@@ -3364,19 +3496,41 @@
       updateStudentBar();
     }
 
+    function isAdminRole() {
+      return Boolean(state.teacherPin);
+    }
+
+    function adaptSettingsByRole() {
+      const isAdmin = isAdminRole();
+      document.querySelectorAll('.admin-only-setting').forEach((node) => {
+        node.classList.toggle('hidden', !isAdmin);
+      });
+    }
+
     function updateStudentBar() {
       const nameEl = document.getElementById('studentNameDisplay');
       const syncEl = document.getElementById('studentSyncStatus');
       const btnEl = document.getElementById('btnStudentAuthAction');
       const L = t();
+      adaptSettingsByRole();
       if (el.headerStudentName) {
-        el.headerStudentName.textContent = state.student ? (state.student.display_name || state.student.name) : L.studentGuest;
+        if (state.student) {
+          el.headerStudentName.textContent = state.student.display_name || state.student.name;
+        } else if (isAdminRole()) {
+          el.headerStudentName.textContent = 'Admin';
+        } else {
+          el.headerStudentName.textContent = L.studentGuest;
+        }
       }
       if (!nameEl || !syncEl || !btnEl) return;
 
       if (state.student) {
         nameEl.textContent = state.student.display_name || state.student.name;
         syncEl.textContent = state.sb ? L.studentSyncCloud : L.studentSyncLocal;
+        btnEl.textContent = L.studentLogoutBtn;
+      } else if (isAdminRole()) {
+        nameEl.textContent = 'Enseignant / Admin';
+        syncEl.textContent = 'Options complètes';
         btnEl.textContent = L.studentLogoutBtn;
       } else {
         nameEl.textContent = L.studentGuest;
@@ -3453,6 +3607,7 @@
     const btnShowGuestStep = document.getElementById('btnShowGuestStep');
     const guestExtraStep = document.getElementById('guestExtraStep');
     const btnConfirmGuest = document.getElementById('btnConfirmGuest');
+    const btnLoginOpenAdmin = document.getElementById('btnLoginOpenAdmin');
 
     function isGuestAuthorized() {
       try { return sessionStorage.getItem('reciteplayer_guest') === '1'; } catch (e) { return false; }
@@ -3468,14 +3623,15 @@
     }
 
     studentLoginDialog.addEventListener('cancel', (e) => {
-      if (!state.student && !isGuestAuthorized()) {
+      if (!state.student && !isGuestAuthorized() && !state.teacherPin) {
         e.preventDefault();
       }
     });
 
     document.getElementById('btnStudentAuthAction').addEventListener('click', () => {
-      if (state.student) {
+      if (state.student || state.teacherPin) {
         state.student = null;
+        state.teacherPin = null;
         localStorage.removeItem('reciteplayer_student');
         try { sessionStorage.removeItem('reciteplayer_guest'); } catch (e) {}
         updateStudentBar();
@@ -3488,7 +3644,7 @@
     });
 
     btnCloseStudentDialog.addEventListener('click', () => {
-      if (state.student || isGuestAuthorized()) studentLoginDialog.close();
+      if (state.student || isGuestAuthorized() || state.teacherPin) studentLoginDialog.close();
     });
 
     btnShowGuestStep.addEventListener('click', () => {
@@ -3496,7 +3652,14 @@
       btnShowGuestStep.classList.add('hidden');
     });
 
+    if (btnLoginOpenAdmin) {
+      btnLoginOpenAdmin.addEventListener('click', () => {
+        if (typeof openTeacherStudioModal === 'function') openTeacherStudioModal();
+      });
+    }
+
     btnConfirmGuest.addEventListener('click', () => {
+      state.teacherPin = null;
       try { sessionStorage.setItem('reciteplayer_guest', '1'); } catch (e) {}
       updateStudentBar();
       studentLoginDialog.close();
@@ -3534,6 +3697,7 @@
           studentLoginError.classList.remove('hidden');
           return;
         }
+        state.teacherPin = null;
         state.student = data[0];
         localStorage.setItem('reciteplayer_student', JSON.stringify(state.student));
         try { sessionStorage.removeItem('reciteplayer_guest'); } catch (e) {}
@@ -4062,7 +4226,7 @@
       }
     }
 
-    document.getElementById('btnOpenTeacherStudio').addEventListener('click', () => {
+    function openTeacherStudioModal() {
       closeSettings();
       clearTeacherFeedback();
       teacherPinError.classList.add('hidden');
@@ -4080,8 +4244,10 @@
         teacherStudioBody.classList.add('hidden');
         setTeacherFullscreen(false);
       }
-      teacherStudioDialog.showModal();
-    });
+      if (!teacherStudioDialog.open) teacherStudioDialog.showModal();
+    }
+
+    document.getElementById('btnOpenTeacherStudio').addEventListener('click', openTeacherStudioModal);
 
     const btnForgotPin = document.getElementById('btnForgotPin');
     if (btnForgotPin) {
@@ -4096,7 +4262,7 @@
       if (e.target === teacherStudioDialog) teacherStudioDialog.close();
     });
     studentLoginDialog.addEventListener('click', (e) => {
-      if (e.target === studentLoginDialog && (state.student || isGuestAuthorized())) {
+      if (e.target === studentLoginDialog && (state.student || isGuestAuthorized() || state.teacherPin)) {
         studentLoginDialog.close();
       }
     });
@@ -4119,6 +4285,8 @@
           return;
         }
         state.teacherPin = pin;
+        updateStudentBar();
+        if (studentLoginDialog.open) studentLoginDialog.close();
         teacherPinForm.classList.add('hidden');
         teacherStudioBody.classList.remove('hidden');
         setTeacherFullscreen(true);
@@ -4140,9 +4308,200 @@
       loadTeacherData().then(() => showTeacherFeedback('Données actualisées.', 'success'));
     });
 
+    const TTS_VOICE_CATALOG = {
+      fr: [
+        { id: 'fr-FR-DeniseNeural', label: 'Denise (FR · Femme, claire)' },
+        { id: 'fr-FR-HenriNeural', label: 'Henri (FR · Homme, posé)' },
+        { id: 'fr-FR-EloiseNeural', label: 'Éloïse (FR · Jeune, douce)' },
+        { id: 'fr-FR-VivienneMultilingualNeural', label: 'Vivienne (FR · Naturelle)' }
+      ],
+      ar: [
+        { id: 'ar-SA-ZariyahNeural', label: 'Zariyah (AR · Femme, Fusha)' },
+        { id: 'ar-SA-HamedNeural', label: 'Hamed (AR · Homme, Fusha)' },
+        { id: 'ar-MA-JamalNeural', label: 'Jamal (AR · Homme, Maroc)' },
+        { id: 'ar-MA-MounaNeural', label: 'Mouna (AR · Femme, Maroc)' },
+        { id: 'ar-EG-SalmaNeural', label: 'Salma (AR · Femme, expressive)' }
+      ],
+      en: [
+        { id: 'en-US-AriaNeural', label: 'Aria (EN · Female, warm)' },
+        { id: 'en-US-GuyNeural', label: 'Guy (EN · Male, clear)' },
+        { id: 'en-US-JennyNeural', label: 'Jenny (EN · Female, soft)' }
+      ]
+    };
+
+    const QURAN_QARIS = [
+      { id: 'ar.husary', label: 'Al-Husary · الحصري (Tartil pédagogique)' },
+      { id: 'ar.husarymujawwad', label: 'Al-Husary (Mujawwad) · الحصري المجود' },
+      { id: 'ar.alafasy', label: 'Mishary Alafasy · مشاري العفاسي' },
+      { id: 'ar.abdulsamad', label: 'Abdul Basit · عبد الباسط عبد الصمد' },
+      { id: 'ar.mahermuaiqly', label: 'Maher Al-Muaiqly · ماهر المعيقلي' },
+      { id: 'ar.hudhaify', label: 'Al-Hudhaify · علي الحذيفي' },
+      { id: 'ar.abdurrahmaansudais', label: 'As-Sudais · عبد الرحمن السديس' },
+      { id: 'ar.shaatree', label: 'Ash-Shatri · أبو بكر الشاطري' },
+      { id: 'ar.aymanswoaid', label: 'Ayman Sowaid · أيمن سويد' }
+    ];
+
+    let cachedSurahList = null;
+    let previewAudioObj = null;
+
+    function stopStudioPreviewAudio() {
+      if (previewAudioObj) {
+        try { previewAudioObj.pause(); } catch (e) {}
+        previewAudioObj = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function populateTtsVoiceSelect() {
+      const langSel = document.getElementById('tPackLang');
+      const voiceSel = document.getElementById('tPackVoice');
+      if (!langSel || !voiceSel) return;
+      const key = (langSel.value || 'fr-FR').slice(0, 2).toLowerCase();
+      const voices = TTS_VOICE_CATALOG[key] || TTS_VOICE_CATALOG.fr;
+      voiceSel.innerHTML = '';
+      voices.forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.id;
+        opt.textContent = v.label;
+        voiceSel.appendChild(opt);
+      });
+    }
+
+    function populateQariSelects() {
+      const defQari = (state.teacherSettings && state.teacherSettings.default_qari) || 'ar.husary';
+      ['tDefaultQari', 'qQariSelect'].forEach((id) => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        sel.innerHTML = '';
+        QURAN_QARIS.forEach((q) => {
+          const opt = document.createElement('option');
+          opt.value = q.id;
+          opt.textContent = q.label;
+          sel.appendChild(opt);
+        });
+        sel.value = QURAN_QARIS.some((q) => q.id === defQari) ? defQari : 'ar.husary';
+      });
+      const retEl = document.getElementById('tAudioRetention');
+      if (retEl && state.teacherSettings) {
+        retEl.value = String(state.teacherSettings.audio_retention_packs || 15);
+      }
+    }
+
+    async function ensureSurahListLoaded() {
+      const sel = document.getElementById('qSurahSelect');
+      if (!sel) return;
+      if (!cachedSurahList) {
+        try {
+          const res = await fetch('https://api.alquran.cloud/v1/surah');
+          const j = await res.json();
+          if (j && Array.isArray(j.data) && j.data.length === 114) {
+            cachedSurahList = j.data;
+          }
+        } catch (e) {}
+      }
+      if (!cachedSurahList) {
+        if (sel.options.length === 0) {
+          sel.innerHTML = '<option value="1">1 · الفاتحة (Al-Fatiha · 7 v.)</option><option value="112">112 · الإخلاص (Al-Ikhlas · 4 v.)</option><option value="113">113 · الفلق (Al-Falaq · 5 v.)</option><option value="114">114 · الناس (An-Nas · 6 v.)</option>';
+        }
+        return;
+      }
+      if (sel.options.length !== cachedSurahList.length) {
+        const prev = sel.value || '1';
+        sel.innerHTML = '';
+        cachedSurahList.forEach((s) => {
+          const opt = document.createElement('option');
+          opt.value = String(s.number);
+          opt.dataset.ayahs = String(s.numberOfAyahs);
+          opt.textContent = `${s.number} · ${s.name} (${s.englishName} · ${s.numberOfAyahs} v.)`;
+          sel.appendChild(opt);
+        });
+        sel.value = prev;
+      }
+      syncSurahAyahBounds();
+    }
+
+    function syncSurahAyahBounds() {
+      const sel = document.getElementById('qSurahSelect');
+      const fromEl = document.getElementById('qAyahFrom');
+      const toEl = document.getElementById('qAyahTo');
+      if (!sel || !fromEl || !toEl) return;
+      const opt = sel.options[sel.selectedIndex];
+      const maxAyahs = Number((opt && opt.dataset.ayahs) || (sel.value === '112' ? 4 : 7)) || 7;
+      fromEl.max = String(maxAyahs);
+      toEl.max = String(maxAyahs);
+      if (Number(fromEl.value) < 1 || Number(fromEl.value) > maxAyahs) fromEl.value = '1';
+      if (Number(toEl.value) < Number(fromEl.value) || Number(toEl.value) > maxAyahs) {
+        toEl.value = String(Math.min(maxAyahs, Math.max(Number(fromEl.value), Math.min(maxAyahs, 10))));
+      }
+    }
+
+    async function deletePackAudioFolder(packId) {
+      if (!state.sb || !packId) return;
+      try {
+        const { data: files, error: listErr } = await state.sb.storage.from('pack-audio').list(packId, { limit: 500 });
+        if (listErr || !Array.isArray(files) || files.length === 0) return;
+        const paths = files.filter((f) => f && f.name).map((f) => `${packId}/${f.name}`);
+        if (paths.length > 0) {
+          await state.sb.storage.from('pack-audio').remove(paths);
+        }
+      } catch (e) {}
+    }
+
+    async function pruneOldTtsAudio(keepOverride) {
+      if (!state.sb || !state.teacherPin) return 0;
+      const keepN = Math.max(1, Number(keepOverride || (state.teacherSettings && state.teacherSettings.audio_retention_packs) || 15));
+      const ttsPacks = (state.cloudPacks || []).filter((pk) => pk && pk.settings && pk.settings.ttsAudioStored);
+      if (ttsPacks.length <= keepN) return 0;
+
+      const toPrune = ttsPacks.slice(keepN);
+      let pruned = 0;
+      for (const oldPk of toPrune) {
+        try {
+          await deletePackAudioFolder(oldPk.id);
+          const cleanedSegments = (oldPk.segments || []).map((s) => {
+            const copy = { ...s };
+            delete copy.audioUrl;
+            return copy;
+          });
+          const updatedPack = {
+            id: oldPk.id,
+            title: oldPk.title,
+            author: oldPk.author || '',
+            language: oldPk.language || 'fr-FR',
+            dir: oldPk.dir || 'ltr',
+            level: oldPk.level || '',
+            settings: { ...(oldPk.settings || {}), ttsAudioStored: false },
+            segments: cleanedSegments
+          };
+          await state.sb.rpc('teacher_upsert_pack', { p_pin: state.teacherPin, p_pack: updatedPack });
+          pruned++;
+        } catch (e) {}
+      }
+      return pruned;
+    }
+
+    async function loadTeacherSettings() {
+      if (!state.sb || !state.teacherPin) return;
+      try {
+        const { data, error } = await state.sb.rpc('teacher_get_settings', { p_pin: state.teacherPin });
+        if (!error && data) {
+          state.teacherSettings = {
+            default_qari: data.default_qari || 'ar.husary',
+            audio_retention_packs: Number(data.audio_retention_packs) || 15
+          };
+        }
+      } catch (e) {}
+      populateQariSelects();
+    }
+
+    populateTtsVoiceSelect();
+    populateQariSelects();
+
     async function loadTeacherData() {
       if (!state.sb || !state.teacherPin) return;
       try {
+        await loadTeacherSettings();
+        ensureSurahListLoaded();
         const [stRes, attRes] = await Promise.all([
           state.sb.rpc('teacher_list_students', { p_pin: state.teacherPin }),
           state.sb.rpc('teacher_list_attempts', { p_pin: state.teacherPin })
@@ -4212,14 +4571,17 @@
           row.className = 'p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2';
           const title = document.createElement('span');
           title.className = 'font-bold text-slate-800 truncate';
-          const pkTone = getPackTone(pk) === 'story' ? 'Narration' : 'Récitation';
+          const pkToneVal = getPackTone(pk);
+          const pkTone = pkToneVal === 'story' ? 'Narration' : (pkToneVal === 'tartil' ? 'Coran · Tartil' : 'Récitation');
           const pkLayout = getPackLayout(pk) === 'prose' ? 'Continu' : 'Vers';
-          title.textContent = `${(pk.language || 'fr').slice(0, 2).toUpperCase()} · ${pk.title} (${pkTone}, ${pkLayout})`;
+          const audioTag = (pk.segments || []).some((s) => s.audioUrl || s.audioBase64) ? ' · 🔊' : '';
+          title.textContent = `${(pk.language || 'fr').slice(0, 2).toUpperCase()} · ${pk.title} (${pkTone}, ${pkLayout})${audioTag}`;
           const del = document.createElement('button');
           del.type = 'button';
           del.className = 'px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] shrink-0';
           del.textContent = 'Supprimer';
           del.addEventListener('click', async () => {
+            await deletePackAudioFolder(pk.id);
             const { error } = await state.sb.rpc('teacher_delete_pack', { p_pin: state.teacherPin, p_pack_id: pk.id });
             if (error) {
               showTeacherFeedback(error.message || 'Erreur lors de la suppression.', 'error');
@@ -4295,6 +4657,87 @@
       }
     });
 
+    function setPackCreatorMode(mode) {
+      const isQuran = mode === 'quran';
+      const ttsForm = document.getElementById('teacherAddPackForm');
+      const quranForm = document.getElementById('teacherAddQuranForm');
+      const btnTts = document.getElementById('btnCreatorModeTts');
+      const btnQuran = document.getElementById('btnCreatorModeQuran');
+      if (ttsForm) ttsForm.classList.toggle('hidden', isQuran);
+      if (quranForm) quranForm.classList.toggle('hidden', !isQuran);
+      if (btnTts) {
+        btnTts.className = !isQuran
+          ? 'min-h-[40px] px-3 py-1.5 rounded-xl bg-white text-slate-900 shadow-2xs text-xs font-bold transition'
+          : 'min-h-[40px] px-3 py-1.5 rounded-xl text-slate-600 hover:text-slate-900 text-xs font-semibold transition';
+      }
+      if (btnQuran) {
+        btnQuran.className = isQuran
+          ? 'min-h-[40px] px-3 py-1.5 rounded-xl bg-white text-slate-900 shadow-2xs text-xs font-bold transition'
+          : 'min-h-[40px] px-3 py-1.5 rounded-xl text-slate-600 hover:text-slate-900 text-xs font-semibold transition';
+      }
+      if (isQuran) ensureSurahListLoaded();
+    }
+
+    const btnCreatorModeTts = document.getElementById('btnCreatorModeTts');
+    const btnCreatorModeQuran = document.getElementById('btnCreatorModeQuran');
+    if (btnCreatorModeTts) btnCreatorModeTts.addEventListener('click', () => setPackCreatorMode('tts'));
+    if (btnCreatorModeQuran) btnCreatorModeQuran.addEventListener('click', () => setPackCreatorMode('quran'));
+
+    const tPackLangEl = document.getElementById('tPackLang');
+    if (tPackLangEl) tPackLangEl.addEventListener('change', populateTtsVoiceSelect);
+
+    const qSurahSelectEl = document.getElementById('qSurahSelect');
+    if (qSurahSelectEl) qSurahSelectEl.addEventListener('change', syncSurahAyahBounds);
+
+    async function synthesizeSegmentMp3(text, lang, tone, voice) {
+      const res = await fetch('/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, lang, tone, voice })
+      });
+      if (!res.ok) {
+        let detail = `HTTP ${res.status}`;
+        try {
+          const j = await res.json();
+          if (j && j.error) detail = j.error;
+        } catch (e) {}
+        throw new Error(detail);
+      }
+      const blob = await res.blob();
+      if (!blob || blob.size < 128) throw new Error('Audio vide reçu du service TTS');
+      return blob;
+    }
+
+    const btnPreviewTts = document.getElementById('btnPreviewTts');
+    if (btnPreviewTts) {
+      btnPreviewTts.addEventListener('click', async () => {
+        stopStudioPreviewAudio();
+        const lang = (document.getElementById('tPackLang') && document.getElementById('tPackLang').value) || 'fr-FR';
+        const tone = (document.getElementById('tPackTone') && document.getElementById('tPackTone').value) || 'recitation';
+        const voice = (document.getElementById('tPackVoice') && document.getElementById('tPackVoice').value) || '';
+        const rawText = (document.getElementById('tPackText') && document.getElementById('tPackText').value.trim()) || '';
+        const firstLine = rawText.split(/\n+/).map((l) => l.trim()).find(Boolean)
+          || (lang.startsWith('ar') ? 'بِسْمِ اللَّهِ، أَقْرَأُ دَرْسِي بِصَوْتٍ وَاضِحٍ.' : (lang.startsWith('en') ? 'Hello, I am reciting my lesson clearly.' : 'Bonjour, voici un aperçu de la voix naturelle.'));
+
+        const prevText = btnPreviewTts.textContent;
+        btnPreviewTts.disabled = true;
+        btnPreviewTts.textContent = 'Chargement...';
+        try {
+          const blob = await synthesizeSegmentMp3(firstLine, lang, tone, voice);
+          const url = URL.createObjectURL(blob);
+          previewAudioObj = new Audio(url);
+          previewAudioObj.onended = () => URL.revokeObjectURL(url);
+          await previewAudioObj.play();
+        } catch (err) {
+          speakWithBrowserFallback(firstLine, lang, tone, () => {});
+          showTeacherFeedback(`Aperçu navigateur (TTS Cloudflare indisponible ici : ${err.message})`, 'info');
+        } finally {
+          btnPreviewTts.disabled = false;
+          btnPreviewTts.textContent = prevText;
+        }
+      });
+    }
+
     document.getElementById('teacherAddPackForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!state.sb || !state.teacherPin) return;
@@ -4304,39 +4747,239 @@
       const level = document.getElementById('tPackLevel').value.trim();
       const tone = (document.getElementById('tPackTone') && document.getElementById('tPackTone').value) || 'recitation';
       const layout = (document.getElementById('tPackLayout') && document.getElementById('tPackLayout').value) || 'verses';
+      const voice = (document.getElementById('tPackVoice') && document.getElementById('tPackVoice').value) || '';
+      const autoAudio = document.getElementById('tPackAutoAudio') ? document.getElementById('tPackAutoAudio').checked : true;
       const rawText = document.getElementById('tPackText').value.trim();
       let lines = rawText.split(/\n+/).map((l) => l.trim()).filter(Boolean);
       if (layout === 'prose') {
         const sentenceLines = [];
         lines.forEach((paragraph) => {
-          paragraph.split(/(?<=[.!?…])\s+/).map((s) => s.trim()).filter(Boolean).forEach((s) => sentenceLines.push(s));
+          paragraph.split(/(?<=[.!?…؟])\s+/).map((s) => s.trim()).filter(Boolean).forEach((s) => sentenceLines.push(s));
         });
         if (sentenceLines.length > 0) lines = sentenceLines;
       }
       if (lines.length === 0) return;
 
       const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `pack-${Date.now()}`;
-      const packObj = {
-        id: `${slug}-${Date.now().toString(36)}`,
-        title,
-        author,
-        language,
-        dir: language.startsWith('ar') ? 'rtl' : 'ltr',
-        level,
-        settings: { defaultPauseSeconds: 3.0, hintPenaltyPoints: 0.5, tone, layout },
-        segments: lines.map((text, idx) => ({ id: `seg-${idx + 1}`, text }))
-      };
+      const packId = `${slug}-${Date.now().toString(36)}`;
+      const segments = lines.map((text, idx) => ({ id: `seg-${idx + 1}`, text }));
+
+      const submitBtn = document.getElementById('btnSubmitAddPack');
+      const progWrap = document.getElementById('tPackProgressWrap');
+      const progText = document.getElementById('tPackProgressText');
+      const progPct = document.getElementById('tPackProgressPct');
+      const progBar = document.getElementById('tPackProgressBar');
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Publication...'; }
+
+      let ttsAudioStored = false;
+      let audioNotice = '';
 
       try {
+        if (autoAudio) {
+          if (progWrap) progWrap.classList.remove('hidden');
+          let uploadedCount = 0;
+          for (let i = 0; i < segments.length; i++) {
+            const pct = Math.round(((i + 0.5) / segments.length) * 100);
+            if (progText) progText.textContent = `Synthèse & envoi audio : ${i + 1} / ${segments.length}...`;
+            if (progPct) progPct.textContent = `${pct}%`;
+            if (progBar) progBar.style.width = `${pct}%`;
+            try {
+              const mp3Blob = await synthesizeSegmentMp3(segments[i].text, language, tone, voice);
+              const storagePath = `${packId}/${segments[i].id}.mp3`;
+              const { error: upErr } = await state.sb.storage
+                .from('pack-audio')
+                .upload(storagePath, mp3Blob, { contentType: 'audio/mpeg', upsert: true });
+              if (upErr) throw upErr;
+              const { data: pub } = state.sb.storage.from('pack-audio').getPublicUrl(storagePath);
+              if (pub && pub.publicUrl) {
+                segments[i].audioUrl = pub.publicUrl;
+                uploadedCount++;
+              }
+            } catch (segErr) {
+              audioNotice = segErr.message || 'Audio TTS/Storage indisponible';
+              if (uploadedCount === 0) break;
+            }
+          }
+          ttsAudioStored = uploadedCount > 0;
+          if (progPct) progPct.textContent = '100%';
+          if (progBar) progBar.style.width = '100%';
+        }
+
+        const packObj = {
+          id: packId,
+          title,
+          author,
+          language,
+          dir: language.startsWith('ar') ? 'rtl' : 'ltr',
+          level,
+          voice,
+          settings: { defaultPauseSeconds: 3.0, hintPenaltyPoints: 0.5, tone, layout, voice, ttsAudioStored },
+          segments
+        };
+
         const { error } = await state.sb.rpc('teacher_upsert_pack', { p_pin: state.teacherPin, p_pack: packObj });
         if (error) throw error;
-        e.target.reset();
-        showTeacherFeedback(`Texte « ${title} » publié dans le cloud !`, 'success');
+
         await fetchCloudPacks();
+        let prunedCount = 0;
+        if (ttsAudioStored) {
+          prunedCount = await pruneOldTtsAudio();
+          if (prunedCount > 0) await fetchCloudPacks();
+        }
+
+        e.target.reset();
+        populateTtsVoiceSelect();
+
+        if (ttsAudioStored) {
+          const pruneNote = prunedCount > 0 ? ` (${prunedCount} ancien(s) audio(s) nettoyé(s))` : '';
+          showTeacherFeedback(`Texte « ${title} » publié avec voix naturelle !${pruneNote}`, 'success');
+        } else if (autoAudio) {
+          showTeacherFeedback(`Texte « ${title} » publié (sans audio : ${audioNotice}). Vérifiez Cloudflare /api/tts & schema.sql.`, 'info');
+        } else {
+          showTeacherFeedback(`Texte « ${title} » publié dans le cloud !`, 'success');
+        }
+
         await loadTeacherData();
         loadPack({ schemaVersion: 1, ...packObj });
       } catch (err) {
         showTeacherFeedback(err.message || 'Erreur lors de la publication.', 'error');
+      } finally {
+        if (progWrap) progWrap.classList.add('hidden');
+        if (progBar) progBar.style.width = '0%';
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Publier'; }
+      }
+    });
+
+    const btnPreviewQuran = document.getElementById('btnPreviewQuran');
+    if (btnPreviewQuran) {
+      btnPreviewQuran.addEventListener('click', async () => {
+        stopStudioPreviewAudio();
+        const surah = Number(document.getElementById('qSurahSelect').value) || 1;
+        const from = Math.max(1, Number(document.getElementById('qAyahFrom').value) || 1);
+        const qari = document.getElementById('qQariSelect').value || 'ar.husary';
+        const prevTxt = btnPreviewQuran.textContent;
+        btnPreviewQuran.disabled = true;
+        btnPreviewQuran.textContent = 'Chargement...';
+        try {
+          const res = await fetch(`https://api.alquran.cloud/v1/surah/${surah}/${encodeURIComponent(qari)}`);
+          const j = await res.json();
+          const ayahs = (j && j.data && j.data.ayahs) || [];
+          const match = ayahs.find((a) => a.numberInSurah === from) || ayahs[0];
+          if (!match || !match.audio) throw new Error('Audio introuvable');
+          previewAudioObj = new Audio(match.audio);
+          await previewAudioObj.play();
+        } catch (err) {
+          showTeacherFeedback(`Erreur aperçu Coran : ${err.message}`, 'error');
+        } finally {
+          btnPreviewQuran.disabled = false;
+          btnPreviewQuran.textContent = prevTxt;
+        }
+      });
+    }
+
+    document.getElementById('teacherAddQuranForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.sb || !state.teacherPin) return;
+      const surah = Number(document.getElementById('qSurahSelect').value) || 1;
+      const from = Math.max(1, Number(document.getElementById('qAyahFrom').value) || 1);
+      const to = Math.max(from, Number(document.getElementById('qAyahTo').value) || from);
+      const qari = document.getElementById('qQariSelect').value || 'ar.husary';
+      const level = (document.getElementById('qPackLevel').value || '').trim() || 'Coran';
+      const btn = document.getElementById('btnSubmitAddQuran');
+      if (btn) { btn.disabled = true; btn.textContent = 'Chargement...'; }
+
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${surah}/${encodeURIComponent(qari)}`);
+        const j = await res.json();
+        if (!j || j.code !== 200 || !j.data || !Array.isArray(j.data.ayahs)) {
+          throw new Error('Impossible de charger la sourate');
+        }
+        const sData = j.data;
+        const selected = sData.ayahs.filter((a) => a.numberInSurah >= from && a.numberInSurah <= to);
+        if (selected.length === 0) throw new Error('Plage de versets vide');
+
+        const qariObj = QURAN_QARIS.find((q) => q.id === qari);
+        const packId = `quran-${surah}-${from}-${to}-${Date.now().toString(36)}`;
+        const packObj = {
+          id: packId,
+          title: `${sData.name} (${from}–${to})`,
+          author: qariObj ? qariObj.label.split(' · ')[0] : qari,
+          language: 'ar-SA',
+          dir: 'rtl',
+          level,
+          settings: {
+            defaultPauseSeconds: 3.0,
+            hintPenaltyPoints: 0.5,
+            tone: 'tartil',
+            layout: 'verses',
+            qari,
+            surah,
+            ayahFrom: from,
+            ayahTo: to,
+            ttsAudioStored: false
+          },
+          segments: selected.map((a) => ({
+            id: `ayah-${a.numberInSurah}`,
+            text: a.text,
+            audioUrl: a.audio
+          }))
+        };
+
+        const { error } = await state.sb.rpc('teacher_upsert_pack', { p_pin: state.teacherPin, p_pack: packObj });
+        if (error) throw error;
+        showTeacherFeedback(`Sourate « ${packObj.title} » publiée avec Tartil authentique !`, 'success');
+        await fetchCloudPacks();
+        await loadTeacherData();
+        loadPack({ schemaVersion: 1, ...packObj });
+      } catch (err) {
+        showTeacherFeedback(err.message || 'Erreur lors du chargement Coran.', 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Charger & Publier'; }
+      }
+    });
+
+    document.getElementById('teacherAudioSettingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.sb || !state.teacherPin) return;
+      const defaultQari = document.getElementById('tDefaultQari').value || 'ar.husary';
+      const retention = Math.max(1, Math.min(200, Number(document.getElementById('tAudioRetention').value) || 15));
+      try {
+        const { error } = await state.sb.rpc('teacher_update_settings', {
+          p_pin: state.teacherPin,
+          p_default_qari: defaultQari,
+          p_audio_retention_packs: retention
+        });
+        if (error) throw error;
+        state.teacherSettings = { default_qari: defaultQari, audio_retention_packs: retention };
+        populateQariSelects();
+        showTeacherFeedback('Paramètres audio & Qari enregistrés.', 'success');
+      } catch (err) {
+        showTeacherFeedback(err.message || 'Exécutez supabase/schema.sql pour activer ces réglages.', 'error');
+      }
+    });
+
+    document.getElementById('btnPruneAudioNow').addEventListener('click', async () => {
+      if (!state.sb || !state.teacherPin) return;
+      const retention = Math.max(1, Math.min(200, Number(document.getElementById('tAudioRetention').value) || 15));
+      await fetchCloudPacks();
+      const pruned = await pruneOldTtsAudio(retention);
+      if (pruned > 0) {
+        await fetchCloudPacks();
+        await loadTeacherData();
+        showTeacherFeedback(`${pruned} ancien(s) pack(s) audio effacé(s) de Supabase.`, 'success');
+      } else {
+        showTeacherFeedback('Aucun ancien audio à nettoyer.', 'info');
+      }
+    });
+
+    document.getElementById('btnAdminLogout').addEventListener('click', () => {
+      state.teacherPin = null;
+      stopStudioPreviewAudio();
+      updateStudentBar();
+      teacherStudioDialog.close();
+      showToast('Session Admin verrouillée.');
+      if (!state.student && !isGuestAuthorized()) {
+        openStudentLoginModal(false);
       }
     });
 
@@ -4349,9 +4992,9 @@
         if (error) throw error;
         state.teacherPin = newPin;
         e.target.reset();
-        showTeacherFeedback('Code PIN mis à jour avec succès.', 'success');
+        showTeacherFeedback('Mot de passe mis à jour avec succès.', 'success');
       } catch (err) {
-        showTeacherFeedback(err.message || 'Erreur lors du changement de code PIN.', 'error');
+        showTeacherFeedback(err.message || 'Erreur lors du changement de mot de passe.', 'error');
       }
     });
 
@@ -4363,7 +5006,7 @@
     loadPack(DEMO_PACKS[0]);
     fetchCloudPacks();
     fetchStudentBestScores();
-    if (!state.student && !isGuestAuthorized()) {
+    if (!state.student && !isGuestAuthorized() && !state.teacherPin) {
       openStudentLoginModal(false);
     }
   </script>

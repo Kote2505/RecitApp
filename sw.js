@@ -1,4 +1,4 @@
-const CACHE_NAME = 'reciteplayer-v10';
+const CACHE_NAME = 'reciteplayer-v11';
 const CORE_ASSETS = ['./', './index.html', './supabase-config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -17,7 +17,18 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  if (event.request.url.includes('supabase.co')) return;
+  const url = event.request.url;
+  if (
+    event.request.destination === 'audio' ||
+    url.includes('supabase.co') ||
+    url.includes('/api/') ||
+    url.includes('cdn.islamic.network') ||
+    url.includes('api.alquran.cloud') ||
+    url.includes('everyayah.com') ||
+    /\.(mp3|wav|ogg|m4a)(\?|$)/i.test(url)
+  ) {
+    return;
+  }
   event.respondWith(
     fetch(event.request)
       .then((res) => {

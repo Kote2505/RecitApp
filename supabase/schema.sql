@@ -311,3 +311,85 @@ begin
   limit 500;
 end;
 $$;
+
+-- 5. Default Audio / Qari Settings + Supabase Storage Bucket (pack-audio)
+insert into public.app_config (key, value)
+values
+  ('default_qari', 'ar.husary'),
+  ('audio_retention_packs', '15')
+on conflict (key) do nothing;
+
+-- RPC: Teacher get audio/Qari settings
+create or replace function public.teacher_get_settings(p_pin text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  v_qari text;
+  v_ret text;
+begin
+  if not public._verify_teacher_pin(p_pin) then
+    raise exception 'Invalid teacher passcode';
+  end if;
+  select value into v_qari from public.app_config where key = 'default_qari';
+  select value into v_ret from public.app_config where key = 'audio_retention_packs';
+  return jsonb_build_object(
+    'default_qari', coalesce(v_qari, 'ar.husary'),
+    'audio_retention_packs', greatest(1, least(200, coalesce(nullif(v_ret, '')::integer, 15)))
+  );
+end;
+$$;
+
+-- RPC: Teacher update audio/Qari settings
+create or replace function public.teacher_update_settings(
+  p_pin text,
+  p_default_qari text default 'ar.husary',
+  p_audio_retention_packs integer default 15
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare
+  v_qari text := coalesce(nullif(trim(p_default_qari), ''), 'ar.husary');
+  v_ret integer := greatest(1, least(200, coalesce(p_audio_retention_packs, 15)));
+begin
+  if not public._verify_teacher_pin(p_pin) then
+    raise exception 'Invalid teacher passcode';
+  end if;
+
+  insert into public.app_config (key, value, updated_at)
+  values ('default_qari', v_qari, now())
+  on conflict (key) do update set value = excluded.value, updated_at = now();
+
+  insert into public.app_config (key, value, updated_at)
+  values ('audio_retention_packs', v_ret::text, now())
+  on conflict (key) do update set value = excluded.value, updated_at = now();
+
+  return jsonb_build_object('default_qari', v_qari, 'audio_retention_packs', v_ret);
+end;
+$$;
+
+-- Public read-only audio bucket for generated TTS clips (teacher auto-prunes older packs)
+insert into storage.buckets (id, name, public)
+values ('pack-audio', 'pack-audio', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "pack_audio_public_read" on storage.objects;
+create policy "pack_audio_public_read" on storage.objects
+  for select using (bucket_id = 'pack-audio');
+
+drop policy if exists "pack_audio_insert" on storage.objects;
+create policy "pack_audio_insert" on storage.objects
+  for insert with check (bucket_id = 'pack-audio');
+
+drop policy if exists "pack_audio_update" on storage.objects;
+create policy "pack_audio_update" on storage.objects
+  for update using (bucket_id = 'pack-audio');
+
+drop policy if exists "pack_audio_delete" on storage.objects;
+create policy "pack_audio_delete" on storage.objects
+  for delete using (bucket_id = 'pack-audio');
