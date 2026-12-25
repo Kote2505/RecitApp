@@ -152,6 +152,7 @@ language plpgsql
 security definer
 set search_path = public, extensions
 as $$
+#variable_conflict use_column
 declare
   v_clean_name text := lower(trim(coalesce(p_name, '')));
   v_display text := nullif(trim(coalesce(p_display_name, '')), '');
@@ -172,7 +173,7 @@ begin
   on conflict (name) do update
     set display_name = excluded.display_name,
         password_hash = excluded.password_hash
-  returning students.id, students.name, students.display_name, students.created_at;
+  returning public.students.id, public.students.name, public.students.display_name, public.students.created_at;
 end;
 $$;
 
@@ -264,16 +265,20 @@ begin
 end;
 $$;
 
--- RPC: Teacher list recent attempts
+-- RPC: Teacher list attempts for analytics dashboard
+drop function if exists public.teacher_list_attempts(text);
 create or replace function public.teacher_list_attempts(p_pin text)
 returns table(
   id uuid,
+  student_id uuid,
   student_name text,
+  student_username text,
   pack_id text,
   score integer,
   correct_words integer,
   hinted_words integer,
   missed_words integer,
+  duration_seconds integer,
   created_at timestamptz
 )
 language plpgsql
@@ -285,10 +290,21 @@ begin
     raise exception 'Invalid teacher passcode';
   end if;
   return query
-  select a.id, coalesce(s.display_name, 'Guest') as student_name, a.pack_id, a.score, a.correct_words, a.hinted_words, a.missed_words, a.created_at
+  select
+    a.id,
+    a.student_id,
+    coalesce(s.display_name, 'Invité') as student_name,
+    coalesce(s.name, '') as student_username,
+    a.pack_id,
+    a.score,
+    a.correct_words,
+    a.hinted_words,
+    a.missed_words,
+    coalesce(a.duration_seconds, 0) as duration_seconds,
+    a.created_at
   from public.attempts a
   left join public.students s on s.id = a.student_id
   order by a.created_at desc
-  limit 100;
+  limit 500;
 end;
 $$;

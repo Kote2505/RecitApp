@@ -123,6 +123,12 @@
       max-width: min(94vw, 34rem);
       width: 100%;
     }
+    dialog.recite-dialog.recite-dialog-wide {
+      max-width: min(96vw, 56rem);
+    }
+    .bookmark-ribbon {
+      filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.16));
+    }
   </style>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -182,10 +188,11 @@
     </div>
   </header>
 
-  <!-- Left Side Bookmark Trigger (Saved / Added Texts Sidebar) -->
-  <button id="btnOpenLibrary" type="button" aria-label="Mes textes" title="Mes textes" class="fixed left-0 top-20 z-30 bg-white/95 hover:bg-indigo-50 text-indigo-700 border border-l-0 border-slate-200 shadow-md rounded-r-xl pl-2 pr-2.5 py-2.5 flex items-center justify-center transition group">
-    <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+  <!-- Left Side Horizontal Bookmark Ribbon (No Container) -->
+  <button id="btnOpenLibrary" type="button" aria-label="Mes textes" title="Mes textes" class="fixed left-0 top-20 z-30 p-0 bg-transparent border-0 cursor-pointer bookmark-ribbon transition-transform hover:translate-x-1 active:scale-95 focus:outline-none">
+    <svg class="w-11 h-7 block" viewBox="0 0 44 28" fill="none" aria-hidden="true">
+      <path d="M0 3C0 1.343 1.343 0 3 0H42L34.5 14L42 28H3C1.343 28 0 26.657 0 25V3Z" fill="#4f46e5"/>
+      <path d="M5 6.5H27M5 14H22M5 21.5H27" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.6" stroke-linecap="round"/>
     </svg>
   </button>
 
@@ -634,13 +641,26 @@
 
   <!-- ==================== TEACHER / PARENT STUDIO DIALOG (ALWAYS FRENCH) ==================== -->
   <dialog id="teacherStudioDialog" lang="fr" dir="ltr" class="recite-dialog" aria-labelledby="teacherStudioTitle">
-    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[88dvh]">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-        <h2 id="teacherStudioTitle" class="text-base font-extrabold text-slate-900">Espace Parent / Enseignant</h2>
-        <button id="btnCloseTeacherDialog" type="button" aria-label="Fermer" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between shrink-0 bg-white">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="teacherStudioTitle" class="text-sm sm:text-base font-extrabold text-slate-900">Tableau de bord Parent / Enseignant</h2>
+            <p class="text-[11px] text-slate-500">Résultats, comparaisons et gestion des élèves</p>
+          </div>
+        </div>
+        <button id="btnCloseTeacherDialog" type="button" aria-label="Fermer" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center transition">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
+
+      <!-- Inline Feedback Banner (renders inside dialog top-layer so never blurred behind backdrop) -->
+      <div id="teacherFeedback" role="status" class="hidden mx-5 mt-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold border flex items-center justify-between gap-2 shrink-0"></div>
 
       <!-- PIN Unlock View -->
       <form id="teacherPinForm" class="p-5 sm:p-6 space-y-4">
@@ -652,37 +672,88 @@
         </div>
       </form>
 
-      <!-- Unlocked Studio View -->
+      <!-- Unlocked Dashboard View -->
       <div id="teacherStudioBody" class="hidden flex-1 min-h-0 flex flex-col">
-        <div class="px-5 pt-3 pb-2 border-b border-slate-100 flex gap-1.5 shrink-0">
-          <button data-t-tab="students" type="button" class="t-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700">Élèves</button>
-          <button data-t-tab="packs" type="button" class="t-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">Ajouter Texte</button>
-          <button data-t-tab="scores" type="button" class="t-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">Scores &amp; Code</button>
+        <div class="px-5 pt-3 pb-2 border-b border-slate-100 flex flex-wrap items-center gap-1.5 shrink-0 bg-slate-50/50">
+          <button data-t-tab="dashboard" type="button" class="t-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700">Tableau de bord</button>
+          <button data-t-tab="students" type="button" class="t-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">Élèves</button>
+          <button data-t-tab="packs" type="button" class="t-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">Textes</button>
+          <button data-t-tab="security" type="button" class="t-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">Sécurité</button>
         </div>
 
-        <div class="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
-          <!-- Tab: Students -->
-          <div id="tTabStudents" class="space-y-4">
-            <form id="teacherAddStudentForm" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
-              <div class="font-bold text-slate-800">Ajouter / Modifier un élève</div>
-              <div class="grid grid-cols-2 gap-2">
-                <input id="tStudentName" type="text" required placeholder="Identifiant (ex: adam)" class="px-3 py-2 rounded-xl border border-slate-200 bg-white" />
-                <input id="tStudentPass" type="text" required placeholder="Mot de passe" class="px-3 py-2 rounded-xl border border-slate-200 bg-white" />
+        <div class="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
+          <!-- Tab: Analytics Dashboard -->
+          <div id="tTabDashboard" class="space-y-5">
+            <!-- Filters -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <select id="tDashPackFilter" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="all">Tous les textes</option>
+                </select>
+                <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer select-none">
+                  <input id="tDashIncludeGuests" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                  Inclure les invités
+                </label>
               </div>
-              <div class="flex gap-2">
-                <input id="tStudentDisplay" type="text" placeholder="Prénom affiché (optionnel)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white" />
-                <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Enregistrer</button>
+              <button id="btnRefreshTeacherDash" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs transition flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+                Actualiser
+              </button>
+            </div>
+
+            <!-- 4 KPI Cards -->
+            <div id="tDashKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+            <!-- Student Comparison Bars -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Comparaison des élèves</h3>
+                <span id="tDashClassAvgHint" class="text-[11px] text-slate-500 font-medium"></span>
               </div>
-            </form>
-            <div id="tStudentsList" class="space-y-1.5"></div>
+              <div id="tDashStudentComparison" class="space-y-2"></div>
+            </div>
+
+            <!-- Per-Text Summary -->
+            <div class="space-y-2">
+              <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Statistiques par texte</h3>
+              <div id="tDashPackStats" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            </div>
+
+            <!-- Detailed Attempts History -->
+            <div class="space-y-2">
+              <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Historique récent des récitations</h3>
+              <div id="tAttemptsList" class="space-y-1.5"></div>
+            </div>
           </div>
 
-          <!-- Tab: Add Pack -->
+          <!-- Tab: Students -->
+          <div id="tTabStudents" class="hidden space-y-4">
+            <form id="teacherAddStudentForm" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+              <div class="font-bold text-slate-800">Ajouter / Modifier un élève</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="tStudentName" type="text" required minlength="2" placeholder="Identifiant (ex: adam)" class="px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="tStudentPass" type="text" required minlength="2" placeholder="Mot de passe (2+ car.)" class="px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="tStudentDisplay" type="text" placeholder="Prénom affiché (optionnel)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button id="btnSubmitAddStudent" type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition">Enregistrer</button>
+              </div>
+            </form>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Élèves enregistrés</h3>
+                <span id="tStudentsCount" class="text-[11px] font-semibold text-slate-500"></span>
+              </div>
+              <div id="tStudentsList" class="space-y-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Tab: Packs -->
           <div id="tTabPacks" class="hidden space-y-4">
             <form id="teacherAddPackForm" class="space-y-2.5">
-              <div class="grid grid-cols-2 gap-2">
-                <input id="tPackTitle" type="text" required placeholder="Titre du texte" class="px-3 py-2 rounded-xl border border-slate-200" />
-                <input id="tPackAuthor" type="text" placeholder="Auteur (optionnel)" class="px-3 py-2 rounded-xl border border-slate-200" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="tPackTitle" type="text" required placeholder="Titre du texte" class="px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="tPackAuthor" type="text" placeholder="Auteur (optionnel)" class="px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <select id="tPackLang" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold">
@@ -690,7 +761,7 @@
                   <option value="ar-SA">Arabe RTL (ar-SA)</option>
                   <option value="en-US">Anglais (en-US)</option>
                 </select>
-                <input id="tPackLevel" type="text" placeholder="Niveau (ex: CM1)" class="px-3 py-2 rounded-xl border border-slate-200" />
+                <input id="tPackLevel" type="text" placeholder="Niveau (ex: CM1)" class="px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <select id="tPackTone" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold">
@@ -711,12 +782,14 @@
             <div id="tCloudPacksList" class="space-y-1.5 pt-2 border-t border-slate-100"></div>
           </div>
 
-          <!-- Tab: Scores & PIN -->
-          <div id="tTabScores" class="hidden space-y-4">
-            <div id="tAttemptsList" class="space-y-1.5"></div>
-            <form id="teacherChangePinForm" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex gap-2 items-center">
-              <input id="tNewPin" type="password" inputmode="numeric" minlength="4" required placeholder="Nouveau code PIN (4+)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white" />
-              <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-bold">Changer PIN</button>
+          <!-- Tab: Security / PIN -->
+          <div id="tTabSecurity" class="hidden space-y-4">
+            <form id="teacherChangePinForm" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+              <div class="font-bold text-slate-800">Modifier le code PIN Parent / Enseignant</div>
+              <div class="flex gap-2 items-center">
+                <input id="tNewPin" type="password" inputmode="numeric" minlength="4" required placeholder="Nouveau code PIN (4+ chiffres)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold transition">Changer PIN</button>
+              </div>
             </form>
           </div>
         </div>
@@ -1417,7 +1490,12 @@
 
     // ==================== UTILITIES ====================
     let toastTimer = null;
-    function showToast(msg) {
+    function showToast(msg, variant = 'info') {
+      const dlg = document.getElementById('teacherStudioDialog');
+      if (dlg && dlg.open && typeof showTeacherFeedback === 'function') {
+        showTeacherFeedback(msg, variant);
+        return;
+      }
       el.toast.textContent = msg;
       el.toast.classList.remove('hidden');
       clearTimeout(toastTimer);
@@ -3214,28 +3292,539 @@
       }
     });
 
-    // Teacher / Parent Studio Dialog
+    // Teacher / Parent Studio Dialog & Analytics Dashboard (Always French)
     const teacherStudioDialog = document.getElementById('teacherStudioDialog');
     const teacherPinForm = document.getElementById('teacherPinForm');
     const teacherPinError = document.getElementById('teacherPinError');
     const teacherStudioBody = document.getElementById('teacherStudioBody');
+    const teacherFeedback = document.getElementById('teacherFeedback');
+    let teacherFeedbackTimer = null;
+    const teacherDashCache = { students: [], attempts: [] };
+
+    function clearTeacherFeedback() {
+      clearTimeout(teacherFeedbackTimer);
+      if (teacherFeedback) teacherFeedback.classList.add('hidden');
+    }
+
+    function showTeacherFeedback(msg, variant = 'info') {
+      if (!teacherFeedback) return;
+      clearTimeout(teacherFeedbackTimer);
+      const clsMap = {
+        success: 'mx-5 mt-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold border bg-emerald-50 text-emerald-800 border-emerald-200 flex items-center justify-between gap-2 shrink-0',
+        error: 'mx-5 mt-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold border bg-rose-50 text-rose-800 border-rose-200 flex items-center justify-between gap-2 shrink-0',
+        info: 'mx-5 mt-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold border bg-indigo-50 text-indigo-800 border-indigo-200 flex items-center justify-between gap-2 shrink-0'
+      };
+      teacherFeedback.className = clsMap[variant] || clsMap.info;
+      teacherFeedback.innerHTML = '';
+      const span = document.createElement('span');
+      span.className = 'leading-snug';
+      span.textContent = msg;
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'shrink-0 px-1.5 py-0.5 rounded hover:bg-black/5 font-bold';
+      closeBtn.textContent = '×';
+      closeBtn.addEventListener('click', clearTeacherFeedback);
+      teacherFeedback.appendChild(span);
+      teacherFeedback.appendChild(closeBtn);
+      if (variant !== 'error') {
+        teacherFeedbackTimer = setTimeout(clearTeacherFeedback, 4500);
+      }
+    }
+
+    function switchTeacherTab(tab) {
+      document.querySelectorAll('.t-tab-btn').forEach((b) => {
+        b.className = b.dataset.tTab === tab
+          ? 't-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700'
+          : 't-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100';
+      });
+      document.getElementById('tTabDashboard').classList.toggle('hidden', tab !== 'dashboard');
+      document.getElementById('tTabStudents').classList.toggle('hidden', tab !== 'students');
+      document.getElementById('tTabPacks').classList.toggle('hidden', tab !== 'packs');
+      document.getElementById('tTabSecurity').classList.toggle('hidden', tab !== 'security');
+    }
+
+    function formatShortFrDate(iso) {
+      if (!iso) return '—';
+      try {
+        return new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+      } catch (e) {
+        return String(iso).slice(0, 10);
+      }
+    }
+
+    function formatDurationFr(sec) {
+      const s = Math.max(0, Math.round(sec || 0));
+      if (s <= 0) return '';
+      if (s < 60) return `${s}s`;
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return rem > 0 ? `${m}m ${rem}s` : `${m}m`;
+    }
+
+    function buildPackTitleMap() {
+      const map = {};
+      getAllPacks().forEach((pk) => {
+        if (pk && pk.id) map[pk.id] = pk.title || pk.id;
+      });
+      return map;
+    }
+
+    function computeTeacherDashboard(students, attempts, filterPackId, includeGuests, packTitleMap) {
+      const studentList = Array.isArray(students) ? students : [];
+      const allAttempts = Array.isArray(attempts) ? attempts : [];
+
+      const byId = new Map();
+      const byNameNorm = new Map();
+      studentList.forEach((st) => {
+        byId.set(st.id, st);
+        if (st.name) byNameNorm.set(st.name.trim().toLowerCase(), st);
+        if (st.display_name) byNameNorm.set(st.display_name.trim().toLowerCase(), st);
+      });
+
+      const isGuestAttempt = (a) => {
+        if (a.student_id) return false;
+        const uname = (a.student_username || '').trim().toLowerCase();
+        const sname = (a.student_name || '').trim().toLowerCase();
+        if (uname && byNameNorm.has(uname)) return false;
+        if (sname && byNameNorm.has(sname) && sname !== 'guest' && sname !== 'invité') return false;
+        return !a.student_id && (!sname || sname === 'guest' || sname === 'invité' || !byNameNorm.has(sname));
+      };
+
+      const resolveStudent = (a) => {
+        if (a.student_id && byId.has(a.student_id)) return byId.get(a.student_id);
+        const uname = (a.student_username || '').trim().toLowerCase();
+        if (uname && byNameNorm.has(uname)) return byNameNorm.get(uname);
+        const sname = (a.student_name || '').trim().toLowerCase();
+        if (sname && sname !== 'guest' && sname !== 'invité' && byNameNorm.has(sname)) return byNameNorm.get(sname);
+        return null;
+      };
+
+      const filtered = allAttempts.filter((a) => {
+        if (filterPackId && filterPackId !== 'all' && a.pack_id !== filterPackId) return false;
+        if (!includeGuests && isGuestAttempt(a)) return false;
+        return true;
+      });
+
+      const totalAttempts = filtered.length;
+      const sumScore = filtered.reduce((acc, a) => acc + (Number(a.score) || 0), 0);
+      const classAvg = totalAttempts > 0 ? Math.round(sumScore / totalAttempts) : 0;
+      const passCount = filtered.filter((a) => (Number(a.score) || 0) >= 75).length;
+      const passRatePct = totalAttempts > 0 ? Math.round((passCount / totalAttempts) * 100) : 0;
+      const totalDurationSec = filtered.reduce((acc, a) => acc + (Number(a.duration_seconds) || 0), 0);
+
+      const perStudentMap = new Map();
+      studentList.forEach((st) => {
+        perStudentMap.set(st.id, {
+          key: st.id,
+          isGuest: false,
+          displayName: st.display_name || st.name,
+          username: st.name,
+          attempts: []
+        });
+      });
+
+      filtered.forEach((a) => {
+        const st = resolveStudent(a);
+        const key = st ? st.id : '__guest__';
+        if (!perStudentMap.has(key)) {
+          perStudentMap.set(key, {
+            key,
+            isGuest: !st,
+            displayName: st ? (st.display_name || st.name) : 'Invités',
+            username: st ? st.name : 'session invitée',
+            attempts: []
+          });
+        }
+        perStudentMap.get(key).attempts.push(a);
+      });
+
+      const studentRows = Array.from(perStudentMap.values()).map((entry) => {
+        const n = entry.attempts.length;
+        if (n === 0) {
+          return {
+            ...entry,
+            attemptsCount: 0,
+            avgScore: 0,
+            bestScore: 0,
+            lastScore: 0,
+            wordAccuracyPct: 0,
+            totalHints: 0,
+            totalDurationSec: 0,
+            lastAt: null,
+            deltaVsClass: 0
+          };
+        }
+        const scores = entry.attempts.map((a) => Number(a.score) || 0);
+        const avgScore = Math.round(scores.reduce((acc, v) => acc + v, 0) / n);
+        const bestScore = Math.max(...scores);
+        const lastScore = scores[0];
+        const sumCorrect = entry.attempts.reduce((acc, a) => acc + (Number(a.correct_words) || 0), 0);
+        const sumHinted = entry.attempts.reduce((acc, a) => acc + (Number(a.hinted_words) || 0), 0);
+        const sumMissed = entry.attempts.reduce((acc, a) => acc + (Number(a.missed_words) || 0), 0);
+        const totalWords = sumCorrect + sumHinted + sumMissed;
+        const wordAccuracyPct = totalWords > 0 ? Math.round((sumCorrect / totalWords) * 100) : avgScore;
+        const dur = entry.attempts.reduce((acc, a) => acc + (Number(a.duration_seconds) || 0), 0);
+        return {
+          ...entry,
+          attemptsCount: n,
+          avgScore,
+          bestScore,
+          lastScore,
+          wordAccuracyPct,
+          totalHints: sumHinted,
+          totalDurationSec: dur,
+          lastAt: entry.attempts[0].created_at || null,
+          deltaVsClass: totalAttempts > 0 ? (avgScore - classAvg) : 0
+        };
+      });
+
+      studentRows.sort((a, b) => {
+        if (a.attemptsCount > 0 && b.attemptsCount === 0) return -1;
+        if (a.attemptsCount === 0 && b.attemptsCount > 0) return 1;
+        if (b.avgScore !== a.avgScore) return b.avgScore - a.avgScore;
+        if (b.bestScore !== a.bestScore) return b.bestScore - a.bestScore;
+        return a.displayName.localeCompare(b.displayName, 'fr');
+      });
+
+      const activeRegistered = studentRows.filter((r) => !r.isGuest && r.attemptsCount > 0);
+      const activeStudents = activeRegistered.length;
+      const rankedWithAttempts = studentRows.filter((r) => r.attemptsCount > 0 && !r.isGuest);
+      const topStudent = rankedWithAttempts[0] || studentRows.find((r) => r.attemptsCount > 0) || null;
+
+      const packMap = new Map();
+      filtered.forEach((a) => {
+        const pid = a.pack_id || 'inconnu';
+        if (!packMap.has(pid)) {
+          packMap.set(pid, {
+            packId: pid,
+            title: (packTitleMap && packTitleMap[pid]) || pid,
+            scores: [],
+            hints: 0
+          });
+        }
+        const entry = packMap.get(pid);
+        entry.scores.push(Number(a.score) || 0);
+        entry.hints += Number(a.hinted_words) || 0;
+      });
+      const packStats = Array.from(packMap.values()).map((p) => {
+        const cnt = p.scores.length;
+        return {
+          packId: p.packId,
+          title: p.title,
+          attemptsCount: cnt,
+          avgScore: Math.round(p.scores.reduce((acc, v) => acc + v, 0) / cnt),
+          bestScore: Math.max(...p.scores),
+          avgHints: Number((p.hints / cnt).toFixed(1))
+        };
+      }).sort((a, b) => b.attemptsCount - a.attemptsCount);
+
+      return {
+        kpis: {
+          totalStudents: studentList.length,
+          activeStudents,
+          totalAttempts,
+          totalDurationSec,
+          classAvg,
+          passRatePct,
+          topStudent: topStudent ? { name: topStudent.displayName, avgScore: topStudent.avgScore, bestScore: topStudent.bestScore } : null
+        },
+        studentRows,
+        packStats,
+        filteredAttempts: filtered
+      };
+    }
+
+    function renderTeacherDashboard() {
+      const filterEl = document.getElementById('tDashPackFilter');
+      const guestsEl = document.getElementById('tDashIncludeGuests');
+      if (!filterEl || !guestsEl) return;
+
+      const packTitleMap = buildPackTitleMap();
+      const prevFilter = filterEl.value || 'all';
+      const seenPackIds = new Set(Object.keys(packTitleMap));
+      teacherDashCache.attempts.forEach((a) => { if (a.pack_id) seenPackIds.add(a.pack_id); });
+
+      filterEl.innerHTML = '';
+      const allOpt = document.createElement('option');
+      allOpt.value = 'all';
+      allOpt.textContent = 'Tous les textes';
+      filterEl.appendChild(allOpt);
+      Array.from(seenPackIds).forEach((pid) => {
+        const opt = document.createElement('option');
+        opt.value = pid;
+        opt.textContent = packTitleMap[pid] || pid;
+        filterEl.appendChild(opt);
+      });
+      filterEl.value = seenPackIds.has(prevFilter) ? prevFilter : 'all';
+
+      const model = computeTeacherDashboard(
+        teacherDashCache.students,
+        teacherDashCache.attempts,
+        filterEl.value,
+        guestsEl.checked,
+        packTitleMap
+      );
+
+      // 1. Render 4 KPI Cards
+      const kpiWrap = document.getElementById('tDashKpis');
+      kpiWrap.innerHTML = '';
+      const kpiCards = [
+        {
+          label: 'Élèves inscrits',
+          value: String(model.kpis.totalStudents),
+          sub: `${model.kpis.activeStudents} actif${model.kpis.activeStudents > 1 ? 's' : ''}`,
+          tone: 'text-slate-900'
+        },
+        {
+          label: 'Récitations',
+          value: String(model.kpis.totalAttempts),
+          sub: model.kpis.totalDurationSec > 0 ? `Temps : ${formatDurationFr(model.kpis.totalDurationSec)}` : 'Essais enregistrés',
+          tone: 'text-indigo-700'
+        },
+        {
+          label: 'Moyenne globale',
+          value: model.kpis.totalAttempts > 0 ? `${model.kpis.classAvg}%` : '—',
+          sub: model.kpis.totalAttempts > 0 ? `Réussite (≥75%) : ${model.kpis.passRatePct}%` : 'Aucune récitation',
+          tone: model.kpis.classAvg >= 80 ? 'text-emerald-700' : model.kpis.classAvg >= 60 ? 'text-indigo-700' : 'text-amber-700'
+        },
+        {
+          label: 'Meilleur élève',
+          value: model.kpis.topStudent ? model.kpis.topStudent.name : '—',
+          sub: model.kpis.topStudent ? `Moy ${model.kpis.topStudent.avgScore}% · Max ${model.kpis.topStudent.bestScore}%` : 'En attente de scores',
+          tone: 'text-emerald-700'
+        }
+      ];
+      kpiCards.forEach((c) => {
+        const card = document.createElement('div');
+        card.className = 'p-3 rounded-2xl bg-slate-50 border border-slate-200/80';
+        const lbl = document.createElement('div');
+        lbl.className = 'text-[11px] font-semibold text-slate-500';
+        lbl.textContent = c.label;
+        const val = document.createElement('div');
+        val.className = `text-lg font-extrabold mt-0.5 truncate ${c.tone}`;
+        val.textContent = c.value;
+        const sub = document.createElement('div');
+        sub.className = 'text-[11px] text-slate-500 mt-0.5 truncate';
+        sub.textContent = c.sub;
+        card.appendChild(lbl);
+        card.appendChild(val);
+        card.appendChild(sub);
+        kpiWrap.appendChild(card);
+      });
+
+      // 2. Render Student Score Comparison
+      const avgHint = document.getElementById('tDashClassAvgHint');
+      avgHint.textContent = model.kpis.totalAttempts > 0 ? `Repère moyenne : ${model.kpis.classAvg}%` : '';
+
+      const cmpWrap = document.getElementById('tDashStudentComparison');
+      cmpWrap.innerHTML = '';
+      if (model.studentRows.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200/70 text-slate-500 italic text-center';
+        empty.textContent = 'Ajoutez des élèves dans l’onglet « Élèves » ou effectuez une récitation pour voir les comparaisons.';
+        cmpWrap.appendChild(empty);
+      } else {
+        let rankCounter = 0;
+        model.studentRows.forEach((r) => {
+          if (r.attemptsCount > 0) rankCounter++;
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-2';
+
+          const top = document.createElement('div');
+          top.className = 'flex items-center justify-between gap-2';
+
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-2 min-w-0';
+          const badge = document.createElement('span');
+          badge.className = r.attemptsCount === 0
+            ? 'w-6 h-6 rounded-lg bg-slate-100 text-slate-400 font-bold text-[11px] flex items-center justify-center shrink-0'
+            : rankCounter === 1
+              ? 'w-6 h-6 rounded-lg bg-amber-100 text-amber-800 font-extrabold text-[11px] flex items-center justify-center shrink-0'
+              : 'w-6 h-6 rounded-lg bg-indigo-50 text-indigo-700 font-extrabold text-[11px] flex items-center justify-center shrink-0';
+          badge.textContent = r.attemptsCount > 0 ? `#${rankCounter}` : '—';
+
+          const nameBox = document.createElement('div');
+          nameBox.className = 'min-w-0 flex items-baseline gap-1.5';
+          const nm = document.createElement('span');
+          nm.className = 'font-bold text-slate-900 truncate';
+          nm.textContent = r.displayName;
+          const userTag = document.createElement('span');
+          userTag.className = r.isGuest
+            ? 'px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px] font-semibold shrink-0'
+            : 'text-[11px] text-slate-400 truncate';
+          userTag.textContent = r.isGuest ? 'Invités' : `@${r.username}`;
+          nameBox.appendChild(nm);
+          nameBox.appendChild(userTag);
+
+          left.appendChild(badge);
+          left.appendChild(nameBox);
+
+          const right = document.createElement('div');
+          right.className = 'flex items-center gap-1.5 shrink-0';
+          if (r.attemptsCount > 0) {
+            if (model.kpis.totalAttempts > 0) {
+              const delta = document.createElement('span');
+              delta.className = r.deltaVsClass >= 0
+                ? 'px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold'
+                : 'px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-700 text-[10px] font-bold';
+              delta.textContent = `${r.deltaVsClass >= 0 ? '+' : ''}${r.deltaVsClass} pts`;
+              right.appendChild(delta);
+            }
+            const scoreLbl = document.createElement('span');
+            scoreLbl.className = r.avgScore >= 85
+              ? 'font-extrabold text-emerald-700 text-sm'
+              : r.avgScore >= 60
+                ? 'font-extrabold text-indigo-700 text-sm'
+                : 'font-extrabold text-amber-700 text-sm';
+            scoreLbl.textContent = `${r.avgScore}%`;
+            right.appendChild(scoreLbl);
+          } else {
+            const noneLbl = document.createElement('span');
+            noneLbl.className = 'text-[11px] text-slate-400 italic';
+            noneLbl.textContent = 'Aucun essai';
+            right.appendChild(noneLbl);
+          }
+
+          top.appendChild(left);
+          top.appendChild(right);
+          card.appendChild(top);
+
+          // Visual comparison bar (avg bar + best tick + class average reference line)
+          const track = document.createElement('div');
+          track.className = 'relative h-2.5 rounded-full bg-slate-100 overflow-visible';
+          const fill = document.createElement('div');
+          const fillColor = r.avgScore >= 85 ? 'bg-emerald-500' : r.avgScore >= 60 ? 'bg-indigo-500' : 'bg-amber-500';
+          fill.className = `h-full rounded-full transition-all duration-300 ${fillColor}`;
+          fill.style.width = `${r.attemptsCount > 0 ? Math.max(3, Math.min(100, r.avgScore)) : 0}%`;
+          track.appendChild(fill);
+
+          if (r.attemptsCount > 0 && r.bestScore > r.avgScore) {
+            const bestTick = document.createElement('div');
+            bestTick.title = `Meilleur score : ${r.bestScore}%`;
+            bestTick.className = 'absolute -top-0.5 w-1 h-3.5 rounded-full bg-slate-900/75';
+            bestTick.style.left = `calc(${Math.min(99, r.bestScore)}% - 2px)`;
+            track.appendChild(bestTick);
+          }
+          if (model.kpis.totalAttempts > 0) {
+            const classLine = document.createElement('div');
+            classLine.title = `Moyenne globale : ${model.kpis.classAvg}%`;
+            classLine.className = 'absolute -top-0.5 w-0.5 h-3.5 bg-slate-400/80';
+            classLine.style.left = `${Math.min(99, model.kpis.classAvg)}%`;
+            track.appendChild(classLine);
+          }
+          card.appendChild(track);
+
+          if (r.attemptsCount > 0) {
+            const meta = document.createElement('div');
+            meta.className = 'flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-slate-500';
+            const durTxt = r.totalDurationSec > 0 ? ` · ${formatDurationFr(r.totalDurationSec)}` : '';
+            meta.textContent = `${r.attemptsCount} essai${r.attemptsCount > 1 ? 's' : ''} · Max : ${r.bestScore}% · Précision mots : ${r.wordAccuracyPct}% · Indices : ${r.totalHints}${durTxt} · Dernier : ${formatShortFrDate(r.lastAt)}`;
+            card.appendChild(meta);
+          }
+
+          cmpWrap.appendChild(card);
+        });
+      }
+
+      // 3. Render Per-Text Summary
+      const packWrap = document.getElementById('tDashPackStats');
+      packWrap.innerHTML = '';
+      if (model.packStats.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'col-span-full p-3 rounded-xl bg-slate-50 text-slate-400 italic';
+        empty.textContent = 'Aucune statistique par texte pour ce filtre.';
+        packWrap.appendChild(empty);
+      } else {
+        model.packStats.forEach((p) => {
+          const item = document.createElement('div');
+          item.className = 'p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2';
+          const info = document.createElement('div');
+          info.className = 'min-w-0';
+          const tEl = document.createElement('div');
+          tEl.className = 'font-bold text-slate-800 truncate';
+          tEl.textContent = p.title;
+          const sEl = document.createElement('div');
+          sEl.className = 'text-[11px] text-slate-500';
+          sEl.textContent = `${p.attemptsCount} essai${p.attemptsCount > 1 ? 's' : ''} · Max ${p.bestScore}% · ~${p.avgHints} indice(s)`;
+          info.appendChild(tEl);
+          info.appendChild(sEl);
+          const avgBadge = document.createElement('span');
+          avgBadge.className = p.avgScore >= 85
+            ? 'px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-xs shrink-0'
+            : p.avgScore >= 60
+              ? 'px-2.5 py-1 rounded-xl bg-indigo-100 text-indigo-800 font-extrabold text-xs shrink-0'
+              : 'px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-xs shrink-0';
+          avgBadge.textContent = `${p.avgScore}%`;
+          item.appendChild(info);
+          item.appendChild(avgBadge);
+          packWrap.appendChild(item);
+        });
+      }
+
+      // 4. Render Detailed Attempts History
+      const attList = document.getElementById('tAttemptsList');
+      attList.innerHTML = '';
+      if (model.filteredAttempts.length === 0) {
+        attList.innerHTML = '<div class="p-3 rounded-xl bg-slate-50 text-slate-400 italic">Aucun score enregistré pour ce filtre.</div>';
+      } else {
+        model.filteredAttempts.slice(0, 40).forEach((a) => {
+          const row = document.createElement('div');
+          row.className = 'p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-2';
+          const left = document.createElement('div');
+          left.className = 'min-w-0';
+          const titleLine = document.createElement('div');
+          titleLine.className = 'font-semibold text-slate-800 truncate';
+          const sDisplay = (!a.student_id && (!a.student_name || a.student_name === 'Guest')) ? 'Invité' : a.student_name;
+          titleLine.textContent = `${sDisplay} · ${packTitleMap[a.pack_id] || a.pack_id}`;
+          const subLine = document.createElement('div');
+          subLine.className = 'text-[11px] text-slate-500';
+          const durTxt = a.duration_seconds > 0 ? ` · ${formatDurationFr(a.duration_seconds)}` : '';
+          subLine.textContent = `✓ ${a.correct_words || 0} · 💡 ${a.hinted_words || 0} · ✗ ${a.missed_words || 0}${durTxt} · ${formatShortFrDate(a.created_at)}`;
+          left.appendChild(titleLine);
+          left.appendChild(subLine);
+
+          const right = document.createElement('span');
+          right.className = a.score >= 85
+            ? 'px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold shrink-0'
+            : a.score >= 60
+              ? 'px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 font-extrabold shrink-0'
+              : 'px-2 py-0.5 rounded-lg bg-rose-100 text-rose-800 font-extrabold shrink-0';
+          right.textContent = `${a.score}%`;
+          row.appendChild(left);
+          row.appendChild(right);
+          attList.appendChild(row);
+        });
+      }
+    }
 
     document.getElementById('btnOpenTeacherStudio').addEventListener('click', () => {
       closeSettings();
+      clearTeacherFeedback();
       teacherPinError.classList.add('hidden');
       if (state.teacherPin) {
         teacherPinForm.classList.add('hidden');
         teacherStudioBody.classList.remove('hidden');
+        teacherStudioDialog.classList.add('recite-dialog-wide');
+        switchTeacherTab('dashboard');
         loadTeacherData();
       } else {
         teacherPinForm.reset();
         teacherPinForm.classList.remove('hidden');
         teacherStudioBody.classList.add('hidden');
+        teacherStudioDialog.classList.remove('recite-dialog-wide');
       }
       teacherStudioDialog.showModal();
     });
 
     document.getElementById('btnCloseTeacherDialog').addEventListener('click', () => teacherStudioDialog.close());
+    teacherStudioDialog.addEventListener('click', (e) => {
+      if (e.target === teacherStudioDialog) teacherStudioDialog.close();
+    });
+    studentLoginDialog.addEventListener('click', (e) => {
+      if (e.target === studentLoginDialog && (state.student || isGuestAuthorized())) {
+        studentLoginDialog.close();
+      }
+    });
 
     teacherPinForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -3257,6 +3846,8 @@
         state.teacherPin = pin;
         teacherPinForm.classList.add('hidden');
         teacherStudioBody.classList.remove('hidden');
+        teacherStudioDialog.classList.add('recite-dialog-wide');
+        switchTeacherTab('dashboard');
         loadTeacherData();
       } catch (err) {
         teacherPinError.textContent = err.message || 'Erreur (exécutez supabase/schema.sql d\'abord).';
@@ -3265,17 +3856,13 @@
     });
 
     document.querySelectorAll('.t-tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const tab = btn.dataset.tTab;
-        document.querySelectorAll('.t-tab-btn').forEach((b) => {
-          b.className = b.dataset.tTab === tab
-            ? 't-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700'
-            : 't-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100';
-        });
-        document.getElementById('tTabStudents').classList.toggle('hidden', tab !== 'students');
-        document.getElementById('tTabPacks').classList.toggle('hidden', tab !== 'packs');
-        document.getElementById('tTabScores').classList.toggle('hidden', tab !== 'scores');
-      });
+      btn.addEventListener('click', () => switchTeacherTab(btn.dataset.tTab));
+    });
+
+    document.getElementById('tDashPackFilter').addEventListener('change', renderTeacherDashboard);
+    document.getElementById('tDashIncludeGuests').addEventListener('change', renderTeacherDashboard);
+    document.getElementById('btnRefreshTeacherDash').addEventListener('click', () => {
+      loadTeacherData().then(() => showTeacherFeedback('Données actualisées.', 'success'));
     });
 
     async function loadTeacherData() {
@@ -3285,29 +3872,63 @@
           state.sb.rpc('teacher_list_students', { p_pin: state.teacherPin }),
           state.sb.rpc('teacher_list_attempts', { p_pin: state.teacherPin })
         ]);
+        if (stRes.error) throw stRes.error;
+        if (attRes.error) throw attRes.error;
+
+        const students = stRes.data || [];
+        const attempts = attRes.data || [];
+        teacherDashCache.students = students;
+        teacherDashCache.attempts = attempts;
+
+        renderTeacherDashboard();
+
+        const summaryModel = computeTeacherDashboard(students, attempts, 'all', false, buildPackTitleMap());
+        const statsById = new Map(summaryModel.studentRows.map((r) => [r.key, r]));
+
+        const stCountEl = document.getElementById('tStudentsCount');
+        if (stCountEl) stCountEl.textContent = `${students.length} élève${students.length > 1 ? 's' : ''}`;
 
         const stList = document.getElementById('tStudentsList');
         stList.innerHTML = '';
-        (stRes.data || []).forEach((st) => {
-          const row = document.createElement('div');
-          row.className = 'p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2';
-          const info = document.createElement('div');
-          info.className = 'min-w-0';
-          info.innerHTML = `<div class="font-bold text-slate-900 truncate"></div><div class="text-[11px] text-slate-500"></div>`;
-          info.children[0].textContent = st.display_name || st.name;
-          info.children[1].textContent = `ID: ${st.name}`;
-          const del = document.createElement('button');
-          del.type = 'button';
-          del.className = 'px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px]';
-          del.textContent = 'Supprimer';
-          del.addEventListener('click', async () => {
-            await state.sb.rpc('teacher_delete_student', { p_pin: state.teacherPin, p_student_id: st.id });
-            loadTeacherData();
+        if (students.length === 0) {
+          stList.innerHTML = '<div class="p-3 rounded-xl bg-slate-50 text-slate-400 italic">Aucun élève enregistré pour le moment.</div>';
+        } else {
+          students.forEach((st) => {
+            const stStat = statsById.get(st.id);
+            const row = document.createElement('div');
+            row.className = 'p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2';
+            const info = document.createElement('div');
+            info.className = 'min-w-0';
+            const line1 = document.createElement('div');
+            line1.className = 'font-bold text-slate-900 truncate';
+            line1.textContent = st.display_name || st.name;
+            const line2 = document.createElement('div');
+            line2.className = 'text-[11px] text-slate-500';
+            const statTxt = (stStat && stStat.attemptsCount > 0)
+              ? ` · ${stStat.attemptsCount} essai(s) · Moy ${stStat.avgScore}%`
+              : ' · Aucun essai';
+            line2.textContent = `ID : ${st.name}${statTxt}`;
+            info.appendChild(line1);
+            info.appendChild(line2);
+
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] shrink-0';
+            del.textContent = 'Supprimer';
+            del.addEventListener('click', async () => {
+              const { error } = await state.sb.rpc('teacher_delete_student', { p_pin: state.teacherPin, p_student_id: st.id });
+              if (error) {
+                showTeacherFeedback(error.message || 'Erreur lors de la suppression.', 'error');
+                return;
+              }
+              showTeacherFeedback(`Élève « ${st.display_name || st.name} » supprimé.`, 'info');
+              await loadTeacherData();
+            });
+            row.appendChild(info);
+            row.appendChild(del);
+            stList.appendChild(row);
           });
-          row.appendChild(info);
-          row.appendChild(del);
-          stList.appendChild(row);
-        });
+        }
 
         const pkList = document.getElementById('tCloudPacksList');
         pkList.innerHTML = '';
@@ -3316,41 +3937,30 @@
           row.className = 'p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2';
           const title = document.createElement('span');
           title.className = 'font-bold text-slate-800 truncate';
-          title.textContent = `${(pk.language || 'fr').slice(0, 2).toUpperCase()} · ${pk.title}`;
+          const pkTone = getPackTone(pk) === 'story' ? 'Narration' : 'Récitation';
+          const pkLayout = getPackLayout(pk) === 'prose' ? 'Continu' : 'Vers';
+          title.textContent = `${(pk.language || 'fr').slice(0, 2).toUpperCase()} · ${pk.title} (${pkTone}, ${pkLayout})`;
           const del = document.createElement('button');
           del.type = 'button';
-          del.className = 'px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px]';
+          del.className = 'px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] shrink-0';
           del.textContent = 'Supprimer';
           del.addEventListener('click', async () => {
-            await state.sb.rpc('teacher_delete_pack', { p_pin: state.teacherPin, p_pack_id: pk.id });
+            const { error } = await state.sb.rpc('teacher_delete_pack', { p_pin: state.teacherPin, p_pack_id: pk.id });
+            if (error) {
+              showTeacherFeedback(error.message || 'Erreur lors de la suppression.', 'error');
+              return;
+            }
+            showTeacherFeedback(`Texte « ${pk.title} » supprimé.`, 'info');
             await fetchCloudPacks();
-            loadTeacherData();
+            await loadTeacherData();
           });
           row.appendChild(title);
           row.appendChild(del);
           pkList.appendChild(row);
         });
-
-        const attList = document.getElementById('tAttemptsList');
-        attList.innerHTML = '';
-        if (!attRes.data || attRes.data.length === 0) {
-          attList.innerHTML = '<div class="text-slate-400 italic">Aucun score enregistré.</div>';
-        } else {
-          attRes.data.slice(0, 25).forEach((a) => {
-            const row = document.createElement('div');
-            row.className = 'p-2 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-2';
-            const left = document.createElement('span');
-            left.className = 'truncate text-slate-700 font-semibold';
-            left.textContent = `${a.student_name} · ${a.pack_id}`;
-            const right = document.createElement('span');
-            right.className = a.score >= 85 ? 'font-extrabold text-emerald-700' : 'font-bold text-slate-800';
-            right.textContent = `${a.score}%`;
-            row.appendChild(left);
-            row.appendChild(right);
-            attList.appendChild(row);
-          });
-        }
-      } catch (e) {}
+      } catch (err) {
+        showTeacherFeedback(err.message || 'Impossible de charger les données du tableau de bord.', 'error');
+      }
     }
 
     document.getElementById('teacherAddStudentForm').addEventListener('submit', async (e) => {
@@ -3359,6 +3969,15 @@
       const name = document.getElementById('tStudentName').value.trim();
       const pass = document.getElementById('tStudentPass').value;
       const display = document.getElementById('tStudentDisplay').value.trim() || name;
+      const btn = document.getElementById('btnSubmitAddStudent');
+      if (name.length < 2 || pass.length < 2) {
+        showTeacherFeedback('L’identifiant et le mot de passe doivent contenir au moins 2 caractères.', 'error');
+        return;
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Enregistrement...';
+      }
       try {
         const { error } = await state.sb.rpc('teacher_create_student', {
           p_pin: state.teacherPin,
@@ -3369,10 +3988,19 @@
         if (error) throw error;
         try { await navigator.clipboard.writeText(`Identifiant: ${name.toLowerCase()} | Mot de passe: ${pass}`); } catch (err) {}
         e.target.reset();
-        showToast('Élève enregistré (identifiants copiés).');
-        loadTeacherData();
+        showTeacherFeedback(`Élève « ${display} » enregistré dans la base (identifiants copiés).`, 'success');
+        await loadTeacherData();
       } catch (err) {
-        showToast(err.message || 'Erreur lors de la création.');
+        const raw = (err && err.message) || 'Erreur lors de la création.';
+        const friendly = raw.includes('ambiguous')
+          ? 'Mise à jour SQL requise dans Supabase : exécutez le fichier supabase/schema.sql corrigé dans SQL Editor (teacher_create_student).'
+          : raw;
+        showTeacherFeedback(friendly, 'error');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Enregistrer';
+        }
       }
     });
 
@@ -3412,12 +4040,12 @@
         const { error } = await state.sb.rpc('teacher_upsert_pack', { p_pin: state.teacherPin, p_pack: packObj });
         if (error) throw error;
         e.target.reset();
-        showToast('Texte publié dans le cloud !');
+        showTeacherFeedback(`Texte « ${title} » publié dans le cloud !`, 'success');
         await fetchCloudPacks();
-        loadTeacherData();
+        await loadTeacherData();
         loadPack({ schemaVersion: 1, ...packObj });
       } catch (err) {
-        showToast(err.message || 'Erreur lors de la publication.');
+        showTeacherFeedback(err.message || 'Erreur lors de la publication.', 'error');
       }
     });
 
@@ -3430,9 +4058,9 @@
         if (error) throw error;
         state.teacherPin = newPin;
         e.target.reset();
-        showToast('Code PIN mis à jour.');
+        showTeacherFeedback('Code PIN mis à jour avec succès.', 'success');
       } catch (err) {
-        showToast(err.message || 'Erreur.');
+        showTeacherFeedback(err.message || 'Erreur lors du changement de code PIN.', 'error');
       }
     });
 
