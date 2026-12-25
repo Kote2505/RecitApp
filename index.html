@@ -28,6 +28,12 @@
       color: #0f172a;
       -webkit-font-smoothing: antialiased;
       overflow: hidden;
+      overscroll-behavior-y: contain;
+      touch-action: manipulation;
+    }
+    button, a, select, input, textarea, [role="button"], .word-blur, .repeat-word {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
     .font-arabic {
       font-family: var(--font-arabic);
@@ -45,6 +51,8 @@
       filter: blur(6px);
       user-select: none;
       transition: filter 0.18s ease;
+      padding: 2px 3px;
+      border-radius: 6px;
     }
     .word-blur:hover, .word-blur.peeking {
       filter: blur(0px);
@@ -52,6 +60,8 @@
     .repeat-word {
       transition: filter 0.35s ease, opacity 0.35s ease, background-color 0.2s ease;
       user-select: none;
+      padding: 2px 3px;
+      border-radius: 6px;
     }
     .repeat-word.peeking {
       filter: blur(0px) !important;
@@ -91,8 +101,15 @@
       animation: siriFlow 2.8s ease infinite, siriAura 2.0s ease-in-out infinite;
       color: #ffffff !important;
     }
+    .phrase-fluid-active {
+      background: linear-gradient(120deg var(--in-oklch), rgba(224, 231, 255, 0.95), rgba(207, 250, 254, 0.95), rgba(243, 232, 255, 0.95), rgba(209, 250, 229, 0.95), rgba(224, 231, 255, 0.95));
+      background-size: 280% 280%;
+      animation: siriFlow 4.2s ease infinite;
+      color: #1e1b4b;
+      box-shadow: 0 2px 14px -3px rgba(79, 70, 229, 0.24);
+    }
     @media (prefers-reduced-motion: reduce) {
-      .siri-listen-active, .siri-mic-active {
+      .siri-listen-active, .siri-mic-active, .phrase-fluid-active {
         animation: none !important;
       }
     }
@@ -123,11 +140,15 @@
       max-width: min(94vw, 34rem);
       width: 100%;
     }
-    dialog.recite-dialog.recite-dialog-wide {
-      max-width: min(96vw, 56rem);
+    dialog.recite-dialog.teacher-fullscreen {
+      margin: 0;
+      max-width: 100vw;
+      max-height: 100dvh;
+      width: 100vw;
+      height: 100dvh;
     }
     .bookmark-ribbon {
-      filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.16));
+      filter: drop-shadow(0 3px 6px rgba(16, 185, 129, 0.28));
     }
   </style>
   <meta name="theme-color" content="#4f46e5" />
@@ -143,32 +164,35 @@
 <body class="h-[100dvh] flex flex-col bg-slate-50 select-none">
 
   <!-- ==================== MINIMAL TOP BAR ==================== -->
-  <header class="h-14 shrink-0 bg-white border-b border-slate-200/80 px-3 sm:px-5 flex items-center justify-between gap-2">
-    <!-- Left: App Brand & Short Title -->
+  <header class="h-14 shrink-0 bg-white border-b border-slate-200/80 px-2.5 sm:px-5 flex items-center justify-between gap-2 relative z-30">
+    <!-- Left: App Brand & Student First Name -->
     <div class="flex items-center gap-2 min-w-0 flex-1">
       <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
         </svg>
       </div>
-      <span id="packTitle" class="text-sm sm:text-base font-bold text-slate-900 truncate hidden sm:inline">RecitApp</span>
+      <div class="min-w-0 flex flex-col justify-center leading-tight max-w-[78px] sm:max-w-[160px]">
+        <span id="packTitle" class="text-xs sm:text-sm font-bold text-slate-900 truncate leading-none">RecitApp</span>
+        <span id="headerStudentName" class="text-[10px] sm:text-[11px] font-medium text-slate-400 truncate leading-tight mt-0.5">Invité</span>
+      </div>
     </div>
 
     <!-- Center: 3-Mode Toggle (Écouter | Répéter | Réciter) -->
     <div role="tablist" aria-label="Mode" class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 shrink-0 overflow-x-auto max-w-full">
-      <button id="tabListen" type="button" role="tab" aria-selected="true" aria-controls="listenView" class="tab-pill tab-pill-active px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-indigo-700 shadow-sm shrink-0">
+      <button id="tabListen" type="button" role="tab" aria-selected="true" aria-controls="listenView" class="tab-pill tab-pill-active min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-indigo-700 shadow-sm shrink-0">
         <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
         </svg>
         <span id="labelTabListen">Écouter</span>
       </button>
-      <button id="tabRepeat" type="button" role="tab" aria-selected="false" aria-controls="repeatView" class="tab-pill px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-500 hover:text-slate-900 shrink-0">
+      <button id="tabRepeat" type="button" role="tab" aria-selected="false" aria-controls="repeatView" class="tab-pill min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-500 hover:text-slate-900 shrink-0">
         <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
         </svg>
         <span id="labelTabRepeat">Répéter</span>
       </button>
-      <button id="tabRecite" type="button" role="tab" aria-selected="false" aria-controls="reciteView" class="tab-pill px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-500 hover:text-slate-900 shrink-0">
+      <button id="tabRecite" type="button" role="tab" aria-selected="false" aria-controls="reciteView" class="tab-pill min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-500 hover:text-slate-900 shrink-0">
         <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
         </svg>
@@ -176,10 +200,24 @@
       </button>
     </div>
 
-    <!-- Right: Language Pill + Settings Gear -->
-    <div class="flex-1 flex items-center justify-end gap-1.5">
+    <!-- Right: Speech Speed Popover + Language Pill + Settings Gear -->
+    <div class="flex-1 flex items-center justify-end gap-1 sm:gap-1.5">
+      <div class="relative">
+        <button id="btnQuickSpeed" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Vitesse" title="Vitesse" class="min-h-[40px] min-w-[40px] px-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 active:scale-95 flex items-center justify-center gap-1 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+          </svg>
+          <span id="quickSpeedLabel" class="text-[11px] font-bold">1×</span>
+        </button>
+        <div id="quickSpeedMenu" class="hidden absolute right-0 top-full mt-1.5 w-36 bg-white rounded-2xl border border-slate-200 shadow-xl p-1.5 z-40 space-y-1">
+          <button data-quick-speed="0.75" type="button" class="quick-speed-opt w-full min-h-[42px] px-3 py-1.5 rounded-xl text-left text-xs font-bold flex items-center justify-between transition"><span>0.75×</span></button>
+          <button data-quick-speed="0.9" type="button" class="quick-speed-opt w-full min-h-[42px] px-3 py-1.5 rounded-xl text-left text-xs font-bold flex items-center justify-between transition"><span>0.9×</span></button>
+          <button data-quick-speed="1" type="button" class="quick-speed-opt w-full min-h-[42px] px-3 py-1.5 rounded-xl text-left text-xs font-bold flex items-center justify-between transition"><span>1.0×</span></button>
+          <button data-quick-speed="1.15" type="button" class="quick-speed-opt w-full min-h-[42px] px-3 py-1.5 rounded-xl text-left text-xs font-bold flex items-center justify-between transition"><span>1.15×</span></button>
+        </div>
+      </div>
       <span id="langBadge" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100 shrink-0">FR</span>
-      <button id="btnOpenSettings" type="button" aria-label="Réglages" class="w-9 h-9 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center justify-center transition">
+      <button id="btnOpenSettings" type="button" aria-label="Réglages" class="w-10 h-10 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 active:scale-95 flex items-center justify-center transition">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -188,11 +226,10 @@
     </div>
   </header>
 
-  <!-- Left Side Horizontal Bookmark Ribbon (No Container) -->
-  <button id="btnOpenLibrary" type="button" aria-label="Mes textes" title="Mes textes" class="fixed left-0 top-20 z-30 p-0 bg-transparent border-0 cursor-pointer bookmark-ribbon transition-transform hover:translate-x-1 active:scale-95 focus:outline-none">
+  <!-- Left Side Rounded Green Bookmark Ribbon (No Container, Empty Inside) -->
+  <button id="btnOpenLibrary" type="button" aria-label="Mes textes" title="Mes textes" class="fixed left-0 top-20 z-30 p-0 bg-transparent border-0 cursor-pointer bookmark-ribbon text-emerald-500 hover:text-emerald-600 transition-transform hover:translate-x-1 active:scale-95 focus:outline-none min-h-[44px] flex items-center">
     <svg class="w-11 h-7 block" viewBox="0 0 44 28" fill="none" aria-hidden="true">
-      <path d="M0 3C0 1.343 1.343 0 3 0H42L34.5 14L42 28H3C1.343 28 0 26.657 0 25V3Z" fill="#4f46e5"/>
-      <path d="M5 6.5H27M5 14H22M5 21.5H27" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M0 6C0 2.686 2.686 0 6 0H39.5C41.8 0 43.1 2.6 41.8 4.5L36.2 12.6C35.5 13.5 35.5 14.5 36.2 15.4L41.8 23.5C43.1 25.4 41.8 28 39.5 28H6C2.686 28 0 25.314 0 22V6Z" fill="currentColor"/>
     </svg>
   </button>
 
@@ -201,16 +238,22 @@
     <aside id="libraryDrawer" class="drawer-panel -translate-x-full absolute left-0 top-0 bottom-0 w-76 max-w-[88vw] bg-white shadow-2xl flex flex-col">
       <div class="h-14 shrink-0 px-4 border-b border-slate-200 flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+          <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 3.5A1.5 1.5 0 016.5 2h11A1.5 1.5 0 0119 3.5v17a1 1 0 01-1.56.83L12 17.65l-5.44 3.68A1 1 0 015 20.5v-17z"/>
           </svg>
           <span id="lblLibraryTitle" class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Mes textes</span>
         </div>
-        <button id="btnCloseLibrary" type="button" aria-label="Fermer" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center transition">
+        <button id="btnCloseLibrary" type="button" aria-label="Fermer" class="w-10 h-10 rounded-xl hover:bg-slate-100 text-slate-500 hover:text-slate-900 active:scale-95 flex items-center justify-center transition">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
+      </div>
+      <!-- 3 Language Filter Tabs -->
+      <div id="libraryLangTabs" class="px-3.5 pt-3 pb-1 grid grid-cols-3 gap-1.5 shrink-0" role="tablist" aria-label="Langue">
+        <button data-lib-lang="fr" type="button" role="tab" aria-selected="false" class="lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 active:scale-95 transition">Français</button>
+        <button data-lib-lang="ar" type="button" role="tab" aria-selected="false" class="lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 active:scale-95 transition">العربية</button>
+        <button data-lib-lang="en" type="button" role="tab" aria-selected="false" class="lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 active:scale-95 transition">English</button>
       </div>
       <div id="libraryBody" class="flex-1 overflow-y-auto p-3.5 space-y-3">
         <div id="libraryList" class="space-y-1.5"></div>
@@ -613,25 +656,25 @@
       </div>
       <form id="studentLoginForm" class="space-y-3">
         <div>
-          <label for="studentLoginName" id="lblLoginName" class="block text-xs font-bold text-slate-600 mb-1">Prénom / Identifiant</label>
-          <input id="studentLoginName" type="text" required autocomplete="username" placeholder="ex: adam" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label for="studentLoginName" id="lblLoginName" class="block text-xs font-bold text-slate-600 mb-1">Identifiant de connexion</label>
+          <input id="studentLoginName" type="text" required autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="ex: adam (un mot, sans espace)" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div>
           <label for="studentLoginPass" id="lblLoginPass" class="block text-xs font-bold text-slate-600 mb-1">Mot de passe</label>
-          <input id="studentLoginPass" type="password" required autocomplete="current-password" placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="studentLoginPass" type="password" required autocomplete="current-password" placeholder="••••" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <p id="studentLoginError" class="hidden text-xs font-semibold text-rose-600"></p>
-        <button id="btnStudentSubmit" type="submit" class="w-full py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">Se connecter</button>
+        <button id="btnStudentSubmit" type="submit" class="w-full min-h-[44px] py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-bold shadow-sm transition">Se connecter</button>
       </form>
 
       <!-- Hidden 2-Step Guest Access -->
       <div class="pt-2 border-t border-slate-100 text-center space-y-2">
-        <button id="btnShowGuestStep" type="button" class="text-[11px] font-medium text-slate-400 hover:text-slate-600 transition">
+        <button id="btnShowGuestStep" type="button" class="min-h-[36px] px-3 text-[11px] font-medium text-slate-400 hover:text-slate-600 transition">
           Autres options
         </button>
         <div id="guestExtraStep" class="hidden p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-start space-y-2.5">
           <p id="lblGuestNote" class="text-[11px] text-slate-600 leading-snug">Sans compte élève, ta progression ne sera pas enregistrée pour ton enseignant.</p>
-          <button id="btnConfirmGuest" type="button" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition">
+          <button id="btnConfirmGuest" type="button" class="w-full min-h-[42px] py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition">
             Continuer en mode invité
           </button>
         </div>
@@ -641,11 +684,11 @@
 
   <!-- ==================== TEACHER / PARENT STUDIO DIALOG (ALWAYS FRENCH) ==================== -->
   <dialog id="teacherStudioDialog" lang="fr" dir="ltr" class="recite-dialog" aria-labelledby="teacherStudioTitle">
-    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
-      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between shrink-0 bg-white">
+    <div id="teacherStudioPanel" class="bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-100 flex items-center justify-between shrink-0 bg-white">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0">
+            <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
             </svg>
           </div>
@@ -654,55 +697,78 @@
             <p class="text-[11px] text-slate-500">Résultats, comparaisons et gestion des élèves</p>
           </div>
         </div>
-        <button id="btnCloseTeacherDialog" type="button" aria-label="Fermer" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center transition">
+        <button id="btnCloseTeacherDialog" type="button" aria-label="Fermer" class="w-10 h-10 rounded-xl hover:bg-slate-100 text-slate-500 hover:text-slate-900 active:scale-95 flex items-center justify-center transition">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       </div>
 
       <!-- Inline Feedback Banner (renders inside dialog top-layer so never blurred behind backdrop) -->
-      <div id="teacherFeedback" role="status" class="hidden mx-5 mt-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold border flex items-center justify-between gap-2 shrink-0"></div>
+      <div id="teacherFeedback" role="status" class="hidden mx-4 sm:mx-6 mt-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold border flex items-center justify-between gap-2 shrink-0"></div>
 
       <!-- PIN Unlock View -->
       <form id="teacherPinForm" class="p-5 sm:p-6 space-y-4">
         <p class="text-xs text-slate-600">Entrez le code Parent/Enseignant (par défaut : <code class="px-1.5 py-0.5 rounded bg-slate-100 font-bold">1234</code>).</p>
-        <input id="teacherPinInput" type="password" inputmode="numeric" required placeholder="Code PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <input id="teacherPinInput" type="password" inputmode="numeric" required placeholder="Code PIN" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         <p id="teacherPinError" class="hidden text-xs font-semibold text-rose-600"></p>
         <div class="flex justify-end">
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">Déverrouiller</button>
+          <button type="submit" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold shadow-sm">Déverrouiller</button>
         </div>
       </form>
 
-      <!-- Unlocked Dashboard View -->
-      <div id="teacherStudioBody" class="hidden flex-1 min-h-0 flex flex-col">
-        <div class="px-5 pt-3 pb-2 border-b border-slate-100 flex flex-wrap items-center gap-1.5 shrink-0 bg-slate-50/50">
-          <button data-t-tab="dashboard" type="button" class="t-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700">Tableau de bord</button>
-          <button data-t-tab="students" type="button" class="t-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">Élèves</button>
-          <button data-t-tab="packs" type="button" class="t-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">Textes</button>
-          <button data-t-tab="security" type="button" class="t-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100">Sécurité</button>
-        </div>
+      <!-- Unlocked Full-Screen Dashboard View with Vertical Icon Sidebar -->
+      <div id="teacherStudioBody" class="hidden flex-1 min-h-0 flex flex-row">
+        <nav aria-label="Navigation tableau de bord" class="w-16 sm:w-20 shrink-0 border-r border-slate-200/80 bg-slate-50/95 py-3 px-1.5 flex flex-col items-center gap-2">
+          <button data-t-tab="dashboard" type="button" title="Tableau de bord" aria-label="Tableau de bord" class="t-tab-btn w-13 min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 bg-indigo-100 text-indigo-700 shadow-2xs transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+            <span class="text-[10px] font-bold leading-none">Stats</span>
+          </button>
 
-        <div class="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
+          <button data-t-tab="students" type="button" title="Élèves" aria-label="Élèves" class="t-tab-btn w-13 min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:bg-slate-200/70 transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+            </svg>
+            <span class="text-[10px] font-bold leading-none">Élèves</span>
+          </button>
+
+          <button data-t-tab="packs" type="button" title="Textes" aria-label="Textes" class="t-tab-btn w-13 min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:bg-slate-200/70 transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+            <span class="text-[10px] font-bold leading-none">Textes</span>
+          </button>
+
+          <button data-t-tab="security" type="button" title="Sécurité &amp; PIN" aria-label="Sécurité &amp; PIN" class="t-tab-btn w-13 min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:bg-slate-200/70 transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+            <span class="text-[10px] font-bold leading-none">Code</span>
+          </button>
+        </nav>
+
+        <div class="flex-1 min-w-0 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs">
           <!-- Tab: Analytics Dashboard -->
-          <div id="tTabDashboard" class="space-y-5">
+          <div id="tTabDashboard" class="max-w-5xl mx-auto space-y-5">
             <!-- Filters -->
             <div class="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
               <div class="flex flex-wrap items-center gap-2.5">
-                <select id="tDashPackFilter" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <select id="tDashPackFilter" class="min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                   <option value="all">Tous les textes</option>
                 </select>
-                <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer select-none">
-                  <input id="tDashIncludeGuests" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                <label class="inline-flex items-center gap-2 min-h-[40px] px-1 text-xs font-medium text-slate-600 cursor-pointer select-none">
+                  <input id="tDashIncludeGuests" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
                   Inclure les invités
                 </label>
               </div>
-              <button id="btnRefreshTeacherDash" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs transition flex items-center gap-1.5">
+              <button id="btnRefreshTeacherDash" type="button" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs transition active:scale-95 flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
                 Actualiser
               </button>
             </div>
 
             <!-- 4 KPI Cards -->
-            <div id="tDashKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+            <div id="tDashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
 
             <!-- Student Comparison Bars -->
             <div class="space-y-2.5">
@@ -716,7 +782,7 @@
             <!-- Per-Text Summary -->
             <div class="space-y-2">
               <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Statistiques par texte</h3>
-              <div id="tDashPackStats" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+              <div id="tDashPackStats" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
             </div>
 
             <!-- Detailed Attempts History -->
@@ -727,16 +793,25 @@
           </div>
 
           <!-- Tab: Students -->
-          <div id="tTabStudents" class="hidden space-y-4">
-            <form id="teacherAddStudentForm" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+          <div id="tTabStudents" class="hidden max-w-3xl mx-auto space-y-4">
+            <form id="teacherAddStudentForm" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
               <div class="font-bold text-slate-800">Ajouter / Modifier un élève</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input id="tStudentName" type="text" required minlength="2" placeholder="Identifiant (ex: adam)" class="px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                <input id="tStudentPass" type="text" required minlength="2" placeholder="Mot de passe (2+ car.)" class="px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="tStudentDisplay" class="block text-[11px] font-bold text-slate-600 mb-1">Prénom (nom affiché)</label>
+                  <input id="tStudentDisplay" type="text" required minlength="2" placeholder="ex: Adam Benali" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label for="tStudentName" class="block text-[11px] font-bold text-slate-600 mb-1">Identifiant (1 mot, sans espace)</label>
+                  <input id="tStudentName" type="text" required minlength="2" pattern="[^\s]+" autocapitalize="none" spellcheck="false" placeholder="ex: adam01" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
               </div>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input id="tStudentDisplay" type="text" placeholder="Prénom affiché (optionnel)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                <button id="btnSubmitAddStudent" type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition">Enregistrer</button>
+              <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-end">
+                <div class="flex-1">
+                  <label for="tStudentPass" class="block text-[11px] font-bold text-slate-600 mb-1">Mot de passe</label>
+                  <input id="tStudentPass" type="text" required minlength="2" placeholder="2+ caractères" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <button id="btnSubmitAddStudent" type="submit" class="min-h-[42px] px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold transition">Enregistrer</button>
               </div>
             </form>
             <div class="space-y-2">
@@ -837,6 +912,7 @@
         libraryTitle: 'Mes textes',
         libraryBadgeSaved: 'Enregistré',
         libraryBadgeCloud: 'Classe',
+        libraryEmpty: 'Aucun texte dans cette langue.',
         secPack: 'Texte',
         loadJson: 'Charger .json',
         exportJson: 'Exporter',
@@ -879,8 +955,8 @@
         grade50: 'Bon début !',
         gradeLow: 'On réessaie ?',
         loginTitle: 'Connexion Élève',
-        loginName: 'Prénom / Identifiant',
-        loginNamePlaceholder: 'ex: adam',
+        loginName: 'Identifiant de connexion',
+        loginNamePlaceholder: 'ex: adam (un mot, sans espace)',
         loginPass: 'Mot de passe',
         loginSubmit: 'Se connecter',
         loginOther: 'Autres options',
@@ -936,6 +1012,7 @@
         libraryTitle: 'نصوصي',
         libraryBadgeSaved: 'محفوظ',
         libraryBadgeCloud: 'الصف',
+        libraryEmpty: 'لا توجد نصوص بهذه اللغة.',
         secPack: 'النص',
         loadJson: 'تحميل .json',
         exportJson: 'تصدير',
@@ -978,8 +1055,8 @@
         grade50: 'بداية جيدة!',
         gradeLow: 'لنجرب مرة أخرى!',
         loginTitle: 'دخول الطالب',
-        loginName: 'الاسم / المعرّف',
-        loginNamePlaceholder: 'مثال: adam',
+        loginName: 'معرّف الدخول',
+        loginNamePlaceholder: 'مثال: adam (كلمة واحدة بلا فراغ)',
         loginPass: 'كلمة المرور',
         loginSubmit: 'دخول',
         loginOther: 'خيارات أخرى',
@@ -1035,6 +1112,7 @@
         libraryTitle: 'My Texts',
         libraryBadgeSaved: 'Saved',
         libraryBadgeCloud: 'Class',
+        libraryEmpty: 'No texts in this language.',
         secPack: 'Text Pack',
         loadJson: 'Load .json',
         exportJson: 'Export',
@@ -1077,8 +1155,8 @@
         grade50: 'Good start!',
         gradeLow: 'Try one more time!',
         loginTitle: 'Student Sign In',
-        loginName: 'Name / Username',
-        loginNamePlaceholder: 'e.g. adam',
+        loginName: 'Login ID',
+        loginNamePlaceholder: 'e.g. adam (one word, no spaces)',
         loginPass: 'Password',
         loginSubmit: 'Sign in',
         loginOther: 'Other options',
@@ -1148,6 +1226,7 @@
       repeatPlayingAudio: false,
       cloudPacks: [],
       customPacks: [],
+      libraryLangFilter: 'all', // 'all' | 'fr' | 'ar' | 'en'
       student: null,
       bestScores: {},
       teacherPin: null,
@@ -1161,6 +1240,10 @@
     const el = {
       langBadge: document.getElementById('langBadge'),
       packTitle: document.getElementById('packTitle'),
+      headerStudentName: document.getElementById('headerStudentName'),
+      btnQuickSpeed: document.getElementById('btnQuickSpeed'),
+      quickSpeedLabel: document.getElementById('quickSpeedLabel'),
+      quickSpeedMenu: document.getElementById('quickSpeedMenu'),
       tabListen: document.getElementById('tabListen'),
       tabRepeat: document.getElementById('tabRepeat'),
       tabRecite: document.getElementById('tabRecite'),
@@ -1178,6 +1261,7 @@
       btnCloseLibrary: document.getElementById('btnCloseLibrary'),
       libraryBackdrop: document.getElementById('libraryBackdrop'),
       libraryDrawer: document.getElementById('libraryDrawer'),
+      libraryLangTabs: document.getElementById('libraryLangTabs'),
       libraryBody: document.getElementById('libraryBody'),
       libraryList: document.getElementById('libraryList'),
       lblLibraryTitle: document.getElementById('lblLibraryTitle'),
@@ -1460,6 +1544,7 @@
           updateRepeatAutoListenToggle();
         }
       } catch (e) {}
+      if (typeof updateQuickSpeedUI === 'function') updateQuickSpeedUI();
     }
 
     // ==================== DRAWER ====================
@@ -1688,7 +1773,7 @@
       return segs.length <= 3 ? 'prose' : 'verses';
     }
 
-    function renderPackListInto(containerEl, onCloseDrawer) {
+    function renderPackListInto(containerEl, onCloseDrawer, opts = {}) {
       if (!containerEl) return;
       const L = t();
       const labels = {
@@ -1697,7 +1782,19 @@
         'the-swing': 'The Swing'
       };
       containerEl.innerHTML = '';
-      const allPacks = getAllPacks();
+      const langFilter = opts.langFilter || 'all';
+      const allPacks = getAllPacks().filter((p) => {
+        if (langFilter === 'all') return true;
+        return ((p.language || 'fr').slice(0, 2).toLowerCase() === langFilter);
+      });
+
+      if (allPacks.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'p-4 rounded-xl bg-slate-50 text-xs text-slate-400 italic text-center';
+        empty.textContent = L.libraryEmpty || 'Aucun texte.';
+        containerEl.appendChild(empty);
+        return;
+      }
 
       allPacks.forEach((p) => {
         const row = document.createElement('div');
@@ -1708,7 +1805,7 @@
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'flex-1 min-w-0 text-left px-3 py-2 flex items-center justify-between gap-2';
+        btn.className = 'flex-1 min-w-0 min-h-[46px] text-left px-3 py-2 flex items-center justify-between gap-2 active:scale-[0.99] transition';
 
         const leftWrap = document.createElement('div');
         leftWrap.className = 'min-w-0 flex items-center gap-2';
@@ -1755,7 +1852,7 @@
         if (p._source === 'custom') {
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
-          delBtn.className = 'w-7 h-7 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center shrink-0 transition';
+          delBtn.className = 'w-9 h-9 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center shrink-0 transition';
           delBtn.title = 'Supprimer';
           delBtn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>';
           delBtn.addEventListener('click', (e) => {
@@ -1773,8 +1870,20 @@
       renderPackListInto(el.demoButtons, closeSettings);
     }
 
+    function updateLibraryLangTabsUI() {
+      if (!el.libraryLangTabs) return;
+      el.libraryLangTabs.querySelectorAll('.lib-lang-tab').forEach((btn) => {
+        const active = btn.dataset.libLang === state.libraryLangFilter;
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = active
+          ? 'lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm active:scale-95 transition'
+          : 'lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 active:scale-95 transition';
+      });
+    }
+
     function renderLibrarySidebar() {
-      renderPackListInto(el.libraryList, closeLibrary);
+      updateLibraryLangTabsUI();
+      renderPackListInto(el.libraryList, closeLibrary, { langFilter: state.libraryLangFilter });
     }
 
     function loadPack(pack) {
@@ -1849,12 +1958,12 @@
         const segEl = document.createElement(layout === 'prose' ? 'span' : 'p');
         if (layout === 'prose') {
           segEl.className = isActive
-            ? 'cursor-pointer rounded px-1 py-0.5 bg-indigo-50 text-indigo-950 font-medium transition'
-            : 'cursor-pointer rounded px-0.5 hover:bg-slate-100/70 transition';
+            ? 'cursor-pointer rounded-lg px-1.5 py-0.5 phrase-fluid-active font-medium transition'
+            : 'cursor-pointer rounded px-0.5 hover:bg-slate-100/70 active:bg-slate-100 transition';
         } else {
           segEl.className = isActive
-            ? 'cursor-pointer rounded-xl px-2.5 py-0.5 -mx-2.5 bg-indigo-50/90 text-indigo-950 font-medium transition'
-            : 'cursor-pointer rounded-xl px-2.5 py-0.5 -mx-2.5 hover:bg-slate-50 transition';
+            ? 'cursor-pointer rounded-xl px-3 py-1 -mx-3 phrase-fluid-active font-medium transition'
+            : 'cursor-pointer rounded-xl px-3 py-1 -mx-3 hover:bg-slate-50 active:bg-slate-100/80 transition';
         }
 
         const tokens = (seg.text || '').split(/\s+/);
@@ -2933,6 +3042,97 @@
     el.libraryBackdrop.addEventListener('click', (e) => {
       if (e.target === el.libraryBackdrop) closeLibrary();
     });
+    if (el.libraryLangTabs) {
+      el.libraryLangTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.lib-lang-tab');
+        if (!btn) return;
+        const lang = btn.dataset.libLang;
+        state.libraryLangFilter = (state.libraryLangFilter === lang) ? 'all' : lang;
+        renderLibrarySidebar();
+      });
+    }
+
+    // Touch swipe-to-close on side drawers
+    (function setupTouchSwipes() {
+      let startX = 0;
+      let startY = 0;
+      el.libraryDrawer.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      el.libraryDrawer.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = Math.abs(e.changedTouches[0].clientY - startY);
+        if (dx < -55 && dy < 45) closeLibrary();
+      }, { passive: true });
+
+      el.settingsDrawer.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      el.settingsDrawer.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = Math.abs(e.changedTouches[0].clientY - startY);
+        if (dx > 55 && dy < 45) closeSettings();
+      }, { passive: true });
+    })();
+
+    function updateQuickSpeedUI() {
+      const spd = Number(state.speed) || 1.0;
+      if (el.quickSpeedLabel) {
+        el.quickSpeedLabel.textContent = `${spd === 1 ? '1' : spd}×`;
+      }
+      if (el.quickSpeedMenu) {
+        el.quickSpeedMenu.querySelectorAll('.quick-speed-opt').forEach((btn) => {
+          const val = parseFloat(btn.dataset.quickSpeed);
+          const active = Math.abs(val - spd) < 0.01;
+          btn.className = active
+            ? 'quick-speed-opt w-full min-h-[42px] px-3 py-1.5 rounded-xl text-left text-xs font-extrabold bg-indigo-50 text-indigo-700 flex items-center justify-between transition'
+            : 'quick-speed-opt w-full min-h-[42px] px-3 py-1.5 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition';
+        });
+      }
+    }
+
+    function hideQuickSpeedMenu() {
+      if (!el.quickSpeedMenu) return;
+      el.quickSpeedMenu.classList.add('hidden');
+      if (el.btnQuickSpeed) el.btnQuickSpeed.setAttribute('aria-expanded', 'false');
+    }
+
+    function setPlaybackSpeed(spd) {
+      state.speed = parseFloat(spd) || 1.0;
+      if (el.speedSelect) el.speedSelect.value = String(state.speed);
+      applyPlaybackRate(state.audioEl);
+      updateQuickSpeedUI();
+      savePrefs();
+    }
+
+    if (el.btnQuickSpeed && el.quickSpeedMenu) {
+      el.btnQuickSpeed.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = el.quickSpeedMenu.classList.contains('hidden');
+        updateQuickSpeedUI();
+        el.quickSpeedMenu.classList.toggle('hidden', !willOpen);
+        el.btnQuickSpeed.setAttribute('aria-expanded', String(willOpen));
+      });
+      el.quickSpeedMenu.addEventListener('click', (e) => {
+        const opt = e.target.closest('.quick-speed-opt');
+        if (!opt) return;
+        setPlaybackSpeed(opt.dataset.quickSpeed);
+        hideQuickSpeedMenu();
+      });
+      document.addEventListener('click', (e) => {
+        if (!el.quickSpeedMenu.classList.contains('hidden') && !el.quickSpeedMenu.contains(e.target) && !el.btnQuickSpeed.contains(e.target)) {
+          hideQuickSpeedMenu();
+        }
+      });
+    }
 
     el.btnOpenSettings.addEventListener('click', openSettings);
     el.btnCloseSettings.addEventListener('click', closeSettings);
@@ -2941,6 +3141,7 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        hideQuickSpeedMenu();
         if (!el.settingsBackdrop.classList.contains('hidden')) closeSettings();
         if (!el.libraryBackdrop.classList.contains('hidden')) closeLibrary();
       }
@@ -2969,9 +3170,7 @@
     });
 
     el.speedSelect.addEventListener('change', (e) => {
-      state.speed = parseFloat(e.target.value) || 1.0;
-      applyPlaybackRate(state.audioEl);
-      savePrefs();
+      setPlaybackSpeed(e.target.value);
     });
 
     document.querySelectorAll('.mask-btn').forEach((btn) => {
@@ -3129,8 +3328,11 @@
       const nameEl = document.getElementById('studentNameDisplay');
       const syncEl = document.getElementById('studentSyncStatus');
       const btnEl = document.getElementById('btnStudentAuthAction');
-      if (!nameEl || !syncEl || !btnEl) return;
       const L = t();
+      if (el.headerStudentName) {
+        el.headerStudentName.textContent = state.student ? (state.student.display_name || state.student.name) : L.studentGuest;
+      }
+      if (!nameEl || !syncEl || !btnEl) return;
 
       if (state.student) {
         nameEl.textContent = state.student.display_name || state.student.name;
@@ -3261,6 +3463,14 @@
       showToast('Mode invité activé.');
     });
 
+    const studentLoginNameInput = document.getElementById('studentLoginName');
+    if (studentLoginNameInput) {
+      studentLoginNameInput.addEventListener('input', () => {
+        const cleaned = studentLoginNameInput.value.replace(/\s+/g, '');
+        if (cleaned !== studentLoginNameInput.value) studentLoginNameInput.value = cleaned;
+      });
+    }
+
     studentLoginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!state.sb) {
@@ -3268,8 +3478,13 @@
         studentLoginError.classList.remove('hidden');
         return;
       }
-      const name = document.getElementById('studentLoginName').value.trim();
+      const name = document.getElementById('studentLoginName').value.trim().toLowerCase();
       const pass = document.getElementById('studentLoginPass').value;
+      if (!name || /\s/.test(name)) {
+        studentLoginError.textContent = 'L’identifiant doit être un seul mot, sans espace.';
+        studentLoginError.classList.remove('hidden');
+        return;
+      }
       studentLoginError.classList.add('hidden');
       try {
         const { data, error } = await state.sb.rpc('student_login', { p_name: name, p_password: pass });
@@ -3331,11 +3546,21 @@
       }
     }
 
+    function setTeacherFullscreen(isFull) {
+      const panel = document.getElementById('teacherStudioPanel');
+      teacherStudioDialog.classList.toggle('teacher-fullscreen', isFull);
+      if (panel) {
+        panel.className = isFull
+          ? 'bg-white h-full w-full overflow-hidden flex flex-col'
+          : 'bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]';
+      }
+    }
+
     function switchTeacherTab(tab) {
       document.querySelectorAll('.t-tab-btn').forEach((b) => {
         b.className = b.dataset.tTab === tab
-          ? 't-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700'
-          : 't-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100';
+          ? 't-tab-btn w-13 min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 bg-indigo-100 text-indigo-700 shadow-2xs transition'
+          : 't-tab-btn w-13 min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:bg-slate-200/70 transition';
       });
       document.getElementById('tTabDashboard').classList.toggle('hidden', tab !== 'dashboard');
       document.getElementById('tTabStudents').classList.toggle('hidden', tab !== 'students');
@@ -3804,14 +4029,14 @@
       if (state.teacherPin) {
         teacherPinForm.classList.add('hidden');
         teacherStudioBody.classList.remove('hidden');
-        teacherStudioDialog.classList.add('recite-dialog-wide');
+        setTeacherFullscreen(true);
         switchTeacherTab('dashboard');
         loadTeacherData();
       } else {
         teacherPinForm.reset();
         teacherPinForm.classList.remove('hidden');
         teacherStudioBody.classList.add('hidden');
-        teacherStudioDialog.classList.remove('recite-dialog-wide');
+        setTeacherFullscreen(false);
       }
       teacherStudioDialog.showModal();
     });
@@ -3846,7 +4071,7 @@
         state.teacherPin = pin;
         teacherPinForm.classList.add('hidden');
         teacherStudioBody.classList.remove('hidden');
-        teacherStudioDialog.classList.add('recite-dialog-wide');
+        setTeacherFullscreen(true);
         switchTeacherTab('dashboard');
         loadTeacherData();
       } catch (err) {
@@ -3963,15 +4188,31 @@
       }
     }
 
+    const tStudentLoginInput = document.getElementById('tStudentName');
+    if (tStudentLoginInput) {
+      tStudentLoginInput.addEventListener('input', () => {
+        const cleaned = tStudentLoginInput.value.replace(/\s+/g, '').toLowerCase();
+        if (cleaned !== tStudentLoginInput.value) tStudentLoginInput.value = cleaned;
+      });
+    }
+
     document.getElementById('teacherAddStudentForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!state.sb || !state.teacherPin) return;
-      const name = document.getElementById('tStudentName').value.trim();
+      const display = document.getElementById('tStudentDisplay').value.trim();
+      const name = document.getElementById('tStudentName').value.trim().toLowerCase();
       const pass = document.getElementById('tStudentPass').value;
-      const display = document.getElementById('tStudentDisplay').value.trim() || name;
       const btn = document.getElementById('btnSubmitAddStudent');
-      if (name.length < 2 || pass.length < 2) {
-        showTeacherFeedback('L’identifiant et le mot de passe doivent contenir au moins 2 caractères.', 'error');
+      if (display.length < 2) {
+        showTeacherFeedback('Le prénom affiché doit contenir au moins 2 caractères.', 'error');
+        return;
+      }
+      if (name.length < 2 || /\s/.test(name)) {
+        showTeacherFeedback('L’identifiant doit être un seul mot (sans espace, 2+ caractères).', 'error');
+        return;
+      }
+      if (pass.length < 2) {
+        showTeacherFeedback('Le mot de passe doit contenir au moins 2 caractères.', 'error');
         return;
       }
       if (btn) {
@@ -3986,9 +4227,9 @@
           p_display_name: display
         });
         if (error) throw error;
-        try { await navigator.clipboard.writeText(`Identifiant: ${name.toLowerCase()} | Mot de passe: ${pass}`); } catch (err) {}
+        try { await navigator.clipboard.writeText(`Prénom: ${display} | Identifiant: ${name} | Mot de passe: ${pass}`); } catch (err) {}
         e.target.reset();
-        showTeacherFeedback(`Élève « ${display} » enregistré dans la base (identifiants copiés).`, 'success');
+        showTeacherFeedback(`Élève « ${display} » (login : ${name}) enregistré dans la base.`, 'success');
         await loadTeacherData();
       } catch (err) {
         const raw = (err && err.message) || 'Erreur lors de la création.';

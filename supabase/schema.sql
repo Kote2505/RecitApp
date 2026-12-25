@@ -161,7 +161,10 @@ begin
     raise exception 'Invalid teacher passcode';
   end if;
   if length(v_clean_name) < 2 then
-    raise exception 'Student name must be at least 2 characters';
+    raise exception 'Login must be at least 2 characters';
+  end if;
+  if v_clean_name ~ '\s' then
+    raise exception 'Login must be a single word with no spaces';
   end if;
   if length(coalesce(p_password, '')) < 2 then
     raise exception 'Password must be at least 2 characters';
