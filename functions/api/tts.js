@@ -12,6 +12,7 @@ export const VOICE_CATALOG = {
     { id: 'fr-FR-DeniseNeural', label: 'Denise (FR · Femme, claire)', lang: 'fr-FR' },
     { id: 'fr-FR-HenriNeural', label: 'Henri (FR · Homme, posé)', lang: 'fr-FR' },
     { id: 'fr-FR-EloiseNeural', label: 'Éloïse (FR · Jeune, douce)', lang: 'fr-FR' },
+    { id: 'fr-FR-YvetteNeural', label: 'Yvette (FR · Poésie, posée)', lang: 'fr-FR' },
     { id: 'fr-FR-VivienneMultilingualNeural', label: 'Vivienne (FR · Naturelle)', lang: 'fr-FR' }
   ],
   ar: [
@@ -80,8 +81,14 @@ function sanitizeTtsText(text, lang) {
 }
 
 function pickVoice(lang, requestedVoice) {
-  if (requestedVoice && ALLOWED_VOICES.has(requestedVoice)) {
-    return ALLOWED_VOICES.get(requestedVoice);
+  if (requestedVoice) {
+    if (ALLOWED_VOICES.has(requestedVoice)) {
+      return ALLOWED_VOICES.get(requestedVoice);
+    }
+    const m = /^([a-z]{2}-[A-Z]{2})-[A-Za-z0-9]+Neural$/.exec(requestedVoice);
+    if (m) {
+      return { id: requestedVoice, label: requestedVoice, lang: m[1] };
+    }
   }
   const short = String(lang || 'fr').slice(0, 2).toLowerCase();
   const list = VOICE_CATALOG[short] || VOICE_CATALOG.fr;

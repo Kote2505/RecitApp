@@ -58,13 +58,16 @@
       filter: blur(0px);
     }
     .repeat-word {
-      transition: filter 0.35s ease, opacity 0.35s ease, background-color 0.2s ease;
+      display: inline-block;
+      transition: filter 0.35s ease, -webkit-filter 0.35s ease, opacity 0.35s ease, background-color 0.2s ease;
+      will-change: filter, opacity;
       user-select: none;
       padding: 2px 3px;
       border-radius: 6px;
     }
     .repeat-word.peeking {
-      filter: blur(0px) !important;
+      filter: none !important;
+      -webkit-filter: none !important;
       opacity: 1 !important;
     }
     .tab-pill {
@@ -306,15 +309,69 @@
     <!-- REPEAT VIEW (PROGRESSIVE BLUR LOOP) -->
     <section id="repeatView" role="tabpanel" class="hidden flex-1 min-h-0 flex flex-col gap-3 relative">
       <div class="flex-1 min-h-0 bg-white rounded-3xl border border-slate-200/75 shadow-xs px-4 sm:px-8 pt-3.5 sm:pt-4 pb-5 flex flex-col">
-        <!-- Minimal Status + Round & Blur Pill Row -->
-        <div class="shrink-0 flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100 text-xs font-semibold">
+        <!-- Minimal Status + Speed + Repetition Options Row -->
+        <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100 text-xs font-semibold relative z-20">
           <div class="flex items-center gap-2 min-w-0">
             <span id="repeatStatusDot" class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0"></span>
             <span id="repeatStatusText" class="text-slate-600 truncate">Répète à voix haute pour flouter progressivement</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <span id="repeatRoundBadge" class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-[11px] border border-indigo-100">Tour 1 / 10</span>
-            <span id="repeatBlurBadge" class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 font-bold text-[11px]">Flou 0%</span>
+            <span id="repeatRoundBadge" class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-[11px] border border-indigo-100 tabular-nums">Tour 1 / 10</span>
+            <span id="repeatBlurBadge" class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 font-bold text-[11px] tabular-nums">Flou 0%</span>
+
+            <!-- Repeat Quick Speed Popover -->
+            <div class="relative">
+              <button id="btnRepeatSpeed" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Vitesse" title="Vitesse" class="min-h-[34px] px-2 rounded-xl bg-slate-100/90 hover:bg-slate-200/80 text-slate-600 hover:text-slate-900 active:scale-95 flex items-center gap-1 transition">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+                </svg>
+                <span id="repeatSpeedLabel" class="text-[11px] font-semibold tabular-nums">1.0×</span>
+              </button>
+              <div id="repeatSpeedMenu" class="hidden absolute right-0 top-full mt-1.5 w-60 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 shadow-xl p-3.5 z-30 space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-slate-600">Vitesse</span>
+                  <span id="repeatSpeedMenuVal" class="font-bold text-indigo-600 tabular-nums">1.00×</span>
+                </div>
+                <input id="repeatSpeedSlider" type="range" min="0.75" max="2" step="0.05" value="1" class="w-full accent-indigo-600 cursor-pointer h-2 bg-slate-200 rounded-lg" />
+                <div class="flex items-center justify-between text-[10px] font-semibold text-slate-400">
+                  <span>0.75×</span><span>1.0×</span><span>1.5×</span><span>2.0×</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Repeat Quick Options Popover -->
+            <div class="relative">
+              <button id="btnRepeatOpts" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Options de répétition" title="Options de répétition" class="min-h-[34px] w-8 rounded-xl bg-slate-100/90 hover:bg-slate-200/80 text-slate-600 hover:text-slate-900 active:scale-95 flex items-center justify-center transition">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>
+                </svg>
+              </button>
+              <div id="repeatOptsMenu" class="hidden absolute right-0 top-full mt-1.5 w-64 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 shadow-xl p-3.5 z-30 space-y-3">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <label for="quickRepeatRounds" class="font-medium text-slate-700">Tours (flou total)</label>
+                  <select id="quickRepeatRounds" class="px-2 py-1 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-indigo-700 focus:outline-none">
+                    <option value="5">5 tours</option>
+                    <option value="8">8 tours</option>
+                    <option value="10" selected>10 tours</option>
+                    <option value="12">12 tours</option>
+                    <option value="15">15 tours</option>
+                  </select>
+                </div>
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <label for="quickRepeatBlurStyle" class="font-medium text-slate-700">Type de flou</label>
+                  <select id="quickRepeatBlurStyle" class="px-2 py-1 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
+                    <option value="gradual" selected>Flou progressif</option>
+                    <option value="words">Mots masqués</option>
+                  </select>
+                </div>
+                <div class="flex items-center justify-between gap-2 text-xs pt-0.5 border-t border-slate-100">
+                  <span class="font-medium text-slate-700">Écouter avant chaque tour</span>
+                  <button id="btnQuickRepeatAutoListen" type="button" aria-pressed="false" aria-label="Écouter avant chaque tour" class="w-10 h-5 rounded-full bg-slate-200 transition relative shrink-0">
+                    <span id="quickRepeatAutoListenKnob" class="block w-4 h-4 rounded-full bg-white shadow transform translate-x-0.5 transition"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1450,6 +1507,7 @@
       student: null,
       bestScores: {},
       packSpeeds: {},
+      relaxedWords: {},
       draftBackupPack: null,
       teacherPin: null,
       teacherSettings: { default_qari: 'ar.husary', audio_retention_packs: 15 },
@@ -1470,6 +1528,17 @@
       quickSpeedSlider: document.getElementById('quickSpeedSlider'),
       quickSpeedMenuVal: document.getElementById('quickSpeedMenuVal'),
       lblQuickSpeedTitle: document.getElementById('lblQuickSpeedTitle'),
+      btnRepeatSpeed: document.getElementById('btnRepeatSpeed'),
+      repeatSpeedLabel: document.getElementById('repeatSpeedLabel'),
+      repeatSpeedMenu: document.getElementById('repeatSpeedMenu'),
+      repeatSpeedSlider: document.getElementById('repeatSpeedSlider'),
+      repeatSpeedMenuVal: document.getElementById('repeatSpeedMenuVal'),
+      btnRepeatOpts: document.getElementById('btnRepeatOpts'),
+      repeatOptsMenu: document.getElementById('repeatOptsMenu'),
+      quickRepeatRounds: document.getElementById('quickRepeatRounds'),
+      quickRepeatBlurStyle: document.getElementById('quickRepeatBlurStyle'),
+      btnQuickRepeatAutoListen: document.getElementById('btnQuickRepeatAutoListen'),
+      quickRepeatAutoListenKnob: document.getElementById('quickRepeatAutoListenKnob'),
       tabListen: document.getElementById('tabListen'),
       tabRepeat: document.getElementById('tabRepeat'),
       tabRecite: document.getElementById('tabRecite'),
@@ -1688,15 +1757,21 @@
         if (typeof p.repeatMaxRounds === 'number' && p.repeatMaxRounds >= 2) {
           state.repeatMaxRounds = p.repeatMaxRounds;
           el.repeatRoundsSelect.value = String(p.repeatMaxRounds);
+          if (el.quickRepeatRounds) el.quickRepeatRounds.value = String(p.repeatMaxRounds);
         }
         if (p.repeatBlurStyle) {
           state.repeatBlurStyle = p.repeatBlurStyle;
           el.repeatBlurStyleSelect.value = p.repeatBlurStyle;
+          if (el.quickRepeatBlurStyle) el.quickRepeatBlurStyle.value = p.repeatBlurStyle;
         }
         if (typeof p.repeatAutoListen === 'boolean') {
           state.repeatAutoListen = p.repeatAutoListen;
           updateRepeatAutoListenToggle();
         }
+      } catch (e) {}
+      try {
+        const rw = localStorage.getItem('reciteplayer_relaxed_words');
+        if (rw) state.relaxedWords = JSON.parse(rw) || {};
       } catch (e) {}
       if (typeof updateQuickSpeedUI === 'function') updateQuickSpeedUI();
     }
@@ -1813,14 +1888,78 @@
       return s;
     }
 
+    function isWordRelaxed(targetNorm) {
+      if (!targetNorm || !state.pack) return false;
+      const pk = getPackKey(state.pack);
+      const list = state.relaxedWords && state.relaxedWords[pk];
+      return Array.isArray(list) && list.includes(targetNorm);
+    }
+
+    function markWordRelaxed(targetNorm) {
+      if (!targetNorm || !state.pack) return;
+      const pk = getPackKey(state.pack);
+      if (!state.relaxedWords || typeof state.relaxedWords !== 'object') state.relaxedWords = {};
+      if (!Array.isArray(state.relaxedWords[pk])) state.relaxedWords[pk] = [];
+      if (!state.relaxedWords[pk].includes(targetNorm)) {
+        state.relaxedWords[pk].push(targetNorm);
+        try { localStorage.setItem('reciteplayer_relaxed_words', JSON.stringify(state.relaxedWords)); } catch (e) {}
+      }
+    }
+
+    function attachTripleClickBypass(chip, wordObj, mode) {
+      let taps = 0;
+      let timer = null;
+      chip.addEventListener('click', (e) => {
+        taps++;
+        clearTimeout(timer);
+        if (taps >= 3) {
+          taps = 0;
+          e.stopPropagation();
+          markWordRelaxed(wordObj.norm);
+          const clean = (wordObj.display || '').replace(/[.,!?;:«»"'()—–\-،؛؟]/g, '').trim() || wordObj.display;
+          if (mode === 'repeat') {
+            if (state.repeatFinished || wordObj.globalIdx !== state.repeatCursor) return;
+            state.repeatWords[state.repeatCursor].status = 'correct';
+            state.repeatCursor++;
+            state.lastProgressTs = Date.now();
+            showToast(state.uiLang === 'ar' ? `تم تجاوز « ${clean} » (مطابقة أسهل)` : (state.uiLang === 'en' ? `Skipped "${clean}" (easier match next time)` : `« ${clean} » passé (seuil réduit ensuite)`));
+            renderRepeatBoard();
+            if (state.repeatCursor >= state.repeatWords.length) completeRepeatRound();
+          } else {
+            if (state.finished || wordObj.globalIdx !== state.cursor) return;
+            if (!state.reciteStartTs) state.reciteStartTs = Date.now();
+            state.words[state.cursor].status = 'correct';
+            state.cursor++;
+            state.lastProgressTs = Date.now();
+            el.hintBanner.classList.add('hidden');
+            showToast(state.uiLang === 'ar' ? `تم تجاوز « ${clean} » (مطابقة أسهل)` : (state.uiLang === 'en' ? `Skipped "${clean}" (easier match next time)` : `« ${clean} » passé (seuil réduit ensuite)`));
+            renderReciteBoard();
+            updateReciteCounters();
+            if (state.cursor >= state.words.length) finishAndGrade();
+          }
+          return;
+        }
+        timer = setTimeout(() => { taps = 0; }, 700);
+      });
+    }
+
     function wordsMatch(spokenNorm, targetNorm, lang, opts = {}) {
       if (!spokenNorm || !targetNorm) return false;
       if (spokenNorm === targetNorm) return true;
 
       const isFinal = opts.isFinal !== false;
-      const strict = typeof opts.strict === 'boolean' ? opts.strict : (state.strictness === 'accurate');
+      const relaxed = isWordRelaxed(targetNorm);
+      const strict = relaxed ? false : (typeof opts.strict === 'boolean' ? opts.strict : (state.strictness === 'accurate'));
       const isFr = Boolean(lang && lang.toLowerCase().startsWith('fr'));
       const maxLen = Math.max(spokenNorm.length, targetNorm.length);
+
+      if (relaxed) {
+        const dist = levenshtein(spokenNorm, targetNorm);
+        if (maxLen >= 5 && dist <= 3) return true;
+        if (maxLen >= 3 && dist <= 2) return true;
+        if (maxLen >= 2 && dist <= 1) return true;
+        if (spokenNorm.length >= 2 && targetNorm.length >= 2 && spokenNorm.slice(0, 2) === targetNorm.slice(0, 2)) return true;
+      }
 
       if (strict) {
         if (!isFinal && maxLen < 5) return false;
@@ -2421,13 +2560,17 @@
           } else {
             // blur / hidden memorization mode
             if (isCurrent) {
-              chip.className = 'inline-block min-w-[2.4rem] text-center bg-indigo-50/80 text-indigo-500 font-bold border-b-2 border-dashed border-indigo-400 px-1.5 rounded';
+              chip.className = 'inline-block min-w-[2.4rem] text-center bg-indigo-50/80 text-indigo-500 font-bold border-b-2 border-dashed border-indigo-400 px-1.5 rounded cursor-pointer';
               chip.textContent = '···';
             } else {
               chip.className = 'text-slate-400 word-blur cursor-pointer inline-block';
               chip.textContent = w.display;
               chip.addEventListener('click', () => chip.classList.toggle('peeking'));
             }
+          }
+          if (isCurrent) {
+            chip.title = 'Triple-clic pour passer ce mot';
+            attachTripleClickBypass(chip, w, 'recite');
           }
           segHolder.appendChild(chip);
           if (wIdx < segWords.length - 1) segHolder.appendChild(document.createTextNode(' '));
@@ -2712,7 +2855,7 @@
         }
 
         const voiceId = getHintVoiceForPack(state.pack);
-        const hintTone = getPackTone(state.pack) === 'story' ? 'story' : 'recitation';
+        const hintTone = state.voiceTone === 'story' ? 'story' : 'recitation';
         const cacheKey = `${voiceId}::${hintTone}::${cleanWord}`;
         if (hintBlobCache.has(cacheKey)) {
           playHintClipUrl(hintBlobCache.get(cacheKey));
@@ -3070,6 +3213,7 @@
               : 'repeat-word text-slate-700 cursor-pointer';
             if (masked) {
               chip.style.filter = 'blur(5.2px)';
+              chip.style.webkitFilter = 'blur(5.2px)';
               chip.style.opacity = '0.58';
               chip.addEventListener('click', () => chip.classList.toggle('peeking'));
             }
@@ -3079,9 +3223,14 @@
               : 'repeat-word text-slate-700 cursor-pointer';
             if (progress > 0) {
               chip.style.filter = `blur(${blurPx}px)`;
+              chip.style.webkitFilter = `blur(${blurPx}px)`;
               chip.style.opacity = pendingOpacity;
               chip.addEventListener('click', () => chip.classList.toggle('peeking'));
             }
+          }
+          if (isCurrent) {
+            chip.title = 'Triple-clic pour passer ce mot';
+            attachTripleClickBypass(chip, w, 'repeat');
           }
           segHolder.appendChild(chip);
           if (wIdx < segWords.length - 1) segHolder.appendChild(document.createTextNode(' '));
@@ -3159,7 +3308,7 @@
       if (audioSrc) {
         playRepeatUrl(audioSrc);
       } else {
-        const tone = getPackTone(pack) === 'story' ? 'story' : 'recitation';
+        const tone = state.voiceTone === 'story' ? 'story' : 'recitation';
         getLiveNeuralAudioUrl(seg.text, pack.language, tone, getHintVoiceForPack(pack))
           .then((url) => {
             if (!state.repeatPlayingAudio || reqId !== playRequestSeq) return;
@@ -3359,18 +3508,25 @@
     }
 
     function updateRepeatAutoListenToggle() {
-      el.btnRepeatAutoListen.setAttribute('aria-pressed', String(state.repeatAutoListen));
-      if (state.repeatAutoListen) {
-        el.btnRepeatAutoListen.classList.remove('bg-slate-200');
-        el.btnRepeatAutoListen.classList.add('bg-indigo-600');
-        el.repeatAutoListenKnob.classList.remove('translate-x-0.5');
-        el.repeatAutoListenKnob.classList.add('translate-x-5');
-      } else {
-        el.btnRepeatAutoListen.classList.add('bg-slate-200');
-        el.btnRepeatAutoListen.classList.remove('bg-indigo-600');
-        el.repeatAutoListenKnob.classList.add('translate-x-0.5');
-        el.repeatAutoListenKnob.classList.remove('translate-x-5');
-      }
+      const pairs = [
+        [el.btnRepeatAutoListen, el.repeatAutoListenKnob, 'translate-x-5'],
+        [el.btnQuickRepeatAutoListen, el.quickRepeatAutoListenKnob, 'translate-x-4']
+      ];
+      pairs.forEach(([btn, knob, activeX]) => {
+        if (!btn || !knob) return;
+        btn.setAttribute('aria-pressed', String(state.repeatAutoListen));
+        if (state.repeatAutoListen) {
+          btn.classList.remove('bg-slate-200');
+          btn.classList.add('bg-indigo-600');
+          knob.classList.remove('translate-x-0.5');
+          knob.classList.add(activeX);
+        } else {
+          btn.classList.add('bg-slate-200');
+          btn.classList.remove('bg-indigo-600');
+          knob.classList.add('translate-x-0.5');
+          knob.classList.remove(activeX);
+        }
+      });
     }
 
     function updateReciteMaskButtons() {
@@ -3414,23 +3570,36 @@
       }
     });
 
-    el.repeatRoundsSelect.addEventListener('change', (e) => {
-      state.repeatMaxRounds = parseInt(e.target.value, 10) || 10;
+    function setRepeatMaxRounds(val) {
+      state.repeatMaxRounds = parseInt(val, 10) || 10;
+      if (el.repeatRoundsSelect) el.repeatRoundsSelect.value = String(state.repeatMaxRounds);
+      if (el.quickRepeatRounds) el.quickRepeatRounds.value = String(state.repeatMaxRounds);
       if (state.repeatRound > state.repeatMaxRounds) state.repeatRound = state.repeatMaxRounds;
       updateRepeatHeaderBadges();
       renderRepeatBoard();
       savePrefs();
-    });
-    el.repeatBlurStyleSelect.addEventListener('change', (e) => {
-      state.repeatBlurStyle = e.target.value;
+    }
+
+    function setRepeatBlurStyle(val) {
+      state.repeatBlurStyle = val === 'words' ? 'words' : 'gradual';
+      if (el.repeatBlurStyleSelect) el.repeatBlurStyleSelect.value = state.repeatBlurStyle;
+      if (el.quickRepeatBlurStyle) el.quickRepeatBlurStyle.value = state.repeatBlurStyle;
       renderRepeatBoard();
       savePrefs();
-    });
-    el.btnRepeatAutoListen.addEventListener('click', () => {
+    }
+
+    function toggleRepeatAutoListen() {
       state.repeatAutoListen = !state.repeatAutoListen;
       updateRepeatAutoListenToggle();
       savePrefs();
-    });
+    }
+
+    el.repeatRoundsSelect.addEventListener('change', (e) => setRepeatMaxRounds(e.target.value));
+    el.repeatBlurStyleSelect.addEventListener('change', (e) => setRepeatBlurStyle(e.target.value));
+    el.btnRepeatAutoListen.addEventListener('click', toggleRepeatAutoListen);
+    if (el.quickRepeatRounds) el.quickRepeatRounds.addEventListener('change', (e) => setRepeatMaxRounds(e.target.value));
+    if (el.quickRepeatBlurStyle) el.quickRepeatBlurStyle.addEventListener('change', (e) => setRepeatBlurStyle(e.target.value));
+    if (el.btnQuickRepeatAutoListen) el.btnQuickRepeatAutoListen.addEventListener('click', toggleRepeatAutoListen);
     el.strictnessSelect.addEventListener('change', (e) => {
       state.strictness = e.target.value;
       savePrefs();
@@ -3494,10 +3663,14 @@
 
     function updateQuickSpeedUI() {
       const spd = Math.min(2, Math.max(0.75, Math.round((Number(state.speed) || 1.0) * 100) / 100));
+      const pillLabel = formatSpeedPill(spd);
       const fullLabel = `${spd.toFixed(2)}×`;
-      if (el.quickSpeedLabel) el.quickSpeedLabel.textContent = formatSpeedPill(spd);
+      if (el.quickSpeedLabel) el.quickSpeedLabel.textContent = pillLabel;
       if (el.quickSpeedMenuVal) el.quickSpeedMenuVal.textContent = fullLabel;
       if (el.quickSpeedSlider) el.quickSpeedSlider.value = String(spd);
+      if (el.repeatSpeedLabel) el.repeatSpeedLabel.textContent = pillLabel;
+      if (el.repeatSpeedMenuVal) el.repeatSpeedMenuVal.textContent = fullLabel;
+      if (el.repeatSpeedSlider) el.repeatSpeedSlider.value = String(spd);
     }
 
     function hideQuickSpeedMenu() {
@@ -3505,9 +3678,12 @@
         clearTimeout(quickSpeedCloseTimer);
         quickSpeedCloseTimer = null;
       }
-      if (!el.quickSpeedMenu) return;
-      el.quickSpeedMenu.classList.add('hidden');
+      if (el.quickSpeedMenu) el.quickSpeedMenu.classList.add('hidden');
       if (el.btnQuickSpeed) el.btnQuickSpeed.setAttribute('aria-expanded', 'false');
+      if (el.repeatSpeedMenu) el.repeatSpeedMenu.classList.add('hidden');
+      if (el.btnRepeatSpeed) el.btnRepeatSpeed.setAttribute('aria-expanded', 'false');
+      if (el.repeatOptsMenu) el.repeatOptsMenu.classList.add('hidden');
+      if (el.btnRepeatOpts) el.btnRepeatOpts.setAttribute('aria-expanded', 'false');
     }
 
     function setPlaybackSpeed(spd, persist = true) {
@@ -3551,12 +3727,59 @@
       el.quickSpeedMenu.addEventListener('click', (e) => {
         e.stopPropagation();
       });
-      document.addEventListener('click', (e) => {
-        if (!el.quickSpeedMenu.classList.contains('hidden') && !el.quickSpeedMenu.contains(e.target) && !el.btnQuickSpeed.contains(e.target)) {
-          hideQuickSpeedMenu();
+    }
+
+    if (el.btnRepeatSpeed && el.repeatSpeedMenu) {
+      el.btnRepeatSpeed.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = el.repeatSpeedMenu.classList.contains('hidden');
+        hideQuickSpeedMenu();
+        if (willOpen) {
+          updateQuickSpeedUI();
+          el.repeatSpeedMenu.classList.remove('hidden');
+          el.btnRepeatSpeed.setAttribute('aria-expanded', 'true');
         }
       });
+      if (el.repeatSpeedSlider) {
+        el.repeatSpeedSlider.addEventListener('input', (e) => {
+          if (quickSpeedCloseTimer) {
+            clearTimeout(quickSpeedCloseTimer);
+            quickSpeedCloseTimer = null;
+          }
+          setPlaybackSpeed(e.target.value, false);
+        });
+        el.repeatSpeedSlider.addEventListener('change', (e) => {
+          setPlaybackSpeed(e.target.value, true);
+          quickSpeedCloseTimer = setTimeout(hideQuickSpeedMenu, 220);
+        });
+      }
+      el.repeatSpeedMenu.addEventListener('click', (e) => e.stopPropagation());
     }
+
+    if (el.btnRepeatOpts && el.repeatOptsMenu) {
+      el.btnRepeatOpts.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = el.repeatOptsMenu.classList.contains('hidden');
+        hideQuickSpeedMenu();
+        if (willOpen) {
+          if (el.quickRepeatRounds) el.quickRepeatRounds.value = String(state.repeatMaxRounds || 10);
+          if (el.quickRepeatBlurStyle) el.quickRepeatBlurStyle.value = state.repeatBlurStyle || 'gradual';
+          updateRepeatAutoListenToggle();
+          el.repeatOptsMenu.classList.remove('hidden');
+          el.btnRepeatOpts.setAttribute('aria-expanded', 'true');
+        }
+      });
+      el.repeatOptsMenu.addEventListener('click', (e) => e.stopPropagation());
+    }
+
+    document.addEventListener('click', (e) => {
+      const inListenSpeed = (el.quickSpeedMenu && el.quickSpeedMenu.contains(e.target)) || (el.btnQuickSpeed && el.btnQuickSpeed.contains(e.target));
+      const inRepeatSpeed = (el.repeatSpeedMenu && el.repeatSpeedMenu.contains(e.target)) || (el.btnRepeatSpeed && el.btnRepeatSpeed.contains(e.target));
+      const inRepeatOpts = (el.repeatOptsMenu && el.repeatOptsMenu.contains(e.target)) || (el.btnRepeatOpts && el.btnRepeatOpts.contains(e.target));
+      if (!inListenSpeed && !inRepeatSpeed && !inRepeatOpts) {
+        hideQuickSpeedMenu();
+      }
+    });
 
     el.btnOpenSettings.addEventListener('click', openSettings);
     el.btnCloseSettings.addEventListener('click', closeSettings);
