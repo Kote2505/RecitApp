@@ -15,8 +15,8 @@ export const VOICE_CATALOG = {
     { id: 'fr-FR-VivienneMultilingualNeural', label: 'Vivienne (FR · Naturelle)', lang: 'fr-FR' }
   ],
   ar: [
+    { id: 'ar-SA-HamedNeural', label: 'Hamed (AR · Homme, Fusha clair)', lang: 'ar-SA' },
     { id: 'ar-SA-ZariyahNeural', label: 'Zariyah (AR · Femme, Fusha)', lang: 'ar-SA' },
-    { id: 'ar-SA-HamedNeural', label: 'Hamed (AR · Homme, Fusha)', lang: 'ar-SA' },
     { id: 'ar-MA-JamalNeural', label: 'Jamal (AR · Homme, Maroc)', lang: 'ar-MA' },
     { id: 'ar-MA-MounaNeural', label: 'Mouna (AR · Femme, Maroc)', lang: 'ar-MA' },
     { id: 'ar-EG-SalmaNeural', label: 'Salma (AR · Femme, expressive)', lang: 'ar-EG' }
@@ -64,6 +64,21 @@ function escapeXml(str) {
     .replace(/'/g, '&apos;');
 }
 
+function sanitizeTtsText(text, lang) {
+  let s = String(text || '')
+    .replace(/[\u200B-\u200F\u202A-\u202E\u061C\uFEFF]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (String(lang || '').toLowerCase().startsWith('ar')) {
+    // Preserve standard MSA harakat (\u064B-\u0652), strip exotic Quranic pause marks, tatweel, and dagger alif
+    s = s
+      .replace(/ٱ/g, 'ا')
+      .replace(/[\u0610-\u061A\u0640\u0670\u06D6-\u06ED\u06DD]/g, '');
+  }
+  return s;
+}
+
 function pickVoice(lang, requestedVoice) {
   if (requestedVoice && ALLOWED_VOICES.has(requestedVoice)) {
     return ALLOWED_VOICES.get(requestedVoice);
@@ -75,20 +90,16 @@ function pickVoice(lang, requestedVoice) {
 
 function buildSsml(text, voiceObj, tone) {
   const isStory = tone === 'story';
-  const rate = isStory ? '+2%' : '-10%';
-  const pitch = isStory ? '+1Hz' : '-2Hz';
-  const commaPause = isStory ? '130ms' : '220ms';
-  const stopPause = isStory ? '230ms' : '360ms';
+  const rate = isStory ? '+0%' : '-5%';
+  const clean = sanitizeTtsText(text, voiceObj.lang);
+  const escaped = escapeXml(clean);
 
-  let escaped = escapeXml(String(text || '').trim());
-  escaped = escaped
-    .replace(/([,،؛])\s+/g, `$1 <break time="${commaPause}"/>`)
-    .replace(/([.!?؟…])\s+/g, `$1 <break time="${stopPause}"/>`);
-
+  // Note: Edge ReadAloud rejects <break> XML tags in SSML (causes close/403 fallback),
+  // and +0Hz pitch keeps neural Arabic voices natural without metallic pitch-shift artifacts.
   return (
     `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='${voiceObj.lang}'>` +
     `<voice name='${voiceObj.id}'>` +
-    `<prosody pitch='${pitch}' rate='${rate}' volume='+0%'>${escaped}</prosody>` +
+    `<prosody pitch='+0Hz' rate='${rate}' volume='+0%'>${escaped}</prosody>` +
     `</voice></speak>`
   );
 }
@@ -226,39 +237,59 @@ async function synthesizeWithSocket(ws, ssml) {
   });
 }
 
+function stripArabicDiacritics(text) {
+  return String(text || '').replace(/[\u064B-\u065F]/g, '');
+}
+
+async function tryEndpointTts(attempt, ssml) {
+  try {
+    const ws = await openEdgeWebSocket(attempt.url, attempt.useKey, attempt.skew);
+    return await synthesizeWithSocket(ws, ssml);
+  } catch (err) {
+    if (err && err.status === 403 && err.serverDate) {
+      const srvMs = Date.parse(err.serverDate);
+      if (Number.isFinite(srvMs)) {
+        const skew = Math.round((srvMs - Date.now()) / 1000);
+        if (Math.abs(skew) > 30) {
+          const wsRetry = await openEdgeWebSocket(attempt.url, attempt.useKey, skew);
+          return await synthesizeWithSocket(wsRetry, ssml);
+        }
+      }
+    }
+    throw err;
+  }
+}
+
 async function synthesizeEdgeTts(text, lang, tone, voice) {
   const voiceObj = pickVoice(lang, voice);
-  const ssml = buildSsml(text, voiceObj, tone);
+  const ssmlList = [buildSsml(text, voiceObj, tone)];
+  if (voiceObj.lang.toLowerCase().startsWith('ar')) {
+    const plainAr = stripArabicDiacritics(text);
+    if (plainAr && plainAr !== text) {
+      ssmlList.push(buildSsml(plainAr, voiceObj, tone));
+    }
+  }
 
   const attempts = [
     { url: 'https://api.msedgeservices.com/tts/cognitiveservices/websocket/v1', useKey: true, skew: 0 },
     { url: 'https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1', useKey: false, skew: 0 }
   ];
 
+  let firstMeaningfulErr = null;
   let lastErr = null;
-  for (const attempt of attempts) {
-    try {
-      const ws = await openEdgeWebSocket(attempt.url, attempt.useKey, attempt.skew);
-      return await synthesizeWithSocket(ws, ssml);
-    } catch (err) {
-      lastErr = err;
-      if (err && err.status === 403 && err.serverDate) {
-        const srvMs = Date.parse(err.serverDate);
-        if (Number.isFinite(srvMs)) {
-          const skew = Math.round((srvMs - Date.now()) / 1000);
-          if (Math.abs(skew) > 30) {
-            try {
-              const wsRetry = await openEdgeWebSocket(attempt.url, attempt.useKey, skew);
-              return await synthesizeWithSocket(wsRetry, ssml);
-            } catch (retryErr) {
-              lastErr = retryErr;
-            }
-          }
+  for (const ssml of ssmlList) {
+    for (const attempt of attempts) {
+      try {
+        return await tryEndpointTts(attempt, ssml);
+      } catch (err) {
+        lastErr = err;
+        if (!firstMeaningfulErr && (!err.status || err.status !== 403)) {
+          firstMeaningfulErr = err;
         }
       }
     }
   }
-  throw lastErr || new Error('TTS synthesis unavailable');
+  throw firstMeaningfulErr || lastErr || new Error('TTS synthesis unavailable');
 }
 
 export async function onRequest(context) {
@@ -292,10 +323,11 @@ export async function onRequest(context) {
     });
   }
 
-  const text = String(body?.text || '').trim();
+  const rawText = String(body?.text || '').trim();
   const lang = String(body?.lang || 'fr-FR').trim();
   const tone = body?.tone === 'story' ? 'story' : 'recitation';
   const voice = body?.voice ? String(body.voice).trim() : '';
+  const text = sanitizeTtsText(rawText, lang);
 
   if (!text || text.length > 2500) {
     return new Response(JSON.stringify({ error: 'Text must be between 1 and 2500 characters' }), {
