@@ -70,48 +70,38 @@
     .tab-pill {
       position: relative;
     }
-    .tab-pill-active::after {
-      content: '';
-      position: absolute;
-      left: 22%;
-      right: 22%;
-      bottom: 2px;
-      height: 2.5px;
-      border-radius: 9999px;
-      background-color: #4f46e5;
-    }
     @keyframes siriFlow {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
     @keyframes siriAura {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45), 0 8px 24px -4px rgba(139, 92, 246, 0.45); }
-      50% { box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.18), 0 10px 28px -2px rgba(236, 72, 153, 0.5); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4), 0 8px 24px -4px rgba(139, 92, 246, 0.42); }
+      50% { box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.2), 0 12px 30px -2px rgba(236, 72, 153, 0.48); }
     }
     .siri-listen-active {
       background: linear-gradient(120deg var(--in-oklch), #3730a3, #0284c7, #059669, #4f46e5) !important;
       background-size: 260% 260% !important;
-      animation: siriFlow 3.6s ease infinite, siriAura 2.4s ease-in-out infinite;
       color: #ffffff !important;
+      box-shadow: 0 8px 24px -4px rgba(5, 150, 105, 0.4);
     }
     .siri-mic-active {
       background: linear-gradient(120deg var(--in-oklch), #4f46e5, #9333ea, #db2777, #0284c7) !important;
       background-size: 280% 280% !important;
-      animation: siriFlow 2.8s ease infinite, siriAura 2.0s ease-in-out infinite;
       color: #ffffff !important;
+      box-shadow: 0 8px 24px -4px rgba(147, 51, 234, 0.42);
     }
-    .phrase-fluid-active {
-      background: linear-gradient(120deg var(--in-oklch), rgba(224, 231, 255, 0.95), rgba(207, 250, 254, 0.95), rgba(243, 232, 255, 0.95), rgba(209, 250, 229, 0.95), rgba(224, 231, 255, 0.95));
-      background-size: 280% 280%;
-      animation: siriFlow 4.2s ease infinite;
-      color: #1e1b4b;
-      box-shadow: 0 2px 14px -3px rgba(79, 70, 229, 0.24);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .siri-listen-active, .siri-mic-active, .phrase-fluid-active {
-        animation: none !important;
+    @media (prefers-reduced-motion: no-preference) {
+      .siri-listen-active {
+        animation: siriFlow 3.4s ease infinite, siriAura 2.4s ease-in-out infinite;
       }
+      .siri-mic-active {
+        animation: siriFlow 2.6s ease infinite, siriAura 2.0s ease-in-out infinite;
+      }
+    }
+    .segment-playing {
+      background-color: rgba(238, 242, 255, 0.9);
+      color: #1e1b4b;
     }
     .hint-pop {
       animation: hintPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
@@ -120,17 +110,19 @@
       0% { transform: translate(-50%, -8px) scale(0.95); opacity: 0; }
       100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
     }
-    .phrase-active {
-      background-color: #eef2ff;
-      border-color: #6366f1 !important;
-      color: #1e1b4b;
-    }
     .drawer-panel {
       transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
     dialog.recite-dialog::backdrop {
-      background: rgba(15, 23, 42, 0.52);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(6px);
     }
     dialog.recite-dialog {
       margin: auto;
@@ -161,7 +153,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="supabase-config.js"></script>
 </head>
-<body class="h-[100dvh] flex flex-col bg-slate-50 select-none">
+<body class="h-[100dvh] flex flex-col bg-[#f5f5f7] select-none">
 
   <!-- ==================== MINIMAL iOS TOP BAR ==================== -->
   <header class="h-14 shrink-0 bg-white/85 backdrop-blur-md border-b border-slate-200/70 px-3 sm:px-5 flex items-center justify-between gap-2 relative z-30">
@@ -180,7 +172,7 @@
 
     <!-- Center: 3-Mode iOS Segmented Control (Écouter | Répéter | Réciter) -->
     <div role="tablist" aria-label="Mode" class="flex items-center bg-slate-100/90 p-1 rounded-2xl border border-slate-200/60 shrink-0 overflow-x-auto max-w-full">
-      <button id="tabListen" type="button" role="tab" aria-selected="true" aria-controls="listenView" class="tab-pill tab-pill-active min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white text-indigo-600 shadow-xs shrink-0">
+      <button id="tabListen" type="button" role="tab" aria-selected="true" aria-controls="listenView" class="tab-pill min-h-[36px] px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white text-indigo-600 shadow-xs shrink-0">
         <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
         </svg>
@@ -467,9 +459,9 @@
     </div>
   </div>
 
-  <!-- ==================== iOS GROUPED SETTINGS DRAWER ==================== -->
+  <!-- ==================== SETTINGS DRAWER (ALWAYS FRENCH) ==================== -->
   <div id="settingsBackdrop" class="fixed inset-0 z-50 hidden bg-slate-900/30 backdrop-blur-xs">
-    <aside id="settingsDrawer" class="drawer-panel translate-x-full absolute right-0 top-0 bottom-0 w-80 max-w-[90vw] bg-[#f2f2f7] shadow-2xl flex flex-col">
+    <aside id="settingsDrawer" lang="fr" dir="ltr" class="drawer-panel translate-x-full absolute right-0 top-0 bottom-0 w-80 max-w-[90vw] bg-[#f2f2f7] shadow-2xl flex flex-col">
       <!-- Drawer Header -->
       <div class="h-14 shrink-0 px-4 bg-white/90 backdrop-blur-md border-b border-slate-200/70 flex items-center justify-between">
         <span id="lblSettingsTitle" class="text-sm font-bold text-slate-900 tracking-tight">Réglages</span>
@@ -480,9 +472,9 @@
         </button>
       </div>
 
-      <!-- Drawer Content (iOS Grouped Sections) -->
-      <div id="settingsBody" class="flex-1 overflow-y-auto p-3.5 space-y-4 text-sm">
-        <!-- Student Account Card -->
+      <!-- Drawer Content (Always French, Student = Minimal Essentials Only) -->
+      <div id="settingsBody" dir="ltr" class="flex-1 overflow-y-auto p-3.5 space-y-4 text-sm">
+        <!-- Account Card -->
         <div class="p-3 rounded-2xl bg-white border border-slate-200/60 shadow-2xs flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
@@ -500,13 +492,95 @@
           </button>
         </div>
 
-        <!-- Group 1: Library / Texts (Admin only) -->
+        <!-- Essential Student Controls (non-redundant with Main View) -->
+        <div class="space-y-1.5">
+          <h3 class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Entraînement</h3>
+          <div class="bg-white rounded-2xl border border-slate-200/60 shadow-2xs divide-y divide-slate-100 overflow-hidden">
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <span class="font-medium text-slate-700 text-xs">Répéter la phrase en boucle</span>
+              <button id="btnLoopSegment" type="button" aria-pressed="false" aria-label="Répéter la phrase en boucle" class="w-11 h-6 rounded-full bg-slate-200 transition relative shrink-0">
+                <span id="loopKnob" class="block w-5 h-5 rounded-full bg-white shadow transform translate-x-0.5 transition"></span>
+              </button>
+            </div>
+
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <label for="repeatRoundsSelect" class="font-medium text-slate-700 text-xs">Tours jusqu'au flou total</label>
+              <select id="repeatRoundsSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-indigo-700 focus:outline-none">
+                <option value="5">5 tours</option>
+                <option value="8">8 tours</option>
+                <option value="10" selected>10 tours</option>
+                <option value="12">12 tours</option>
+                <option value="15">15 tours</option>
+              </select>
+            </div>
+
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <span class="font-medium text-slate-700 text-xs">Écouter avant chaque tour</span>
+              <button id="btnRepeatAutoListen" type="button" aria-pressed="false" aria-label="Écouter avant chaque tour" class="w-11 h-6 rounded-full bg-slate-200 transition relative shrink-0">
+                <span id="repeatAutoListenKnob" class="block w-5 h-5 rounded-full bg-white shadow transform translate-x-0.5 transition"></span>
+              </button>
+            </div>
+
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <label for="pauseSelect" class="font-medium text-slate-700 text-xs">Indice silencieux</label>
+              <select id="pauseSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
+                <option value="1.5">1.5 s</option>
+                <option value="2">2 s</option>
+                <option value="3" selected>3 s</option>
+                <option value="4">4 s</option>
+                <option value="5">5 s</option>
+                <option value="0">Désactivé</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin-Only: Advanced Audio & Recognition Tuning -->
+        <div class="admin-only-setting space-y-1.5">
+          <h3 class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Options avancées (Admin)</h3>
+          <div class="bg-white rounded-2xl border border-slate-200/60 shadow-2xs divide-y divide-slate-100 overflow-hidden">
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <label for="voiceToneSelect" class="font-medium text-slate-700 text-xs">Ton de la voix</label>
+              <select id="voiceToneSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
+                <option value="recitation" selected>Récitation (poésie)</option>
+                <option value="story">Narration (histoire)</option>
+              </select>
+            </div>
+
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <label for="repeatBlurStyleSelect" class="font-medium text-slate-700 text-xs">Type de flou (Répéter)</label>
+              <select id="repeatBlurStyleSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
+                <option value="gradual" selected>Flou progressif</option>
+                <option value="words">Mots masqués</option>
+              </select>
+            </div>
+
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <label for="hintModeSelect" class="font-medium text-slate-700 text-xs">Style d'indice</label>
+              <select id="hintModeSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
+                <option value="both" selected>Voix + Affichage</option>
+                <option value="audio">Voix seule</option>
+                <option value="visual">Affichage seul</option>
+              </select>
+            </div>
+
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <label for="strictnessSelect" class="font-medium text-slate-700 text-xs">Précision vocale</label>
+              <select id="strictnessSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
+                <option value="accurate" selected>Précis (prononciation)</option>
+                <option value="forgiving">Souple</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin-Only: Files & Quick Switch -->
         <div id="secGroupPack" class="admin-only-setting space-y-1.5">
-          <h3 id="lblSecPack" class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Texte</h3>
+          <h3 class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Bibliothèque &amp; Fichiers</h3>
           <div class="bg-white rounded-2xl border border-slate-200/60 shadow-2xs p-3 space-y-2.5">
             <div class="flex gap-2">
-              <label for="jsonFileInput" id="lblLoadJson" class="flex-1 min-h-[38px] cursor-pointer py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-semibold text-center flex items-center justify-center transition">
-                Charger .json
+              <label for="jsonFileInput" class="flex-1 min-h-[38px] cursor-pointer py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-semibold text-center flex items-center justify-center transition">
+                Importer .json
               </label>
               <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
               <button id="btnDownloadJson" type="button" class="min-h-[38px] py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-semibold transition">
@@ -517,139 +591,25 @@
           </div>
         </div>
 
-        <!-- Group 2: Listen Mode -->
-        <div class="space-y-1.5">
-          <h3 id="lblSecListen" class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Mode Écoute</h3>
-          <div class="bg-white rounded-2xl border border-slate-200/60 shadow-2xs divide-y divide-slate-100 overflow-hidden">
-            <div id="secRowVoiceTone" class="admin-only-setting px-3.5 py-2.5 flex items-center justify-between gap-2">
-              <label for="voiceToneSelect" id="lblVoiceTone" class="font-medium text-slate-700 text-xs">Ton de la voix</label>
-              <select id="voiceToneSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
-                <option id="optToneRecitation" value="recitation" selected>Récitation (poésie)</option>
-                <option id="optToneStory" value="story">Narration (histoire)</option>
-              </select>
-            </div>
-
-            <div class="px-3.5 py-3 space-y-2">
-              <div class="flex items-center justify-between">
-                <label for="speedSlider" id="lblSpeed" class="font-medium text-slate-700 text-xs">Vitesse</label>
-                <span id="speedSliderVal" class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-600 text-xs font-bold tabular-nums">1.00×</span>
-              </div>
-              <input id="speedSlider" type="range" min="0.75" max="2" step="0.05" value="1" class="w-full accent-indigo-600 cursor-pointer h-2 bg-slate-200 rounded-lg" />
-              <div class="flex items-center justify-between text-[10px] font-medium text-slate-400">
-                <span>0.75×</span><span>1.0×</span><span>1.5×</span><span>2.0×</span>
-              </div>
-            </div>
-
-            <div class="px-3.5 py-2.5 flex items-center justify-between">
-              <span id="lblLoop" class="font-medium text-slate-700 text-xs">Répéter la phrase</span>
-              <button id="btnLoopSegment" type="button" aria-pressed="false" class="w-11 h-6 rounded-full bg-slate-200 transition relative">
-                <span id="loopKnob" class="block w-5 h-5 rounded-full bg-white shadow transform translate-x-0.5 transition"></span>
-              </button>
-            </div>
-
-            <div class="px-3.5 py-2.5 space-y-1.5">
-              <span id="lblDisplay" class="font-medium text-slate-700 text-xs block">Affichage du texte</span>
-              <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
-                <button data-mask="visible" id="lblMaskVisible" type="button" class="mask-btn py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs">Visible</button>
-                <button data-mask="initials" id="lblMaskInitials" type="button" class="mask-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600">1re lettre</button>
-                <button data-mask="blur" id="lblMaskBlur" type="button" class="mask-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600">Flou</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Group 3: Repeat Mode -->
-        <div class="space-y-1.5">
-          <h3 id="lblSecRepeat" class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Mode Répétition</h3>
-          <div class="bg-white rounded-2xl border border-slate-200/60 shadow-2xs divide-y divide-slate-100 overflow-hidden">
-            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
-              <label for="repeatRoundsSelect" id="lblRepeatRounds" class="font-medium text-slate-700 text-xs">Tours jusqu'au flou total</label>
-              <select id="repeatRoundsSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-indigo-700 focus:outline-none">
-                <option value="5">5 tours</option>
-                <option value="8">8 tours</option>
-                <option value="10" selected>10 tours</option>
-                <option value="12">12 tours</option>
-                <option value="15">15 tours</option>
-              </select>
-            </div>
-
-            <div id="secRowRepeatBlurStyle" class="admin-only-setting px-3.5 py-2.5 flex items-center justify-between gap-2">
-              <label for="repeatBlurStyleSelect" id="lblRepeatBlurStyle" class="font-medium text-slate-700 text-xs">Type de flou</label>
-              <select id="repeatBlurStyleSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
-                <option id="optBlurGradual" value="gradual" selected>Flou progressif</option>
-                <option id="optBlurWords" value="words">Mots masqués</option>
-              </select>
-            </div>
-
-            <div class="px-3.5 py-2.5 flex items-center justify-between">
-              <span id="lblRepeatAutoListen" class="font-medium text-slate-700 text-xs">Écouter avant chaque tour</span>
-              <button id="btnRepeatAutoListen" type="button" aria-pressed="false" class="w-11 h-6 rounded-full bg-slate-200 transition relative">
-                <span id="repeatAutoListenKnob" class="block w-5 h-5 rounded-full bg-white shadow transform translate-x-0.5 transition"></span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Group 4: Recite & Hints -->
-        <div class="space-y-1.5">
-          <h3 id="lblSecRecite" class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Récitation &amp; Indices</h3>
-          <div class="bg-white rounded-2xl border border-slate-200/60 shadow-2xs divide-y divide-slate-100 overflow-hidden">
-            <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
-              <label for="pauseSelect" id="lblPause" class="font-medium text-slate-700 text-xs">Délai d'indice silencieux</label>
-              <select id="pauseSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
-                <option value="1.5">1.5s</option>
-                <option value="2">2s</option>
-                <option value="3" selected>3s</option>
-                <option value="4">4s</option>
-                <option value="5">5s</option>
-                <option id="optPauseOff" value="0">Désactivé</option>
-              </select>
-            </div>
-
-            <div id="secRowHintMode" class="admin-only-setting px-3.5 py-2.5 flex items-center justify-between gap-2">
-              <label for="hintModeSelect" id="lblHintMode" class="font-medium text-slate-700 text-xs">Style d'indice</label>
-              <select id="hintModeSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
-                <option id="optHintBoth" value="both" selected>Voix + Affichage</option>
-                <option id="optHintAudio" value="audio">Voix seule</option>
-                <option id="optHintVisual" value="visual">Affichage seul</option>
-              </select>
-            </div>
-
-            <div id="secRowStrictness" class="admin-only-setting px-3.5 py-2.5 flex items-center justify-between gap-2">
-              <label for="strictnessSelect" id="lblStrictness" class="font-medium text-slate-700 text-xs">Précision vocale</label>
-              <select id="strictnessSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-900 focus:outline-none">
-                <option id="optStrictAccurate" value="accurate" selected>Précis (prononciation)</option>
-                <option id="optStrictForgiving" value="forgiving">Souple</option>
-              </select>
-            </div>
-
-            <div class="p-2.5">
-              <button id="btnSkipWord" type="button" class="w-full min-h-[38px] py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-semibold transition">
-                Passer le mot
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Group 5: Practice Without Mic (Admin only) -->
+        <!-- Admin-Only: Mic Simulator -->
         <div id="secGroupTest" class="admin-only-setting space-y-1.5">
-          <h3 id="lblSecTest" class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Tester sans micro</h3>
+          <h3 class="px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Simulation sans micro</h3>
           <div class="bg-white rounded-2xl border border-slate-200/60 shadow-2xs p-3 space-y-2">
             <form id="testInputForm" class="flex gap-1.5">
-              <input id="testSpeechInput" type="text" placeholder="Tape des mots..." class="flex-1 min-w-0 min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="testSpeechInput" type="text" placeholder="Saisir des mots..." class="flex-1 min-w-0 min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               <button id="btnTestGo" type="submit" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-semibold">OK</button>
             </form>
-            <p class="text-[11px] text-slate-400"><span id="lblHeard">Entendu :</span> <span id="liveTranscript" class="text-slate-600 italic">—</span></p>
+            <p class="text-[11px] text-slate-400">Entendu : <span id="liveTranscript" class="text-slate-600 italic">—</span></p>
           </div>
         </div>
 
-        <!-- Teacher / Parent Studio Launcher (Admin only) -->
+        <!-- Admin-Only: Studio Launcher -->
         <div id="secGroupTeacher" class="admin-only-setting pt-1 pb-2">
-          <button id="btnOpenTeacherStudio" type="button" class="w-full min-h-[44px] py-2.5 px-3 rounded-2xl bg-white hover:bg-indigo-50 text-indigo-600 border border-slate-200/70 shadow-2xs text-xs font-semibold flex items-center justify-center gap-2 transition active:scale-[0.99]">
+          <button id="btnOpenTeacherStudio" type="button" class="w-full min-h-[44px] py-2.5 px-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm text-xs font-semibold flex items-center justify-center gap-2 transition active:scale-[0.99]">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              <path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
             </svg>
-            <span id="lblTeacherStudioBtn">Espace Parent / Enseignant</span>
+            <span>Ouvrir le Tableau de bord Admin</span>
           </button>
         </div>
       </div>
@@ -709,62 +669,79 @@
   </dialog>
 
   <!-- ==================== TEACHER / PARENT STUDIO DIALOG (ALWAYS FRENCH) ==================== -->
-  <dialog id="teacherStudioDialog" lang="fr" dir="ltr" class="recite-dialog" aria-labelledby="teacherStudioTitle">
-    <div id="teacherStudioPanel" class="bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
-      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-100 flex items-center justify-between shrink-0 bg-white/95 backdrop-blur-md">
-        <div class="flex items-center gap-2.5">
+  <dialog id="teacherStudioDialog" lang="fr" dir="ltr" class="recite-dialog" aria-labelledby="teacherHeaderTitle">
+    <div id="teacherStudioPanel" class="bg-white rounded-3xl border border-slate-200/80 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
+      <!-- Studio Top Header -->
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200/70 flex items-center justify-between gap-3 shrink-0 bg-white/95 backdrop-blur-md">
+        <div class="flex items-center gap-3 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
             </svg>
           </div>
-          <div>
-            <h2 id="teacherStudioTitle" class="text-sm sm:text-base font-bold text-slate-900 tracking-tight">Tableau de bord Parent / Enseignant</h2>
-            <p class="text-[11px] text-slate-400">Résultats, comparaisons et gestion</p>
+          <div class="min-w-0">
+            <h2 id="teacherHeaderTitle" class="text-sm sm:text-base font-bold text-slate-900 tracking-tight truncate">Espace Parent / Enseignant</h2>
+            <p id="teacherHeaderSubtitle" class="text-[11px] text-slate-500 truncate">Résultats, comparaisons et gestion</p>
           </div>
         </div>
-        <button id="btnCloseTeacherDialog" type="button" aria-label="Fermer" class="w-10 h-10 rounded-xl hover:bg-slate-100 text-slate-500 hover:text-slate-900 active:scale-95 flex items-center justify-center transition">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnRefreshTeacherDash" type="button" title="Actualiser les données" aria-label="Actualiser les données" class="hidden min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100/80 hover:bg-slate-200/80 text-slate-700 font-semibold text-xs transition active:scale-95 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span class="hidden sm:inline">Actualiser</span>
+          </button>
+          <button id="btnCloseTeacherDialog" type="button" aria-label="Fermer" class="w-9 h-9 rounded-xl hover:bg-slate-100 text-slate-500 hover:text-slate-900 active:scale-95 flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
       </div>
 
       <!-- Inline Feedback Banner (renders inside dialog top-layer so never blurred behind backdrop) -->
       <div id="teacherFeedback" role="status" class="hidden mx-4 sm:mx-6 mt-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold border flex items-center justify-between gap-2 shrink-0"></div>
 
       <!-- Passcode Unlock View (no default password shown; optional 'b' hint) -->
-      <form id="teacherPinForm" class="p-5 sm:p-6 space-y-4">
-        <p class="text-xs text-slate-600">Entrez le mot de passe Parent / Enseignant.</p>
-        <input id="teacherPinInput" type="password" required autocomplete="current-password" placeholder="Mot de passe" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <form id="teacherPinForm" class="p-6 sm:p-8 max-w-md mx-auto w-full space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-slate-900">Accès administrateur</p>
+            <p class="text-xs text-slate-500">Entrez le mot de passe Parent / Enseignant.</p>
+          </div>
+        </div>
+        <input id="teacherPinInput" type="password" required autocomplete="current-password" placeholder="Mot de passe" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         <p id="teacherPinError" class="hidden text-xs font-semibold text-rose-600"></p>
         <p id="teacherPinHint" class="hidden text-[11px] text-slate-500 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">Indice : <span class="font-bold text-slate-800">b</span></p>
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 pt-1">
           <button id="btnForgotPin" type="button" class="text-[11px] font-medium text-slate-400 hover:text-slate-600 transition">Mot de passe oublié ?</button>
-          <button type="submit" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold shadow-sm">Déverrouiller</button>
+          <button type="submit" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold shadow-sm transition">Déverrouiller</button>
         </div>
       </form>
 
       <!-- Unlocked Full-Screen Dashboard View with Clean Icon-Only Vertical Sidebar -->
-      <div id="teacherStudioBody" class="hidden flex-1 min-h-0 flex flex-row">
-        <nav aria-label="Navigation tableau de bord" class="w-16 shrink-0 border-r border-slate-200/70 bg-slate-50/90 py-3 px-2 flex flex-col items-center gap-2.5">
-          <button data-t-tab="dashboard" type="button" title="Tableau de bord" aria-label="Tableau de bord" class="t-tab-btn w-12 h-12 rounded-2xl flex items-center justify-center bg-indigo-600 text-white shadow-xs transition active:scale-95">
+      <div id="teacherStudioBody" class="hidden flex-1 min-h-0 flex flex-row bg-[#f5f5f7]">
+        <nav aria-label="Navigation tableau de bord" class="w-16 shrink-0 border-r border-slate-200/80 bg-white py-3.5 px-2 flex flex-col items-center gap-2.5">
+          <button data-t-tab="dashboard" type="button" title="Tableau de bord" aria-label="Tableau de bord" class="t-tab-btn w-11 h-11 rounded-2xl flex items-center justify-center bg-indigo-600 text-white shadow-xs transition active:scale-95">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
             </svg>
           </button>
 
-          <button data-t-tab="students" type="button" title="Élèves" aria-label="Élèves" class="t-tab-btn w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:bg-slate-200/70 transition active:scale-95">
+          <button data-t-tab="students" type="button" title="Élèves" aria-label="Élèves" class="t-tab-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-500 hover:bg-slate-100 transition active:scale-95">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
           </button>
 
-          <button data-t-tab="packs" type="button" title="Textes" aria-label="Textes" class="t-tab-btn w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:bg-slate-200/70 transition active:scale-95">
+          <button data-t-tab="packs" type="button" title="Textes &amp; Audio" aria-label="Textes et Audio" class="t-tab-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-500 hover:bg-slate-100 transition active:scale-95">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
             </svg>
           </button>
 
-          <button data-t-tab="security" type="button" title="Sécurité &amp; Audio" aria-label="Sécurité et Audio" class="t-tab-btn w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:bg-slate-200/70 transition active:scale-95">
+          <button data-t-tab="security" type="button" title="Sécurité &amp; Audio" aria-label="Sécurité et Audio" class="t-tab-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-500 hover:bg-slate-100 transition active:scale-95">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
@@ -773,256 +750,357 @@
 
         <div class="flex-1 min-w-0 overflow-y-auto p-4 sm:p-6 space-y-5 text-xs">
           <!-- Tab: Analytics Dashboard -->
-          <div id="tTabDashboard" class="max-w-5xl mx-auto space-y-5">
-            <!-- Filters -->
-            <div class="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-              <div class="flex flex-wrap items-center gap-2.5">
-                <select id="tDashPackFilter" class="min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <div id="tTabDashboard" class="max-w-6xl mx-auto space-y-5">
+            <!-- Compact Filter Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/70 shadow-2xs">
+              <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                <span>Filtres</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <select id="tDashPackFilter" class="min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 bg-[#f5f5f7] text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                   <option value="all">Tous les textes</option>
                 </select>
-                <label class="inline-flex items-center gap-2 min-h-[40px] px-1 text-xs font-medium text-slate-600 cursor-pointer select-none">
+                <label class="inline-flex items-center gap-2 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#f5f5f7] text-xs font-medium text-slate-600 cursor-pointer select-none">
                   <input id="tDashIncludeGuests" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
                   Inclure les invités
                 </label>
               </div>
-              <button id="btnRefreshTeacherDash" type="button" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs transition active:scale-95 flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
-                Actualiser
-              </button>
             </div>
 
             <!-- 4 KPI Cards -->
-            <div id="tDashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+            <div id="tDashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
-            <!-- Student Comparison Bars -->
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Comparaison des élèves</h3>
-                <span id="tDashClassAvgHint" class="text-[11px] text-slate-500 font-medium"></span>
+            <!-- 12-Col Analytics Split -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <!-- Left Column: Student Comparison + Per-Text Summary -->
+              <div class="lg:col-span-7 space-y-5">
+                <section class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/70 shadow-2xs space-y-3.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                      <h3 class="text-xs font-bold text-slate-900 tracking-tight">Comparaison des élèves</h3>
+                    </div>
+                    <span id="tDashClassAvgHint" class="text-[11px] text-slate-500 font-semibold"></span>
+                  </div>
+                  <div id="tDashStudentComparison" class="space-y-2.5"></div>
+                </section>
+
+                <section class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/70 shadow-2xs space-y-3.5">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+                    <h3 class="text-xs font-bold text-slate-900 tracking-tight">Statistiques par texte</h3>
+                  </div>
+                  <div id="tDashPackStats" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </section>
               </div>
-              <div id="tDashStudentComparison" class="space-y-2"></div>
-            </div>
 
-            <!-- Per-Text Summary -->
-            <div class="space-y-2">
-              <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Statistiques par texte</h3>
-              <div id="tDashPackStats" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
-            </div>
-
-            <!-- Detailed Attempts History -->
-            <div class="space-y-2">
-              <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Historique récent des récitations</h3>
-              <div id="tAttemptsList" class="space-y-1.5"></div>
+              <!-- Right Column: Detailed Recent Attempts Feed -->
+              <section class="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/70 shadow-2xs space-y-3.5">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <h3 class="text-xs font-bold text-slate-900 tracking-tight">Historique récent des récitations</h3>
+                </div>
+                <div id="tAttemptsList" class="space-y-2 max-h-[540px] overflow-y-auto pr-0.5"></div>
+              </section>
             </div>
           </div>
 
           <!-- Tab: Students -->
-          <div id="tTabStudents" class="hidden max-w-3xl mx-auto space-y-4">
-            <form id="teacherAddStudentForm" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
-              <div class="font-bold text-slate-800">Ajouter / Modifier un élève</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                  <label for="tStudentDisplay" class="block text-[11px] font-bold text-slate-600 mb-1">Prénom (nom affiché)</label>
-                  <input id="tStudentDisplay" type="text" required minlength="2" placeholder="ex: Adam Benali" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div id="tTabStudents" class="hidden max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <!-- Add / Edit Student Card -->
+              <form id="teacherAddStudentForm" class="lg:col-span-5 p-5 rounded-2xl bg-white border border-slate-200/70 shadow-2xs space-y-4">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">Ajouter ou modifier un élève</div>
+                    <div class="text-[11px] text-slate-500">Prénom affiché + identifiant simple sans email</div>
+                  </div>
                 </div>
-                <div>
-                  <label for="tStudentName" class="block text-[11px] font-bold text-slate-600 mb-1">Identifiant (1 mot, sans espace)</label>
-                  <input id="tStudentName" type="text" required minlength="2" pattern="[^\s]+" autocapitalize="none" spellcheck="false" placeholder="ex: adam01" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <div class="space-y-3">
+                  <div>
+                    <label for="tStudentDisplay" class="block text-[11px] font-semibold text-slate-600 mb-1">Prénom (nom affiché)</label>
+                    <input id="tStudentDisplay" type="text" required minlength="2" placeholder="ex: Adam Benali" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                  <div>
+                    <label for="tStudentName" class="block text-[11px] font-semibold text-slate-600 mb-1">Identifiant (1 mot, sans espace)</label>
+                    <input id="tStudentName" type="text" required minlength="2" pattern="[^\s]+" autocapitalize="none" spellcheck="false" placeholder="ex: adam01" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                  <div>
+                    <label for="tStudentPass" class="block text-[11px] font-semibold text-slate-600 mb-1">Mot de passe</label>
+                    <input id="tStudentPass" type="text" required minlength="2" placeholder="2+ caractères" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
                 </div>
-              </div>
-              <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-end">
-                <div class="flex-1">
-                  <label for="tStudentPass" class="block text-[11px] font-bold text-slate-600 mb-1">Mot de passe</label>
-                  <input id="tStudentPass" type="text" required minlength="2" placeholder="2+ caractères" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button id="btnSubmitAddStudent" type="submit" class="w-full min-h-[42px] px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold transition flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                  Enregistrer l’élève
+                </button>
+              </form>
+
+              <!-- Student Directory Card -->
+              <section class="lg:col-span-7 p-5 rounded-2xl bg-white border border-slate-200/70 shadow-2xs space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-xs font-bold text-slate-900 tracking-tight">Élèves enregistrés</h3>
+                  <span id="tStudentsCount" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-[11px] font-semibold text-slate-600"></span>
                 </div>
-                <button id="btnSubmitAddStudent" type="submit" class="min-h-[42px] px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold transition">Enregistrer</button>
-              </div>
-            </form>
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Élèves enregistrés</h3>
-                <span id="tStudentsCount" class="text-[11px] font-semibold text-slate-500"></span>
-              </div>
-              <div id="tStudentsList" class="space-y-1.5"></div>
+                <div id="tStudentsList" class="space-y-2"></div>
+              </section>
             </div>
           </div>
 
           <!-- Tab: Packs (TTS Text + Quran Tartil) -->
-          <div id="tTabPacks" class="hidden space-y-4">
-            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200/70">
-              <button id="btnCreatorModeTts" type="button" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-white text-slate-900 shadow-2xs text-xs font-bold transition">
-                Texte libre (Voix TTS)
-              </button>
-              <button id="btnCreatorModeQuran" type="button" class="min-h-[40px] px-3 py-1.5 rounded-xl text-slate-600 hover:text-slate-900 text-xs font-semibold transition">
-                Coran (Tartil)
-              </button>
+          <div id="tTabPacks" class="hidden max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <!-- Left Column: Creator Studio -->
+              <div class="lg:col-span-7 space-y-4">
+                <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+                  <button id="btnCreatorModeTts" type="button" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900 text-white shadow-2xs text-xs font-semibold transition flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    Texte libre (Voix TTS)
+                  </button>
+                  <button id="btnCreatorModeQuran" type="button" class="min-h-[40px] px-3 py-1.5 rounded-xl text-slate-600 hover:text-slate-900 text-xs font-semibold transition flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
+                    Coran (Tartil)
+                  </button>
+                </div>
+
+                <!-- Creator 1: Free Text + Cloudflare Neural TTS -->
+                <form id="teacherAddPackForm" class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-2xs space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                      <label for="tPackTitle" class="block text-[11px] font-semibold text-slate-600 mb-1">Titre du texte</label>
+                      <input id="tPackTitle" type="text" required placeholder="ex: À cause d'une goutte d'eau" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                    <div>
+                      <label for="tPackAuthor" class="block text-[11px] font-semibold text-slate-600 mb-1">Auteur (optionnel)</label>
+                      <input id="tPackAuthor" type="text" placeholder="Nom de l'auteur" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div>
+                      <label for="tPackLang" class="block text-[11px] font-semibold text-slate-600 mb-1">Langue</label>
+                      <select id="tPackLang" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 font-semibold">
+                        <option value="fr-FR">Français (fr-FR)</option>
+                        <option value="ar-SA">Arabe RTL (ar-SA)</option>
+                        <option value="en-US">Anglais (en-US)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="tPackKind" class="block text-[11px] font-semibold text-slate-600 mb-1">Genre</label>
+                      <select id="tPackKind" aria-label="Type de texte" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 font-semibold">
+                        <option value="poem" selected>Poésie / Récitation</option>
+                        <option value="story">Histoire / Conte</option>
+                        <option value="dialogue">Dialogue / Théâtre</option>
+                        <option value="prose_classic">Texte classique</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="tPackLevel" class="block text-[11px] font-semibold text-slate-600 mb-1">Niveau</label>
+                      <input id="tPackLevel" type="text" placeholder="ex: CM1" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div>
+                      <label for="tPackTone" class="block text-[11px] font-semibold text-slate-600 mb-1">Ton vocal</label>
+                      <select id="tPackTone" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 font-semibold">
+                        <option value="recitation" selected>Récitation (poésie)</option>
+                        <option value="story">Narration (histoire)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="tPackLayout" class="block text-[11px] font-semibold text-slate-600 mb-1">Mise en page</label>
+                      <select id="tPackLayout" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 font-semibold">
+                        <option value="verses" selected>Vers / Lignes</option>
+                        <option value="prose">Texte continu</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="tPackVoice" class="block text-[11px] font-semibold text-slate-600 mb-1">Voix</label>
+                      <select id="tPackVoice" aria-label="Voix" class="w-full min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 font-semibold"></select>
+                    </div>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-[#f5f5f7] border border-slate-200/70 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                      <label for="tPackDefaultSpeed" class="font-semibold text-slate-700">Vitesse par défaut de ce texte</label>
+                      <span id="tPackDefaultSpeedVal" class="px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-indigo-700 font-bold tabular-nums">1.00×</span>
+                    </div>
+                    <input id="tPackDefaultSpeed" type="range" min="0.75" max="2" step="0.05" value="1" class="w-full accent-indigo-600 cursor-pointer h-2 bg-slate-200 rounded-lg" />
+                  </div>
+
+                  <div>
+                    <label for="tPackText" class="block text-[11px] font-semibold text-slate-600 mb-1">Contenu du texte</label>
+                    <textarea id="tPackText" rows="5" required placeholder="Collez le texte ici (vers par ligne ou paragraphe continu)..." class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                  </div>
+
+                  <div id="tPackProgressWrap" class="hidden space-y-1.5">
+                    <div class="flex items-center justify-between text-[11px] font-semibold text-indigo-700">
+                      <span id="tPackProgressText">Génération audio...</span>
+                      <span id="tPackProgressPct">0%</span>
+                    </div>
+                    <div class="h-1.5 rounded-full bg-indigo-100 overflow-hidden">
+                      <div id="tPackProgressBar" class="h-full bg-indigo-600 transition-all duration-200" style="width: 0%"></div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-100">
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                      <input id="tPackAutoAudio" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded" />
+                      <span>Voix naturelle (Cloudflare)</span>
+                    </label>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button id="btnPreviewTts" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                        Écouter
+                      </button>
+                      <button id="btnTestPackPreview" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-semibold transition flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        Tester
+                      </button>
+                      <button id="btnSubmitAddPack" type="submit" class="min-h-[38px] px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        Publier
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- Creator 2: Quran Tartil Importer -->
+                <form id="teacherAddQuranForm" class="hidden p-5 rounded-2xl bg-white border border-slate-200/70 shadow-2xs space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                      <label for="qSurahSelect" class="block text-[11px] font-semibold text-slate-600 mb-1">Sourate</label>
+                      <select id="qSurahSelect" required class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 font-semibold"></select>
+                    </div>
+                    <div>
+                      <label for="qQariSelect" class="block text-[11px] font-semibold text-slate-600 mb-1">Récitant (Tartil)</label>
+                      <select id="qQariSelect" required class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 font-semibold"></select>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2.5">
+                    <div>
+                      <label for="qAyahFrom" class="block text-[11px] font-semibold text-slate-600 mb-1">Verset début</label>
+                      <input id="qAyahFrom" type="number" min="1" value="1" required class="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 font-semibold" />
+                    </div>
+                    <div>
+                      <label for="qAyahTo" class="block text-[11px] font-semibold text-slate-600 mb-1">Verset fin</label>
+                      <input id="qAyahTo" type="number" min="1" value="7" required class="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 font-semibold" />
+                    </div>
+                    <div>
+                      <label for="qPackLevel" class="block text-[11px] font-semibold text-slate-600 mb-1">Niveau</label>
+                      <input id="qPackLevel" type="text" placeholder="ex: Coran" value="Coran" class="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-[#f5f5f7]/60" />
+                    </div>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-[#f5f5f7] border border-slate-200/70 space-y-2.5">
+                    <div class="flex items-center justify-between text-xs">
+                      <label for="qPackDefaultSpeed" class="font-semibold text-slate-700">Vitesse par défaut de cette sourate</label>
+                      <span id="qPackDefaultSpeedVal" class="px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-indigo-700 font-bold tabular-nums">1.00×</span>
+                    </div>
+                    <input id="qPackDefaultSpeed" type="range" min="0.75" max="2" step="0.05" value="1" class="w-full accent-indigo-600 cursor-pointer h-2 bg-slate-200 rounded-lg" />
+                    <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer pt-0.5">
+                      <input id="qOptionalBasmalah" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded" />
+                      <span>Afficher Bismillah au début (optionnelle à la récitation)</span>
+                    </label>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-100">
+                    <span class="text-[11px] text-slate-500">Texte Uthmani + Tartil officiel (0 stockage Supabase)</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button id="btnPreviewQuran" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                        1er verset
+                      </button>
+                      <button id="btnTestQuranPreview" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-semibold transition flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        Tester
+                      </button>
+                      <button id="btnSubmitAddQuran" type="submit" class="min-h-[38px] px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        Publier
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Right Column: Published Cloud Library -->
+              <section class="lg:col-span-5 p-5 rounded-2xl bg-white border border-slate-200/70 shadow-2xs space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-slate-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
+                    <h3 class="text-xs font-bold text-slate-900 tracking-tight">Catalogue publié</h3>
+                  </div>
+                  <span class="text-[11px] text-slate-400 font-medium">Supabase</span>
+                </div>
+                <div id="tCloudPacksList" class="space-y-2 max-h-[540px] overflow-y-auto pr-0.5"></div>
+              </section>
             </div>
-
-            <!-- Creator 1: Free Text + Cloudflare Neural TTS -->
-            <form id="teacherAddPackForm" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input id="tPackTitle" type="text" required placeholder="Titre du texte" class="px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                <input id="tPackAuthor" type="text" placeholder="Auteur (optionnel)" class="px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <select id="tPackLang" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold">
-                  <option value="fr-FR">Français (fr-FR)</option>
-                  <option value="ar-SA">Arabe RTL (ar-SA)</option>
-                  <option value="en-US">Anglais (en-US)</option>
-                </select>
-                <select id="tPackKind" aria-label="Type de texte" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold">
-                  <option value="poem" selected>Type : Poésie / Récitation</option>
-                  <option value="story">Type : Histoire / Conte</option>
-                  <option value="dialogue">Type : Dialogue / Théâtre</option>
-                  <option value="prose_classic">Type : Texte classique / Lecture</option>
-                </select>
-                <input id="tPackLevel" type="text" placeholder="Niveau (ex: CM1)" class="px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <select id="tPackTone" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold">
-                  <option value="recitation" selected>Ton : Récitation (poésie)</option>
-                  <option value="story">Ton : Narration (histoire)</option>
-                </select>
-                <select id="tPackLayout" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold">
-                  <option value="verses" selected>Format : Vers / Lignes</option>
-                  <option value="prose">Format : Texte continu</option>
-                </select>
-                <select id="tPackVoice" aria-label="Voix" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold"></select>
-              </div>
-
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200/80 space-y-1.5">
-                <div class="flex items-center justify-between text-xs">
-                  <label for="tPackDefaultSpeed" class="font-semibold text-slate-700">Vitesse par défaut de ce texte</label>
-                  <span id="tPackDefaultSpeedVal" class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold tabular-nums">1.00×</span>
-                </div>
-                <input id="tPackDefaultSpeed" type="range" min="0.75" max="2" step="0.05" value="1" class="w-full accent-indigo-600 cursor-pointer h-2 bg-slate-200 rounded-lg" />
-              </div>
-
-              <textarea id="tPackText" rows="5" required placeholder="Collez le texte ici (vers par ligne ou paragraphe continu)..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-
-              <div id="tPackProgressWrap" class="hidden space-y-1.5">
-                <div class="flex items-center justify-between text-[11px] font-semibold text-indigo-700">
-                  <span id="tPackProgressText">Génération audio...</span>
-                  <span id="tPackProgressPct">0%</span>
-                </div>
-                <div class="h-1.5 rounded-full bg-indigo-100 overflow-hidden">
-                  <div id="tPackProgressBar" class="h-full bg-indigo-600 transition-all duration-200" style="width: 0%"></div>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                  <input id="tPackAutoAudio" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded" />
-                  <span>Générer voix naturelle (Cloudflare)</span>
-                </label>
-                <div class="flex flex-wrap items-center gap-2">
-                  <button id="btnPreviewTts" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition">
-                    Écouter extrait
-                  </button>
-                  <button id="btnTestPackPreview" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-bold transition">
-                    Tester avant publication
-                  </button>
-                  <button id="btnSubmitAddPack" type="submit" class="min-h-[38px] px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                    Publier
-                  </button>
-                </div>
-              </div>
-            </form>
-
-            <!-- Creator 2: Quran Tartil Importer -->
-            <form id="teacherAddQuranForm" class="hidden p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div>
-                  <label for="qSurahSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Sourate</label>
-                  <select id="qSurahSelect" required class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold"></select>
-                </div>
-                <div>
-                  <label for="qQariSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Récitant (Tartil)</label>
-                  <select id="qQariSelect" required class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold"></select>
-                </div>
-              </div>
-              <div class="grid grid-cols-3 gap-2">
-                <div>
-                  <label for="qAyahFrom" class="block text-[11px] font-bold text-slate-600 mb-1">Verset début</label>
-                  <input id="qAyahFrom" type="number" min="1" value="1" required class="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold" />
-                </div>
-                <div>
-                  <label for="qAyahTo" class="block text-[11px] font-bold text-slate-600 mb-1">Verset fin</label>
-                  <input id="qAyahTo" type="number" min="1" value="7" required class="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold" />
-                </div>
-                <div>
-                  <label for="qPackLevel" class="block text-[11px] font-bold text-slate-600 mb-1">Niveau</label>
-                  <input id="qPackLevel" type="text" placeholder="ex: Coran" value="Coran" class="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white" />
-                </div>
-              </div>
-
-              <div class="p-2.5 rounded-xl bg-white border border-slate-200/80 space-y-2">
-                <div class="flex items-center justify-between text-xs">
-                  <label for="qPackDefaultSpeed" class="font-semibold text-slate-700">Vitesse par défaut de cette sourate</label>
-                  <span id="qPackDefaultSpeedVal" class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold tabular-nums">1.00×</span>
-                </div>
-                <input id="qPackDefaultSpeed" type="range" min="0.75" max="2" step="0.05" value="1" class="w-full accent-indigo-600 cursor-pointer h-2 bg-slate-200 rounded-lg" />
-                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer pt-1">
-                  <input id="qOptionalBasmalah" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded" />
-                  <span>Afficher Bismillah au début (optionnelle à la récitation)</span>
-                </label>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <span class="text-[11px] text-slate-500">Texte Uthmani + Tartil officiel (0 stockage Supabase)</span>
-                <div class="flex flex-wrap items-center gap-2">
-                  <button id="btnPreviewQuran" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition">
-                    Écouter 1er verset
-                  </button>
-                  <button id="btnTestQuranPreview" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-bold transition">
-                    Tester avant publication
-                  </button>
-                  <button id="btnSubmitAddQuran" type="submit" class="min-h-[38px] px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                    Charger &amp; Publier
-                  </button>
-                </div>
-              </div>
-            </form>
-
-            <div id="tCloudPacksList" class="space-y-1.5 pt-2 border-t border-slate-100"></div>
           </div>
 
           <!-- Tab: Security, Qari & Storage -->
-          <div id="tTabSecurity" class="hidden max-w-2xl mx-auto space-y-4">
-            <form id="teacherAudioSettingsForm" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
-              <div class="font-bold text-slate-800">Audio, Qari par défaut &amp; Nettoyage Supabase</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="tDefaultQari" class="block text-[11px] font-bold text-slate-600 mb-1">Qari par défaut (Coran Tartil)</label>
-                  <select id="tDefaultQari" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold"></select>
+          <div id="tTabSecurity" class="hidden max-w-3xl mx-auto space-y-4">
+            <form id="teacherAudioSettingsForm" class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-2xs space-y-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                 </div>
                 <div>
-                  <label for="tAudioRetention" class="block text-[11px] font-bold text-slate-600 mb-1">Rétention audio TTS (nb max de textes)</label>
-                  <input id="tAudioRetention" type="number" min="1" max="200" value="15" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold" />
+                  <div class="text-xs font-bold text-slate-900">Audio, Qari par défaut &amp; Nettoyage Supabase</div>
+                  <div class="text-[11px] text-slate-500">Gestion automatique du stockage audio</div>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="tDefaultQari" class="block text-[11px] font-semibold text-slate-600 mb-1">Qari par défaut (Coran Tartil)</label>
+                  <select id="tDefaultQari" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 font-semibold"></select>
+                </div>
+                <div>
+                  <label for="tAudioRetention" class="block text-[11px] font-semibold text-slate-600 mb-1">Rétention audio TTS (nb max de textes)</label>
+                  <input id="tAudioRetention" type="number" min="1" max="200" value="15" class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 font-semibold" />
                 </div>
               </div>
               <p class="text-[11px] text-slate-500 leading-snug">Les audios des textes plus anciens au-delà de cette limite sont effacés automatiquement de Supabase lors des nouvelles publications.</p>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <button id="btnPruneAudioNow" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                <button id="btnPruneAudioNow" type="button" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
                   Nettoyer anciens audios
                 </button>
-                <button type="submit" class="min-h-[40px] px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                <button type="submit" class="min-h-[40px] px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
                   Enregistrer
                 </button>
               </div>
             </form>
 
-            <form id="teacherChangePinForm" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
-              <div class="font-bold text-slate-800">Modifier le mot de passe Parent / Enseignant</div>
-              <div class="flex gap-2 items-center">
-                <input id="tNewPin" type="password" minlength="4" required placeholder="Nouveau mot de passe (4+ car.)" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                <button type="submit" class="min-h-[42px] px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-bold transition">Modifier</button>
+            <form id="teacherChangePinForm" class="p-5 rounded-2xl bg-white border border-slate-200/70 shadow-2xs space-y-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">Mot de passe Parent / Enseignant</div>
+                  <div class="text-[11px] text-slate-500">Modifie le code d'accès à cet espace</div>
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+                <input id="tNewPin" type="password" minlength="4" required placeholder="Nouveau mot de passe (4+ car.)" class="flex-1 min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-[#f5f5f7]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button type="submit" class="min-h-[42px] px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-semibold transition">Modifier</button>
               </div>
             </form>
 
-            <div class="pt-1 flex justify-end">
-              <button id="btnAdminLogout" type="button" class="min-h-[40px] px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
-                Verrouiller la session Admin
+            <div class="p-4 rounded-2xl bg-white border border-slate-200/70 shadow-2xs flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-slate-900">Session administrateur</div>
+                <div class="text-[11px] text-slate-500">Revenir à l'affichage standard de l'élève</div>
+              </div>
+              <button id="btnAdminLogout" type="button" class="min-h-[40px] px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                Verrouiller
               </button>
             </div>
           </div>
@@ -1453,18 +1531,12 @@
       btnLoopSegment: document.getElementById('btnLoopSegment'),
       loopKnob: document.getElementById('loopKnob'),
       voiceToneSelect: document.getElementById('voiceToneSelect'),
-      lblVoiceTone: document.getElementById('lblVoiceTone'),
-      optToneRecitation: document.getElementById('optToneRecitation'),
-      optToneStory: document.getElementById('optToneStory'),
-      speedSlider: document.getElementById('speedSlider'),
-      speedSliderVal: document.getElementById('speedSliderVal'),
       segmentsList: document.getElementById('segmentsList'),
       btnGoToRecite: document.getElementById('btnGoToRecite'),
       labelGoToRecite: document.getElementById('labelGoToRecite'),
       btnToggleMic: document.getElementById('btnToggleMic'),
       labelToggleMic: document.getElementById('labelToggleMic'),
       btnManualHint: document.getElementById('btnManualHint'),
-      btnSkipWord: document.getElementById('btnSkipWord'),
       btnResetRecite: document.getElementById('btnResetRecite'),
       btnReciteVisible: document.getElementById('btnReciteVisible'),
       btnReciteInitials: document.getElementById('btnReciteInitials'),
@@ -1502,34 +1574,6 @@
       gradeReviewText: document.getElementById('gradeReviewText'),
       btnBackToListen: document.getElementById('btnBackToListen'),
       btnRetryRecite: document.getElementById('btnRetryRecite'),
-      lblSettingsTitle: document.getElementById('lblSettingsTitle'),
-      lblSecPack: document.getElementById('lblSecPack'),
-      lblLoadJson: document.getElementById('lblLoadJson'),
-      lblSecListen: document.getElementById('lblSecListen'),
-      lblSpeed: document.getElementById('lblSpeed'),
-      lblLoop: document.getElementById('lblLoop'),
-      lblDisplay: document.getElementById('lblDisplay'),
-      lblMaskVisible: document.getElementById('lblMaskVisible'),
-      lblMaskInitials: document.getElementById('lblMaskInitials'),
-      lblMaskBlur: document.getElementById('lblMaskBlur'),
-      lblSecRepeat: document.getElementById('lblSecRepeat'),
-      lblRepeatRounds: document.getElementById('lblRepeatRounds'),
-      lblRepeatBlurStyle: document.getElementById('lblRepeatBlurStyle'),
-      optBlurGradual: document.getElementById('optBlurGradual'),
-      optBlurWords: document.getElementById('optBlurWords'),
-      lblRepeatAutoListen: document.getElementById('lblRepeatAutoListen'),
-      lblSecRecite: document.getElementById('lblSecRecite'),
-      lblPause: document.getElementById('lblPause'),
-      optPauseOff: document.getElementById('optPauseOff'),
-      lblHintMode: document.getElementById('lblHintMode'),
-      optHintBoth: document.getElementById('optHintBoth'),
-      optHintAudio: document.getElementById('optHintAudio'),
-      optHintVisual: document.getElementById('optHintVisual'),
-      lblStrictness: document.getElementById('lblStrictness'),
-      optStrictAccurate: document.getElementById('optStrictAccurate'),
-      optStrictForgiving: document.getElementById('optStrictForgiving'),
-      lblSecTest: document.getElementById('lblSecTest'),
-      lblHeard: document.getElementById('lblHeard'),
       toast: document.getElementById('toast')
     };
 
@@ -1552,7 +1596,7 @@
       el.btnResetRecite.setAttribute('aria-label', L.resetTitle);
       el.btnRepeatReset.title = L.resetTitle;
       el.btnRepeatReset.setAttribute('aria-label', L.resetTitle);
-      el.btnOpenSettings.setAttribute('aria-label', L.settingsTitle);
+      el.btnOpenSettings.setAttribute('aria-label', 'Réglages');
       el.btnOpenLibrary.title = L.libraryTitle;
       el.btnOpenLibrary.setAttribute('aria-label', L.libraryTitle);
       el.lblLibraryTitle.textContent = L.libraryTitle;
@@ -1564,42 +1608,7 @@
       el.btnReciteBlur.title = L.blur;
       el.btnReciteBlur.setAttribute('aria-label', L.blur);
 
-      el.lblSettingsTitle.textContent = L.settingsTitle;
-      el.lblSecPack.textContent = L.secPack;
-      el.lblLoadJson.textContent = L.loadJson;
-      el.btnDownloadJson.textContent = L.exportJson;
-      el.lblSecListen.textContent = L.secListen;
-      el.lblVoiceTone.textContent = L.voiceTone;
-      el.optToneRecitation.textContent = L.toneRecitation;
-      el.optToneStory.textContent = L.toneStory;
-      el.lblSpeed.textContent = L.speed;
       if (el.lblQuickSpeedTitle) el.lblQuickSpeedTitle.textContent = L.speed;
-      el.lblLoop.textContent = L.loop;
-      el.lblDisplay.textContent = L.display;
-      el.lblMaskVisible.textContent = L.visible;
-      el.lblMaskInitials.textContent = L.initials;
-      el.lblMaskBlur.textContent = L.blur;
-      el.lblSecRepeat.textContent = L.secRepeat;
-      el.lblRepeatRounds.textContent = L.repeatRounds;
-      el.lblRepeatBlurStyle.textContent = L.repeatBlurStyle;
-      el.optBlurGradual.textContent = L.blurGradual;
-      el.optBlurWords.textContent = L.blurWords;
-      el.lblRepeatAutoListen.textContent = L.repeatAutoListen;
-      el.lblSecRecite.textContent = L.secRecite;
-      el.lblPause.textContent = L.pause;
-      el.optPauseOff.textContent = L.pauseOff;
-      el.lblHintMode.textContent = L.hintMode;
-      el.optHintBoth.textContent = L.hintBoth;
-      el.optHintAudio.textContent = L.hintAudio;
-      el.optHintVisual.textContent = L.hintVisual;
-      el.lblStrictness.textContent = L.strictness;
-      el.optStrictAccurate.textContent = L.strictAccurate;
-      el.optStrictForgiving.textContent = L.strictForgiving;
-      el.btnSkipWord.textContent = L.skipWord;
-      el.lblSecTest.textContent = L.secTest;
-      el.testSpeechInput.placeholder = L.testPlaceholder;
-      el.btnTestGo.textContent = L.testGo;
-      el.lblHeard.textContent = L.heard;
 
       el.lblStatOk.textContent = L.statOk;
       el.lblStatHint.textContent = L.statHint;
@@ -1607,7 +1616,7 @@
       el.btnBackToListen.textContent = L.listenAgain;
       el.btnRetryRecite.textContent = L.tryAgain;
 
-      // Localize Student Login Dialog (Admin Studio stays French!)
+      // Localize Student Login Dialog (Settings & Admin Studio stay French!)
       const loginTitle = document.getElementById('studentLoginTitle');
       const lblLoginName = document.getElementById('lblLoginName');
       const loginNameIn = document.getElementById('studentLoginName');
@@ -1627,7 +1636,7 @@
       if (btnConfirmGuest) btnConfirmGuest.textContent = L.loginGuestConfirm;
       if (loginBox) loginBox.dir = rtl ? 'rtl' : 'ltr';
 
-      el.settingsBody.dir = rtl ? 'rtl' : 'ltr';
+      el.settingsBody.dir = 'ltr';
       el.libraryBody.dir = rtl ? 'rtl' : 'ltr';
       el.gradeModalBox.dir = rtl ? 'rtl' : 'ltr';
 
@@ -1687,7 +1696,6 @@
         }
         if (p.maskMode) {
           state.maskMode = p.maskMode;
-          updateMaskButtons();
         }
         if (p.reciteMaskMode) {
           state.reciteMaskMode = p.reciteMaskMode;
@@ -2156,15 +2164,15 @@
         const segEl = document.createElement(layout === 'prose' ? 'span' : 'p');
         if (seg.optional) {
           segEl.className = isActive
-            ? 'cursor-pointer rounded-xl px-3 py-1.5 text-center text-slate-600 text-base pb-2 mb-2 border-b border-slate-100 phrase-fluid-active transition'
+            ? 'cursor-pointer rounded-xl px-3 py-1.5 text-center text-slate-700 text-base pb-2 mb-2 border-b border-slate-100 segment-playing transition'
             : 'cursor-pointer rounded-xl px-3 py-1.5 text-center text-slate-500 text-base pb-2 mb-2 border-b border-slate-100 hover:bg-slate-50 transition';
         } else if (layout === 'prose') {
           segEl.className = isActive
-            ? 'cursor-pointer rounded-lg px-1.5 py-0.5 phrase-fluid-active font-medium transition'
+            ? 'cursor-pointer rounded-lg px-1.5 py-0.5 segment-playing font-medium transition'
             : 'cursor-pointer rounded px-0.5 hover:bg-slate-100/70 active:bg-slate-100 transition';
         } else {
           segEl.className = isActive
-            ? 'cursor-pointer rounded-xl px-3 py-1 -mx-3 phrase-fluid-active font-medium transition'
+            ? 'cursor-pointer rounded-xl px-3 py-1 -mx-3 segment-playing font-medium transition'
             : 'cursor-pointer rounded-xl px-3 py-1 -mx-3 hover:bg-slate-50 active:bg-slate-100/80 transition';
         }
 
@@ -3248,7 +3256,7 @@
     // ==================== MODE & SETTINGS SYNC ====================
     function switchMode(mode) {
       state.mode = mode;
-      const activeCls = 'tab-pill tab-pill-active px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-indigo-700 shadow-sm shrink-0';
+      const activeCls = 'tab-pill px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-white text-indigo-700 shadow-sm shrink-0';
       const idleCls = 'tab-pill px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-500 hover:text-slate-900 shrink-0';
 
       if (mode !== 'listen') stopAudio();
@@ -3302,14 +3310,6 @@
         el.repeatAutoListenKnob.classList.add('translate-x-0.5');
         el.repeatAutoListenKnob.classList.remove('translate-x-5');
       }
-    }
-
-    function updateMaskButtons() {
-      document.querySelectorAll('.mask-btn').forEach((b) => {
-        b.className = b.dataset.mask === state.maskMode
-          ? 'mask-btn py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm'
-          : 'mask-btn py-1.5 rounded-lg text-xs font-bold text-slate-600';
-      });
     }
 
     function updateReciteMaskButtons() {
@@ -3437,8 +3437,6 @@
       if (el.quickSpeedLabel) el.quickSpeedLabel.textContent = formatSpeedPill(spd);
       if (el.quickSpeedMenuVal) el.quickSpeedMenuVal.textContent = fullLabel;
       if (el.quickSpeedSlider) el.quickSpeedSlider.value = String(spd);
-      if (el.speedSlider) el.speedSlider.value = String(spd);
-      if (el.speedSliderVal) el.speedSliderVal.textContent = fullLabel;
     }
 
     function hideQuickSpeedMenu() {
@@ -3534,24 +3532,6 @@
       savePrefs();
     });
 
-    if (el.speedSlider) {
-      el.speedSlider.addEventListener('input', (e) => {
-        setPlaybackSpeed(e.target.value, false);
-      });
-      el.speedSlider.addEventListener('change', (e) => {
-        setPlaybackSpeed(e.target.value, true);
-      });
-    }
-
-    document.querySelectorAll('.mask-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.maskMode = btn.dataset.mask;
-        updateMaskButtons();
-        renderSegments();
-        savePrefs();
-      });
-    });
-
     document.querySelectorAll('.recite-mask-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.reciteMaskMode = btn.dataset.reciteMask;
@@ -3569,19 +3549,6 @@
     el.btnManualHint.addEventListener('click', () => {
       if (!state.reciteStartTs) state.reciteStartTs = Date.now();
       triggerHint();
-    });
-
-    el.btnSkipWord.addEventListener('click', () => {
-      if (state.finished || state.cursor >= state.words.length) return;
-      if (!state.reciteStartTs) state.reciteStartTs = Date.now();
-      state.words[state.cursor].status = 'skipped';
-      state.cursor++;
-      state.lastProgressTs = Date.now();
-      el.hintBanner.classList.add('hidden');
-      renderReciteBoard();
-      updateReciteCounters();
-      closeSettings();
-      if (state.cursor >= state.words.length) finishAndGrade();
     });
 
     el.btnResetRecite.addEventListener('click', resetRecitation);
@@ -3954,20 +3921,34 @@
       if (panel) {
         panel.className = isFull
           ? 'bg-white h-full w-full overflow-hidden flex flex-col'
-          : 'bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]';
+          : 'bg-white rounded-3xl border border-slate-200/80 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]';
       }
+      const refreshBtn = document.getElementById('btnRefreshTeacherDash');
+      if (refreshBtn) refreshBtn.classList.toggle('hidden', !isFull);
     }
+
+    const TEACHER_TAB_META = {
+      dashboard: { title: 'Tableau de bord', subtitle: 'Résultats, comparaisons et statistiques' },
+      students: { title: 'Gestion des élèves', subtitle: 'Comptes, identifiants et mots de passe' },
+      packs: { title: 'Textes & Audio', subtitle: 'Création TTS, Coran Tartil et catalogue' },
+      security: { title: 'Sécurité & Audio', subtitle: 'Qari par défaut, rétention et mot de passe' }
+    };
 
     function switchTeacherTab(tab) {
       document.querySelectorAll('.t-tab-btn').forEach((b) => {
         b.className = b.dataset.tTab === tab
-          ? 't-tab-btn w-12 h-12 rounded-2xl flex items-center justify-center bg-indigo-600 text-white shadow-xs transition active:scale-95'
-          : 't-tab-btn w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:bg-slate-200/70 transition active:scale-95';
+          ? 't-tab-btn w-11 h-11 rounded-2xl flex items-center justify-center bg-indigo-600 text-white shadow-xs transition active:scale-95'
+          : 't-tab-btn w-11 h-11 rounded-2xl flex items-center justify-center text-slate-500 hover:bg-slate-100 transition active:scale-95';
       });
       document.getElementById('tTabDashboard').classList.toggle('hidden', tab !== 'dashboard');
       document.getElementById('tTabStudents').classList.toggle('hidden', tab !== 'students');
       document.getElementById('tTabPacks').classList.toggle('hidden', tab !== 'packs');
       document.getElementById('tTabSecurity').classList.toggle('hidden', tab !== 'security');
+      const meta = TEACHER_TAB_META[tab] || TEACHER_TAB_META.dashboard;
+      const hTitle = document.getElementById('teacherHeaderTitle');
+      const hSub = document.getElementById('teacherHeaderSubtitle');
+      if (hTitle) hTitle.textContent = meta.title;
+      if (hSub) hSub.textContent = meta.subtitle;
     }
 
     function formatShortFrDate(iso) {
@@ -4192,48 +4173,75 @@
         packTitleMap
       );
 
-      // 1. Render 4 KPI Cards
+      // 1. Render 4 KPI Cards with Lucide icons
       const kpiWrap = document.getElementById('tDashKpis');
       kpiWrap.innerHTML = '';
+      const makeSvgIcon = (paths, cls = 'w-4 h-4') => {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', cls);
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.innerHTML = paths;
+        return svg;
+      };
       const kpiCards = [
         {
           label: 'Élèves inscrits',
           value: String(model.kpis.totalStudents),
           sub: `${model.kpis.activeStudents} actif${model.kpis.activeStudents > 1 ? 's' : ''}`,
-          tone: 'text-slate-900'
+          tone: 'text-slate-900',
+          iconBg: 'bg-slate-100 text-slate-600',
+          icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'
         },
         {
           label: 'Récitations',
           value: String(model.kpis.totalAttempts),
           sub: model.kpis.totalDurationSec > 0 ? `Temps : ${formatDurationFr(model.kpis.totalDurationSec)}` : 'Essais enregistrés',
-          tone: 'text-indigo-700'
+          tone: 'text-indigo-700',
+          iconBg: 'bg-indigo-50 text-indigo-600',
+          icon: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>'
         },
         {
           label: 'Moyenne globale',
           value: model.kpis.totalAttempts > 0 ? `${model.kpis.classAvg}%` : '—',
           sub: model.kpis.totalAttempts > 0 ? `Réussite (≥75%) : ${model.kpis.passRatePct}%` : 'Aucune récitation',
-          tone: model.kpis.classAvg >= 80 ? 'text-emerald-700' : model.kpis.classAvg >= 60 ? 'text-indigo-700' : 'text-amber-700'
+          tone: model.kpis.classAvg >= 80 ? 'text-emerald-700' : model.kpis.classAvg >= 60 ? 'text-indigo-700' : 'text-amber-700',
+          iconBg: 'bg-emerald-50 text-emerald-600',
+          icon: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>'
         },
         {
           label: 'Meilleur élève',
           value: model.kpis.topStudent ? model.kpis.topStudent.name : '—',
           sub: model.kpis.topStudent ? `Moy ${model.kpis.topStudent.avgScore}% · Max ${model.kpis.topStudent.bestScore}%` : 'En attente de scores',
-          tone: 'text-emerald-700'
+          tone: 'text-emerald-700',
+          iconBg: 'bg-amber-50 text-amber-600',
+          icon: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>'
         }
       ];
       kpiCards.forEach((c) => {
         const card = document.createElement('div');
-        card.className = 'p-3 rounded-2xl bg-slate-50 border border-slate-200/80';
+        card.className = 'p-4 rounded-2xl bg-white border border-slate-200/70 shadow-2xs flex flex-col justify-between gap-2';
+        const head = document.createElement('div');
+        head.className = 'flex items-center justify-between gap-2';
         const lbl = document.createElement('div');
         lbl.className = 'text-[11px] font-semibold text-slate-500';
         lbl.textContent = c.label;
+        const iconBox = document.createElement('div');
+        iconBox.className = `w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${c.iconBg}`;
+        iconBox.appendChild(makeSvgIcon(c.icon, 'w-3.5 h-3.5'));
+        head.appendChild(lbl);
+        head.appendChild(iconBox);
         const val = document.createElement('div');
-        val.className = `text-lg font-extrabold mt-0.5 truncate ${c.tone}`;
+        val.className = `text-xl font-extrabold tracking-tight truncate ${c.tone}`;
         val.textContent = c.value;
         const sub = document.createElement('div');
-        sub.className = 'text-[11px] text-slate-500 mt-0.5 truncate';
+        sub.className = 'text-[11px] text-slate-500 truncate';
         sub.textContent = c.sub;
-        card.appendChild(lbl);
+        card.appendChild(head);
         card.appendChild(val);
         card.appendChild(sub);
         kpiWrap.appendChild(card);
@@ -4241,13 +4249,13 @@
 
       // 2. Render Student Score Comparison
       const avgHint = document.getElementById('tDashClassAvgHint');
-      avgHint.textContent = model.kpis.totalAttempts > 0 ? `Repère moyenne : ${model.kpis.classAvg}%` : '';
+      avgHint.textContent = model.kpis.totalAttempts > 0 ? `Moyenne : ${model.kpis.classAvg}%` : '';
 
       const cmpWrap = document.getElementById('tDashStudentComparison');
       cmpWrap.innerHTML = '';
       if (model.studentRows.length === 0) {
         const empty = document.createElement('div');
-        empty.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200/70 text-slate-500 italic text-center';
+        empty.className = 'p-4 rounded-xl bg-[#f5f5f7] text-slate-500 italic text-center';
         empty.textContent = 'Ajoutez des élèves dans l’onglet « Élèves » ou effectuez une récitation pour voir les comparaisons.';
         cmpWrap.appendChild(empty);
       } else {
@@ -4255,16 +4263,16 @@
         model.studentRows.forEach((r) => {
           if (r.attemptsCount > 0) rankCounter++;
           const card = document.createElement('div');
-          card.className = 'p-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-2';
+          card.className = 'p-3 rounded-xl bg-[#f5f5f7]/65 border border-slate-200/60 space-y-2';
 
           const top = document.createElement('div');
           top.className = 'flex items-center justify-between gap-2';
 
           const left = document.createElement('div');
-          left.className = 'flex items-center gap-2 min-w-0';
+          left.className = 'flex items-center gap-2.5 min-w-0';
           const badge = document.createElement('span');
           badge.className = r.attemptsCount === 0
-            ? 'w-6 h-6 rounded-lg bg-slate-100 text-slate-400 font-bold text-[11px] flex items-center justify-center shrink-0'
+            ? 'w-6 h-6 rounded-lg bg-slate-200/80 text-slate-500 font-bold text-[11px] flex items-center justify-center shrink-0'
             : rankCounter === 1
               ? 'w-6 h-6 rounded-lg bg-amber-100 text-amber-800 font-extrabold text-[11px] flex items-center justify-center shrink-0'
               : 'w-6 h-6 rounded-lg bg-indigo-50 text-indigo-700 font-extrabold text-[11px] flex items-center justify-center shrink-0';
@@ -4277,7 +4285,7 @@
           nm.textContent = r.displayName;
           const userTag = document.createElement('span');
           userTag.className = r.isGuest
-            ? 'px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px] font-semibold shrink-0'
+            ? 'px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-600 text-[10px] font-semibold shrink-0'
             : 'text-[11px] text-slate-400 truncate';
           userTag.textContent = r.isGuest ? 'Invités' : `@${r.username}`;
           nameBox.appendChild(nm);
@@ -4299,10 +4307,10 @@
             }
             const scoreLbl = document.createElement('span');
             scoreLbl.className = r.avgScore >= 85
-              ? 'font-extrabold text-emerald-700 text-sm'
+              ? 'font-extrabold text-emerald-700 text-sm tabular-nums'
               : r.avgScore >= 60
-                ? 'font-extrabold text-indigo-700 text-sm'
-                : 'font-extrabold text-amber-700 text-sm';
+                ? 'font-extrabold text-indigo-700 text-sm tabular-nums'
+                : 'font-extrabold text-amber-700 text-sm tabular-nums';
             scoreLbl.textContent = `${r.avgScore}%`;
             right.appendChild(scoreLbl);
           } else {
@@ -4318,7 +4326,7 @@
 
           // Visual comparison bar (avg bar + best tick + class average reference line)
           const track = document.createElement('div');
-          track.className = 'relative h-2.5 rounded-full bg-slate-100 overflow-visible';
+          track.className = 'relative h-2 rounded-full bg-slate-200/80 overflow-visible';
           const fill = document.createElement('div');
           const fillColor = r.avgScore >= 85 ? 'bg-emerald-500' : r.avgScore >= 60 ? 'bg-indigo-500' : 'bg-amber-500';
           fill.className = `h-full rounded-full transition-all duration-300 ${fillColor}`;
@@ -4328,14 +4336,14 @@
           if (r.attemptsCount > 0 && r.bestScore > r.avgScore) {
             const bestTick = document.createElement('div');
             bestTick.title = `Meilleur score : ${r.bestScore}%`;
-            bestTick.className = 'absolute -top-0.5 w-1 h-3.5 rounded-full bg-slate-900/75';
+            bestTick.className = 'absolute -top-0.5 w-1 h-3 rounded-full bg-slate-900/75';
             bestTick.style.left = `calc(${Math.min(99, r.bestScore)}% - 2px)`;
             track.appendChild(bestTick);
           }
           if (model.kpis.totalAttempts > 0) {
             const classLine = document.createElement('div');
             classLine.title = `Moyenne globale : ${model.kpis.classAvg}%`;
-            classLine.className = 'absolute -top-0.5 w-0.5 h-3.5 bg-slate-400/80';
+            classLine.className = 'absolute -top-0.5 w-0.5 h-3 bg-slate-400/90';
             classLine.style.left = `${Math.min(99, model.kpis.classAvg)}%`;
             track.appendChild(classLine);
           }
@@ -4345,7 +4353,7 @@
             const meta = document.createElement('div');
             meta.className = 'flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-slate-500';
             const durTxt = r.totalDurationSec > 0 ? ` · ${formatDurationFr(r.totalDurationSec)}` : '';
-            meta.textContent = `${r.attemptsCount} essai${r.attemptsCount > 1 ? 's' : ''} · Max : ${r.bestScore}% · Précision mots : ${r.wordAccuracyPct}% · Indices : ${r.totalHints}${durTxt} · Dernier : ${formatShortFrDate(r.lastAt)}`;
+            meta.textContent = `${r.attemptsCount} essai${r.attemptsCount > 1 ? 's' : ''} · Max : ${r.bestScore}% · Précision : ${r.wordAccuracyPct}% · Indices : ${r.totalHints}${durTxt} · ${formatShortFrDate(r.lastAt)}`;
             card.appendChild(meta);
           }
 
@@ -4358,13 +4366,13 @@
       packWrap.innerHTML = '';
       if (model.packStats.length === 0) {
         const empty = document.createElement('div');
-        empty.className = 'col-span-full p-3 rounded-xl bg-slate-50 text-slate-400 italic';
+        empty.className = 'col-span-full p-3 rounded-xl bg-[#f5f5f7] text-slate-400 italic';
         empty.textContent = 'Aucune statistique par texte pour ce filtre.';
         packWrap.appendChild(empty);
       } else {
         model.packStats.forEach((p) => {
           const item = document.createElement('div');
-          item.className = 'p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2';
+          item.className = 'p-3 rounded-xl bg-[#f5f5f7]/65 border border-slate-200/60 flex items-center justify-between gap-2';
           const info = document.createElement('div');
           info.className = 'min-w-0';
           const tEl = document.createElement('div');
@@ -4377,10 +4385,10 @@
           info.appendChild(sEl);
           const avgBadge = document.createElement('span');
           avgBadge.className = p.avgScore >= 85
-            ? 'px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-xs shrink-0'
+            ? 'px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-xs shrink-0 tabular-nums'
             : p.avgScore >= 60
-              ? 'px-2.5 py-1 rounded-xl bg-indigo-100 text-indigo-800 font-extrabold text-xs shrink-0'
-              : 'px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-xs shrink-0';
+              ? 'px-2.5 py-1 rounded-xl bg-indigo-100 text-indigo-800 font-extrabold text-xs shrink-0 tabular-nums'
+              : 'px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-xs shrink-0 tabular-nums';
           avgBadge.textContent = `${p.avgScore}%`;
           item.appendChild(info);
           item.appendChild(avgBadge);
@@ -4388,34 +4396,52 @@
         });
       }
 
-      // 4. Render Detailed Attempts History
+      // 4. Render Detailed Attempts History (zero emojis: Lucide micro-icons)
       const attList = document.getElementById('tAttemptsList');
       attList.innerHTML = '';
       if (model.filteredAttempts.length === 0) {
-        attList.innerHTML = '<div class="p-3 rounded-xl bg-slate-50 text-slate-400 italic">Aucun score enregistré pour ce filtre.</div>';
+        attList.innerHTML = '<div class="p-3 rounded-xl bg-[#f5f5f7] text-slate-400 italic">Aucun score enregistré pour ce filtre.</div>';
       } else {
+        const makeMetricChip = (iconPaths, iconColor, count) => {
+          const span = document.createElement('span');
+          span.className = 'inline-flex items-center gap-1';
+          span.appendChild(makeSvgIcon(iconPaths, `w-3 h-3 ${iconColor} shrink-0`));
+          span.appendChild(document.createTextNode(String(count)));
+          return span;
+        };
+
         model.filteredAttempts.slice(0, 40).forEach((a) => {
           const row = document.createElement('div');
-          row.className = 'p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-2';
+          row.className = 'p-3 rounded-xl bg-[#f5f5f7]/65 border border-slate-200/60 flex items-center justify-between gap-2.5';
           const left = document.createElement('div');
-          left.className = 'min-w-0';
+          left.className = 'min-w-0 space-y-1';
           const titleLine = document.createElement('div');
-          titleLine.className = 'font-semibold text-slate-800 truncate';
+          titleLine.className = 'font-semibold text-slate-900 truncate';
           const sDisplay = (!a.student_id && (!a.student_name || a.student_name === 'Guest')) ? 'Invité' : a.student_name;
           titleLine.textContent = `${sDisplay} · ${packTitleMap[a.pack_id] || a.pack_id}`;
+
           const subLine = document.createElement('div');
-          subLine.className = 'text-[11px] text-slate-500';
-          const durTxt = a.duration_seconds > 0 ? ` · ${formatDurationFr(a.duration_seconds)}` : '';
-          subLine.textContent = `✓ ${a.correct_words || 0} · 💡 ${a.hinted_words || 0} · ✗ ${a.missed_words || 0}${durTxt} · ${formatShortFrDate(a.created_at)}`;
+          subLine.className = 'flex flex-wrap items-center gap-2 text-[11px] text-slate-500';
+          subLine.appendChild(makeMetricChip('<polyline points="20 6 9 17 4 12"/>', 'text-emerald-600', a.correct_words || 0));
+          subLine.appendChild(makeMetricChip('<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>', 'text-amber-500', a.hinted_words || 0));
+          subLine.appendChild(makeMetricChip('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', 'text-rose-500', a.missed_words || 0));
+          if (a.duration_seconds > 0) {
+            subLine.appendChild(makeMetricChip('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>', 'text-slate-400', formatDurationFr(a.duration_seconds)));
+          }
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'text-slate-400';
+          dateSpan.textContent = formatShortFrDate(a.created_at);
+          subLine.appendChild(dateSpan);
+
           left.appendChild(titleLine);
           left.appendChild(subLine);
 
           const right = document.createElement('span');
           right.className = a.score >= 85
-            ? 'px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold shrink-0'
+            ? 'px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold shrink-0 tabular-nums'
             : a.score >= 60
-              ? 'px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 font-extrabold shrink-0'
-              : 'px-2 py-0.5 rounded-lg bg-rose-100 text-rose-800 font-extrabold shrink-0';
+              ? 'px-2.5 py-1 rounded-xl bg-indigo-100 text-indigo-800 font-extrabold shrink-0 tabular-nums'
+              : 'px-2.5 py-1 rounded-xl bg-rose-100 text-rose-800 font-extrabold shrink-0 tabular-nums';
           right.textContent = `${a.score}%`;
           row.appendChild(left);
           row.appendChild(right);
@@ -4721,64 +4747,137 @@
         const stCountEl = document.getElementById('tStudentsCount');
         if (stCountEl) stCountEl.textContent = `${students.length} élève${students.length > 1 ? 's' : ''}`;
 
+        const makeRowIcon = (paths, cls = 'w-3.5 h-3.5') => {
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('class', cls);
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.innerHTML = paths;
+          return svg;
+        };
+
         const stList = document.getElementById('tStudentsList');
         stList.innerHTML = '';
         if (students.length === 0) {
-          stList.innerHTML = '<div class="p-3 rounded-xl bg-slate-50 text-slate-400 italic">Aucun élève enregistré pour le moment.</div>';
+          stList.innerHTML = '<div class="p-4 rounded-xl bg-[#f5f5f7] text-slate-400 italic text-center">Aucun élève enregistré pour le moment.</div>';
         } else {
           students.forEach((st) => {
             const stStat = statsById.get(st.id);
+            const displayLabel = st.display_name || st.name || '?';
             const row = document.createElement('div');
-            row.className = 'p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2';
+            row.className = 'p-3 rounded-xl bg-[#f5f5f7]/65 border border-slate-200/60 flex items-center justify-between gap-2.5';
+
+            const leftWrap = document.createElement('div');
+            leftWrap.className = 'flex items-center gap-2.5 min-w-0';
+            const avatar = document.createElement('span');
+            avatar.className = 'w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center shrink-0 uppercase';
+            avatar.textContent = String(displayLabel).trim().slice(0, 1) || '?';
+
             const info = document.createElement('div');
             info.className = 'min-w-0';
             const line1 = document.createElement('div');
             line1.className = 'font-bold text-slate-900 truncate';
-            line1.textContent = st.display_name || st.name;
+            line1.textContent = displayLabel;
             const line2 = document.createElement('div');
-            line2.className = 'text-[11px] text-slate-500';
+            line2.className = 'text-[11px] text-slate-500 truncate';
             const statTxt = (stStat && stStat.attemptsCount > 0)
               ? ` · ${stStat.attemptsCount} essai(s) · Moy ${stStat.avgScore}%`
               : ' · Aucun essai';
-            line2.textContent = `ID : ${st.name}${statTxt}`;
+            line2.textContent = `@${st.name}${statTxt}`;
             info.appendChild(line1);
             info.appendChild(line2);
+            leftWrap.appendChild(avatar);
+            leftWrap.appendChild(info);
+
+            const actions = document.createElement('div');
+            actions.className = 'flex items-center gap-1.5 shrink-0';
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.title = `Copier l'identifiant (${st.name})`;
+            copyBtn.setAttribute('aria-label', `Copier l'identifiant ${st.name}`);
+            copyBtn.className = 'w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200/80 text-slate-600 flex items-center justify-center transition active:scale-95';
+            copyBtn.appendChild(makeRowIcon('<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'));
+            copyBtn.addEventListener('click', () => {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(st.name).catch(() => {});
+              }
+              showTeacherFeedback(`Identifiant « ${st.name} » copié.`, 'info');
+            });
 
             const del = document.createElement('button');
             del.type = 'button';
-            del.className = 'px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] shrink-0';
-            del.textContent = 'Supprimer';
+            del.title = 'Supprimer';
+            del.setAttribute('aria-label', `Supprimer ${displayLabel}`);
+            del.className = 'w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 flex items-center justify-center transition active:scale-95';
+            del.appendChild(makeRowIcon('<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>'));
             del.addEventListener('click', async () => {
               const { error } = await state.sb.rpc('teacher_delete_student', { p_pin: state.teacherPin, p_student_id: st.id });
               if (error) {
                 showTeacherFeedback(error.message || 'Erreur lors de la suppression.', 'error');
                 return;
               }
-              showTeacherFeedback(`Élève « ${st.display_name || st.name} » supprimé.`, 'info');
+              showTeacherFeedback(`Élève « ${displayLabel} » supprimé.`, 'info');
               await loadTeacherData();
             });
-            row.appendChild(info);
-            row.appendChild(del);
+
+            actions.appendChild(copyBtn);
+            actions.appendChild(del);
+            row.appendChild(leftWrap);
+            row.appendChild(actions);
             stList.appendChild(row);
           });
         }
 
         const pkList = document.getElementById('tCloudPacksList');
         pkList.innerHTML = '';
+        if (state.cloudPacks.length === 0) {
+          pkList.innerHTML = '<div class="p-4 rounded-xl bg-[#f5f5f7] text-slate-400 italic text-center">Aucun texte publié sur Supabase.</div>';
+        }
         state.cloudPacks.forEach((pk) => {
           const row = document.createElement('div');
-          row.className = 'p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2';
+          row.className = 'p-3 rounded-xl bg-[#f5f5f7]/65 border border-slate-200/60 flex items-center justify-between gap-2.5';
+
+          const info = document.createElement('div');
+          info.className = 'min-w-0 space-y-0.5';
+          const titleLine = document.createElement('div');
+          titleLine.className = 'flex items-center gap-1.5 min-w-0';
+          const langBadge = document.createElement('span');
+          langBadge.className = 'px-1.5 py-0.5 rounded bg-white border border-slate-200/80 text-[10px] font-bold text-slate-600 shrink-0';
+          langBadge.textContent = (pk.language || 'fr').slice(0, 2).toUpperCase();
           const title = document.createElement('span');
-          title.className = 'font-bold text-slate-800 truncate';
+          title.className = 'font-bold text-slate-900 truncate';
+          title.textContent = pk.title;
+          titleLine.appendChild(langBadge);
+          titleLine.appendChild(title);
+
+          const metaLine = document.createElement('div');
+          metaLine.className = 'flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500';
           const pkToneVal = getPackTone(pk);
           const pkTone = pkToneVal === 'story' ? 'Narration' : (pkToneVal === 'tartil' ? 'Coran · Tartil' : 'Récitation');
           const pkLayout = getPackLayout(pk) === 'prose' ? 'Continu' : 'Vers';
-          const audioTag = (pk.segments || []).some((s) => s.audioUrl || s.audioBase64) ? ' · 🔊' : '';
-          title.textContent = `${(pk.language || 'fr').slice(0, 2).toUpperCase()} · ${pk.title} (${pkTone}, ${pkLayout})${audioTag}`;
+          metaLine.appendChild(document.createTextNode(`${pkTone} · ${pkLayout}`));
+          if ((pk.segments || []).some((s) => s.audioUrl || s.audioBase64)) {
+            const audioPill = document.createElement('span');
+            audioPill.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-semibold';
+            audioPill.appendChild(makeRowIcon('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>', 'w-3 h-3'));
+            audioPill.appendChild(document.createTextNode('Audio'));
+            metaLine.appendChild(audioPill);
+          }
+
+          info.appendChild(titleLine);
+          info.appendChild(metaLine);
+
           const del = document.createElement('button');
           del.type = 'button';
-          del.className = 'px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] shrink-0';
-          del.textContent = 'Supprimer';
+          del.title = 'Supprimer';
+          del.setAttribute('aria-label', `Supprimer ${pk.title}`);
+          del.className = 'w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 flex items-center justify-center shrink-0 transition active:scale-95';
+          del.appendChild(makeRowIcon('<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>'));
           del.addEventListener('click', async () => {
             await deletePackAudioFolder(pk.id);
             const { error } = await state.sb.rpc('teacher_delete_pack', { p_pin: state.teacherPin, p_pack_id: pk.id });
@@ -4790,7 +4889,7 @@
             await fetchCloudPacks();
             await loadTeacherData();
           });
-          row.appendChild(title);
+          row.appendChild(info);
           row.appendChild(del);
           pkList.appendChild(row);
         });
@@ -4866,13 +4965,13 @@
       if (quranForm) quranForm.classList.toggle('hidden', !isQuran);
       if (btnTts) {
         btnTts.className = !isQuran
-          ? 'min-h-[40px] px-3 py-1.5 rounded-xl bg-white text-slate-900 shadow-2xs text-xs font-bold transition'
-          : 'min-h-[40px] px-3 py-1.5 rounded-xl text-slate-600 hover:text-slate-900 text-xs font-semibold transition';
+          ? 'min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900 text-white shadow-2xs text-xs font-semibold transition flex items-center justify-center gap-2'
+          : 'min-h-[40px] px-3 py-1.5 rounded-xl text-slate-600 hover:text-slate-900 text-xs font-semibold transition flex items-center justify-center gap-2';
       }
       if (btnQuran) {
         btnQuran.className = isQuran
-          ? 'min-h-[40px] px-3 py-1.5 rounded-xl bg-white text-slate-900 shadow-2xs text-xs font-bold transition'
-          : 'min-h-[40px] px-3 py-1.5 rounded-xl text-slate-600 hover:text-slate-900 text-xs font-semibold transition';
+          ? 'min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900 text-white shadow-2xs text-xs font-semibold transition flex items-center justify-center gap-2'
+          : 'min-h-[40px] px-3 py-1.5 rounded-xl text-slate-600 hover:text-slate-900 text-xs font-semibold transition flex items-center justify-center gap-2';
       }
       if (isQuran) ensureSurahListLoaded();
     }
