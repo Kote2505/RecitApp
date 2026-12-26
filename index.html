@@ -237,11 +237,12 @@
           </svg>
         </button>
       </div>
-      <!-- 3 Language Filter Tabs -->
-      <div id="libraryLangTabs" class="px-3.5 pt-3 pb-1 grid grid-cols-3 gap-1.5 shrink-0" role="tablist" aria-label="Langue">
-        <button data-lib-lang="fr" type="button" role="tab" aria-selected="false" class="lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100 active:scale-95 transition">Français</button>
-        <button data-lib-lang="ar" type="button" role="tab" aria-selected="false" class="lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100 active:scale-95 transition">العربية</button>
-        <button data-lib-lang="en" type="button" role="tab" aria-selected="false" class="lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 hover:bg-slate-100 active:scale-95 transition">English</button>
+      <!-- 4 Compact Language Filter Pills: All | Fr | ع | En -->
+      <div id="libraryLangTabs" class="mx-3.5 mt-3 mb-1 p-1 rounded-xl bg-slate-200/70 grid grid-cols-4 gap-1 shrink-0" role="tablist" aria-label="Langue">
+        <button data-lib-lang="all" type="button" role="tab" aria-selected="true" class="lib-lang-tab min-h-[32px] px-2 py-1 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-2xs active:scale-95 transition">All</button>
+        <button data-lib-lang="fr" type="button" role="tab" aria-selected="false" class="lib-lang-tab min-h-[32px] px-2 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 active:scale-95 transition">Fr</button>
+        <button data-lib-lang="ar" type="button" role="tab" aria-selected="false" class="lib-lang-tab min-h-[32px] px-2 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 active:scale-95 transition">ع</button>
+        <button data-lib-lang="en" type="button" role="tab" aria-selected="false" class="lib-lang-tab min-h-[32px] px-2 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 active:scale-95 transition">En</button>
       </div>
       <div id="libraryBody" class="flex-1 overflow-y-auto p-3.5 space-y-3">
         <div id="libraryList" class="space-y-1.5"></div>
@@ -259,22 +260,44 @@
     <section id="listenView" role="tabpanel" class="flex-1 min-h-0 flex flex-col gap-3">
       <!-- Book-Style Reading Page -->
       <div class="flex-1 min-h-0 bg-white rounded-3xl border border-slate-200/75 shadow-xs flex flex-col overflow-hidden">
-        <!-- Row 1: Listen Mode Toolbar (Speed + Repeat X times per block) -->
-        <div class="shrink-0 px-3 sm:px-5 py-2 border-b border-slate-100 flex items-center justify-between gap-2 relative z-20">
-          <!-- Repeat-X-Times-Per-Block Pills -->
-          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/60 overflow-x-auto no-scrollbar" role="group" aria-label="Répéter chaque bloc">
-            <span class="hidden sm:inline px-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Boucle</span>
-            <button data-seg-repeat="1" type="button" title="Lire 1 fois puis suivant" class="seg-repeat-pill min-w-[34px] min-h-[30px] px-2 rounded-lg text-[11px] font-bold bg-white text-indigo-700 shadow-2xs transition active:scale-95">1×</button>
-            <button data-seg-repeat="2" type="button" title="Répéter 2 fois puis suivant" class="seg-repeat-pill min-w-[34px] min-h-[30px] px-2 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition active:scale-95">2×</button>
-            <button data-seg-repeat="3" type="button" title="Répéter 3 fois puis suivant" class="seg-repeat-pill min-w-[34px] min-h-[30px] px-2 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition active:scale-95">3×</button>
-            <button data-seg-repeat="5" type="button" title="Répéter 5 fois puis suivant" class="seg-repeat-pill min-w-[34px] min-h-[30px] px-2 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition active:scale-95">5×</button>
-            <button data-seg-repeat="inf" type="button" title="Répéter en boucle infinie" class="seg-repeat-pill min-w-[34px] min-h-[30px] px-2 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition active:scale-95">∞</button>
+        <!-- Row 1: Right-Aligned Icon Toolbar (Loop Drawer + Speed Drawer) -->
+        <div class="shrink-0 px-3 sm:px-5 py-1.5 border-b border-slate-100 flex items-center justify-end gap-1.5 relative z-20">
+          <!-- Loop Popover Drawer (2 loops: Line & Whole Text) -->
+          <div class="relative shrink-0">
+            <button id="btnListenLoop" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Boucle" title="Boucle (ligne &amp; texte)" class="min-h-[32px] px-2 rounded-xl bg-slate-100/90 hover:bg-slate-200/80 text-slate-700 active:scale-95 flex items-center justify-center gap-1 transition">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+              </svg>
+              <span id="listenLoopBadge" class="hidden text-[10px] font-bold tabular-nums"></span>
+            </button>
+            <div id="listenLoopMenu" class="hidden absolute right-0 top-full mt-1.5 w-64 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 shadow-xl p-3.5 z-30 space-y-3">
+              <div class="space-y-1.5">
+                <div id="lblLoopLine" class="text-[11px] font-semibold text-slate-500">Répéter chaque ligne</div>
+                <div class="grid grid-cols-5 gap-1 bg-slate-100 p-1 rounded-xl" role="group" aria-label="Répéter chaque ligne">
+                  <button data-seg-repeat="1" type="button" class="seg-repeat-pill min-h-[28px] rounded-lg text-[11px] font-bold bg-white text-indigo-700 shadow-2xs transition active:scale-95">1×</button>
+                  <button data-seg-repeat="2" type="button" class="seg-repeat-pill min-h-[28px] rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition active:scale-95">2×</button>
+                  <button data-seg-repeat="3" type="button" class="seg-repeat-pill min-h-[28px] rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition active:scale-95">3×</button>
+                  <button data-seg-repeat="5" type="button" class="seg-repeat-pill min-h-[28px] rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition active:scale-95">5×</button>
+                  <button data-seg-repeat="inf" type="button" class="seg-repeat-pill min-h-[28px] rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition active:scale-95">∞</button>
+                </div>
+              </div>
+              <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                <div id="lblLoopWhole" class="text-[11px] font-semibold text-slate-500">Répéter le texte entier</div>
+                <div class="grid grid-cols-5 gap-1 bg-slate-100 p-1 rounded-xl" role="group" aria-label="Répéter le texte entier">
+                  <button data-whole-repeat="1" type="button" class="whole-repeat-pill min-h-[28px] rounded-lg text-[11px] font-bold bg-white text-indigo-700 shadow-2xs transition active:scale-95">1×</button>
+                  <button data-whole-repeat="2" type="button" class="whole-repeat-pill min-h-[28px] rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition active:scale-95">2×</button>
+                  <button data-whole-repeat="3" type="button" class="whole-repeat-pill min-h-[28px] rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition active:scale-95">3×</button>
+                  <button data-whole-repeat="5" type="button" class="whole-repeat-pill min-h-[28px] rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition active:scale-95">5×</button>
+                  <button data-whole-repeat="inf" type="button" class="whole-repeat-pill min-h-[28px] rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition active:scale-95">∞</button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Speed Popover -->
           <div class="relative shrink-0">
-            <button id="btnQuickSpeed" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Vitesse" title="Vitesse" class="min-h-[36px] px-2.5 rounded-xl bg-slate-100/90 hover:bg-slate-200/80 text-slate-700 active:scale-95 flex items-center justify-center gap-1.5 transition">
-              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <button id="btnQuickSpeed" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Vitesse" title="Vitesse" class="min-h-[32px] px-2 rounded-xl bg-slate-100/90 hover:bg-slate-200/80 text-slate-700 active:scale-95 flex items-center justify-center gap-1 transition">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>
               </svg>
               <span id="quickSpeedLabel" class="text-[11px] font-semibold tabular-nums">1.0×</span>
@@ -331,35 +354,51 @@
     <!-- REPEAT VIEW (PROGRESSIVE BLUR LOOP) -->
     <section id="repeatView" role="tabpanel" class="hidden flex-1 min-h-0 flex flex-col gap-3 relative">
       <div class="flex-1 min-h-0 bg-white rounded-3xl border border-slate-200/75 shadow-xs flex flex-col overflow-hidden">
-        <!-- Row 1: Repeat Mode Toolbar (Rounds, Blur Style, Auto-Listen, Speed) -->
-        <div class="shrink-0 px-3 sm:px-5 py-2 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 relative z-20">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span id="repeatRoundBadge" class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-[11px] border border-indigo-100 tabular-nums">Tour 1 / 10</span>
-            <span id="repeatBlurBadge" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 font-bold text-[11px] tabular-nums">Flou 0%</span>
+        <!-- Row 1: Right-Aligned Icon Toolbar (Progress pills + Icon Drawers) -->
+        <div class="shrink-0 px-3 sm:px-5 py-1.5 border-b border-slate-100 flex items-center justify-end gap-1.5 relative z-20">
+          <span id="repeatRoundBadge" class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-[10px] sm:text-[11px] border border-indigo-100 tabular-nums">1 / 10</span>
+          <span id="repeatBlurBadge" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 font-bold text-[10px] sm:text-[11px] tabular-nums">0%</span>
 
-            <select id="quickRepeatRounds" aria-label="Nombre de tours" title="Tours jusqu'au flou total" class="min-h-[34px] px-2 py-1 rounded-xl border border-slate-200 bg-slate-50 text-[11px] font-semibold text-indigo-700 focus:outline-none">
-              <option value="5">5 tours</option>
-              <option value="8">8 tours</option>
-              <option value="10" selected>10 tours</option>
-              <option value="12">12 tours</option>
-              <option value="15">15 tours</option>
-            </select>
-
-            <select id="quickRepeatBlurStyle" aria-label="Type de flou" title="Type de flou" class="min-h-[34px] px-2 py-1 rounded-xl border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-700 focus:outline-none">
-              <option value="gradual" selected>Flou progressif</option>
-              <option value="words">Mots masqués</option>
-            </select>
-
-            <button id="btnQuickRepeatAutoListen" type="button" aria-pressed="false" title="Écouter le modèle avant chaque tour" class="min-h-[34px] px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-[11px] font-semibold flex items-center gap-1.5 transition active:scale-95">
-              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-              <span>Auto</span>
+          <!-- Rounds Drawer Icon -->
+          <div class="relative shrink-0">
+            <button id="btnRepeatRounds" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Nombre de tours" title="Nombre de tours" class="w-8 h-8 rounded-xl bg-slate-100/90 hover:bg-slate-200/80 text-slate-700 active:scale-95 flex items-center justify-center transition">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+              </svg>
             </button>
+            <div id="repeatRoundsMenu" class="hidden absolute right-0 top-full mt-1.5 w-44 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 shadow-xl p-1.5 z-30 space-y-0.5">
+              <div id="lblRepeatRoundsTitle" class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Tours</div>
+              <button data-repeat-rounds="5" type="button" class="repeat-round-opt w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition"></button>
+              <button data-repeat-rounds="8" type="button" class="repeat-round-opt w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition"></button>
+              <button data-repeat-rounds="10" type="button" class="repeat-round-opt w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition"></button>
+              <button data-repeat-rounds="12" type="button" class="repeat-round-opt w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition"></button>
+              <button data-repeat-rounds="15" type="button" class="repeat-round-opt w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition"></button>
+            </div>
           </div>
+
+          <!-- Blur Style Drawer Icon -->
+          <div class="relative shrink-0">
+            <button id="btnRepeatBlurStyle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Style de flou" title="Style de flou" class="w-8 h-8 rounded-xl bg-slate-100/90 hover:bg-slate-200/80 text-slate-700 active:scale-95 flex items-center justify-center transition">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>
+              </svg>
+            </button>
+            <div id="repeatBlurStyleMenu" class="hidden absolute right-0 top-full mt-1.5 w-48 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 shadow-xl p-1.5 z-30 space-y-0.5">
+              <div id="lblRepeatBlurTitle" class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Style</div>
+              <button data-blur-style="gradual" type="button" class="repeat-blur-opt w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition"></button>
+              <button data-blur-style="words" type="button" class="repeat-blur-opt w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition"></button>
+            </div>
+          </div>
+
+          <!-- Auto-Listen Icon Toggle -->
+          <button id="btnQuickRepeatAutoListen" type="button" aria-pressed="false" aria-label="Écoute auto avant chaque tour" title="Écoute auto avant chaque tour" class="w-8 h-8 rounded-xl border border-slate-200/80 bg-slate-100/90 text-slate-600 hover:text-slate-900 active:scale-95 flex items-center justify-center transition">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          </button>
 
           <!-- Repeat Quick Speed Popover -->
           <div class="relative shrink-0">
-            <button id="btnRepeatSpeed" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Vitesse" title="Vitesse" class="min-h-[34px] px-2.5 rounded-xl bg-slate-100/90 hover:bg-slate-200/80 text-slate-700 active:scale-95 flex items-center gap-1 transition">
-              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <button id="btnRepeatSpeed" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Vitesse" title="Vitesse" class="min-h-[32px] px-2 rounded-xl bg-slate-100/90 hover:bg-slate-200/80 text-slate-700 active:scale-95 flex items-center gap-1 transition">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>
               </svg>
               <span id="repeatSpeedLabel" class="text-[11px] font-semibold tabular-nums">1.0×</span>
@@ -423,34 +462,43 @@
 
       <!-- Clean Word Board Card -->
       <div class="flex-1 min-h-0 bg-white rounded-3xl border border-slate-200/75 shadow-xs flex flex-col overflow-hidden">
-        <!-- Row 1: Recite Mode Toolbar (Progress, Pause-Hint Dropdown, Visibility Icons) -->
-        <div class="shrink-0 px-3 sm:px-5 py-2 border-b border-slate-100 flex items-center justify-between gap-2 relative z-20">
-          <div class="flex items-center gap-2">
-            <span id="progressCounter" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold text-[11px] tabular-nums">0 / 0</span>
-            <select id="pauseSelect" aria-label="Indice silencieux" title="Délai avant indice automatique" class="min-h-[34px] px-2 py-1 rounded-xl border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-700 focus:outline-none">
-              <option value="1.5">Indice 1.5s</option>
-              <option value="2">Indice 2s</option>
-              <option value="3" selected>Indice 3s</option>
-              <option value="4">Indice 4s</option>
-              <option value="5">Indice 5s</option>
-              <option value="0">Sans indice</option>
-            </select>
+        <!-- Row 1: Right-Aligned Icon Toolbar (Progress, Custom Localized Hint Delay Popover, Compact Visibility Icons) -->
+        <div class="shrink-0 px-3 sm:px-5 py-1.5 border-b border-slate-100 flex items-center justify-end gap-1.5 relative z-20">
+          <span id="progressCounter" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold text-[10px] sm:text-[11px] tabular-nums">0 / 0</span>
+
+          <!-- Custom Design-System Hint Delay Dropdown Popover (localized AR/FR/EN) -->
+          <div class="relative shrink-0">
+            <button id="btnPauseHint" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Délai avant indice" title="Délai avant indice" class="min-h-[32px] px-2 rounded-xl bg-slate-100/90 hover:bg-slate-200/80 text-slate-700 active:scale-95 flex items-center gap-1 transition">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span id="pauseHintLabel" class="text-[11px] font-semibold tabular-nums">3s</span>
+            </button>
+            <div id="pauseHintMenu" class="hidden absolute right-0 top-full mt-1.5 w-48 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 shadow-xl p-1.5 z-30 space-y-0.5">
+              <div id="lblPauseHintTitle" class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Indice</div>
+              <button data-pause-val="1.5" type="button" class="pause-hint-opt w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition"></button>
+              <button data-pause-val="2" type="button" class="pause-hint-opt w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition"></button>
+              <button data-pause-val="3" type="button" class="pause-hint-opt w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition"></button>
+              <button data-pause-val="4" type="button" class="pause-hint-opt w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition"></button>
+              <button data-pause-val="5" type="button" class="pause-hint-opt w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition"></button>
+              <button data-pause-val="0" type="button" class="pause-hint-opt w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition"></button>
+            </div>
           </div>
 
-          <!-- Visibility Toggle Icons: Visible | 1st Letter | Blur -->
-          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/70" role="group" aria-label="Text visibility">
-            <button data-recite-mask="visible" id="btnReciteVisible" type="button" title="Visible" aria-label="Visible" class="recite-mask-btn w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-900 active:scale-95 transition">
-              <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Compact Visibility Toggle Icons: Visible | 1st Letter | Blur -->
+          <div class="flex items-center gap-0.5 bg-slate-100 p-0.5 rounded-lg border border-slate-200/70" role="group" aria-label="Text visibility">
+            <button data-recite-mask="visible" id="btnReciteVisible" type="button" title="Visible" aria-label="Visible" class="recite-mask-btn w-7 h-7 rounded-md flex items-center justify-center text-slate-500 hover:text-slate-900 active:scale-95 transition">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>
               </svg>
             </button>
-            <button data-recite-mask="initials" id="btnReciteInitials" type="button" title="1re lettre" aria-label="1re lettre" class="recite-mask-btn w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-900 active:scale-95 transition">
-              <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <button data-recite-mask="initials" id="btnReciteInitials" type="button" title="1re lettre" aria-label="1re lettre" class="recite-mask-btn w-7 h-7 rounded-md flex items-center justify-center text-slate-500 hover:text-slate-900 active:scale-95 transition">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/>
               </svg>
             </button>
-            <button data-recite-mask="blur" id="btnReciteBlur" type="button" title="Flou" aria-label="Flou" class="recite-mask-btn w-9 h-9 rounded-lg flex items-center justify-center bg-white text-indigo-700 shadow-sm active:scale-95 transition">
-              <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <button data-recite-mask="blur" id="btnReciteBlur" type="button" title="Flou" aria-label="Flou" class="recite-mask-btn w-7 h-7 rounded-md flex items-center justify-center bg-white text-indigo-700 shadow-2xs active:scale-95 transition">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>
               </svg>
             </button>
@@ -1478,6 +1526,8 @@
       repeatAutoListen: false,
       segmentRepeatCount: 1, // 1 | 2 | 3 | 5 | 'inf'
       segmentRepeatDone: 0,
+      wholeRepeatCount: 1, // 1 | 2 | 3 | 5 | 'inf'
+      wholeRepeatDone: 0,
       arabicSttLang: 'ar-SA',
       repeatWords: [],
       repeatCursor: 0,
@@ -1506,6 +1556,11 @@
       langBadge: document.getElementById('langBadge'),
       packTitle: document.getElementById('packTitle'),
       headerStudentName: document.getElementById('headerStudentName'),
+      btnListenLoop: document.getElementById('btnListenLoop'),
+      listenLoopBadge: document.getElementById('listenLoopBadge'),
+      listenLoopMenu: document.getElementById('listenLoopMenu'),
+      lblLoopLine: document.getElementById('lblLoopLine'),
+      lblLoopWhole: document.getElementById('lblLoopWhole'),
       btnQuickSpeed: document.getElementById('btnQuickSpeed'),
       quickSpeedLabel: document.getElementById('quickSpeedLabel'),
       quickSpeedMenu: document.getElementById('quickSpeedMenu'),
@@ -1514,14 +1569,22 @@
       lblQuickSpeedTitle: document.getElementById('lblQuickSpeedTitle'),
       listenStatusDot: document.getElementById('listenStatusDot'),
       listenStatusText: document.getElementById('listenStatusText'),
+      btnRepeatRounds: document.getElementById('btnRepeatRounds'),
+      repeatRoundsMenu: document.getElementById('repeatRoundsMenu'),
+      lblRepeatRoundsTitle: document.getElementById('lblRepeatRoundsTitle'),
+      btnRepeatBlurStyle: document.getElementById('btnRepeatBlurStyle'),
+      repeatBlurStyleMenu: document.getElementById('repeatBlurStyleMenu'),
+      lblRepeatBlurTitle: document.getElementById('lblRepeatBlurTitle'),
       btnRepeatSpeed: document.getElementById('btnRepeatSpeed'),
       repeatSpeedLabel: document.getElementById('repeatSpeedLabel'),
       repeatSpeedMenu: document.getElementById('repeatSpeedMenu'),
       repeatSpeedSlider: document.getElementById('repeatSpeedSlider'),
       repeatSpeedMenuVal: document.getElementById('repeatSpeedMenuVal'),
-      quickRepeatRounds: document.getElementById('quickRepeatRounds'),
-      quickRepeatBlurStyle: document.getElementById('quickRepeatBlurStyle'),
       btnQuickRepeatAutoListen: document.getElementById('btnQuickRepeatAutoListen'),
+      btnPauseHint: document.getElementById('btnPauseHint'),
+      pauseHintLabel: document.getElementById('pauseHintLabel'),
+      pauseHintMenu: document.getElementById('pauseHintMenu'),
+      lblPauseHintTitle: document.getElementById('lblPauseHintTitle'),
       arabicSttLangSelect: document.getElementById('arabicSttLangSelect'),
       tabListen: document.getElementById('tabListen'),
       tabRepeat: document.getElementById('tabRepeat'),
@@ -1572,7 +1635,6 @@
       btnReciteVisible: document.getElementById('btnReciteVisible'),
       btnReciteInitials: document.getElementById('btnReciteInitials'),
       btnReciteBlur: document.getElementById('btnReciteBlur'),
-      pauseSelect: document.getElementById('pauseSelect'),
       hintModeSelect: document.getElementById('hintModeSelect'),
       strictnessSelect: document.getElementById('strictnessSelect'),
       statusDot: document.getElementById('statusDot'),
@@ -1676,6 +1738,7 @@
         setRepeatStatus('bg-slate-300', L.repeatStatusReady);
       }
       updateRepeatHeaderBadges();
+      if (typeof renderToolbarPopovers === 'function') renderToolbarPopovers();
     }
 
     // ==================== PREFERENCES ====================
@@ -1691,6 +1754,7 @@
           maskMode: state.maskMode,
           reciteMaskMode: state.reciteMaskMode,
           segmentRepeatCount: state.segmentRepeatCount,
+          wholeRepeatCount: state.wholeRepeatCount,
           repeatMaxRounds: state.repeatMaxRounds,
           repeatBlurStyle: state.repeatBlurStyle,
           repeatAutoListen: state.repeatAutoListen
@@ -1712,7 +1776,6 @@
         }
         if (typeof p.pauseSeconds === 'number') {
           state.pauseSeconds = p.pauseSeconds;
-          if (el.pauseSelect) el.pauseSelect.value = String(p.pauseSeconds);
         }
         if (p.hintMode) {
           state.hintMode = p.hintMode;
@@ -1738,14 +1801,15 @@
         } else if (p.loopSegment === true) {
           state.segmentRepeatCount = 'inf';
         }
-        if (typeof updateSegRepeatPills === 'function') updateSegRepeatPills();
+        if (p.wholeRepeatCount === 'inf' || (typeof p.wholeRepeatCount === 'number' && p.wholeRepeatCount >= 1)) {
+          state.wholeRepeatCount = p.wholeRepeatCount;
+        }
+        if (typeof updateListenLoopUI === 'function') updateListenLoopUI();
         if (typeof p.repeatMaxRounds === 'number' && p.repeatMaxRounds >= 2) {
           state.repeatMaxRounds = p.repeatMaxRounds;
-          if (el.quickRepeatRounds) el.quickRepeatRounds.value = String(p.repeatMaxRounds);
         }
         if (p.repeatBlurStyle) {
           state.repeatBlurStyle = p.repeatBlurStyle;
-          if (el.quickRepeatBlurStyle) el.quickRepeatBlurStyle.value = p.repeatBlurStyle;
         }
         if (typeof p.repeatAutoListen === 'boolean') {
           state.repeatAutoListen = p.repeatAutoListen;
@@ -1757,6 +1821,7 @@
         if (rw) state.relaxedWords = JSON.parse(rw) || {};
       } catch (e) {}
       if (typeof updateQuickSpeedUI === 'function') updateQuickSpeedUI();
+      if (typeof renderToolbarPopovers === 'function') renderToolbarPopovers();
     }
 
     // ==================== DRAWER ====================
@@ -2176,8 +2241,8 @@
         const active = btn.dataset.libLang === state.libraryLangFilter;
         btn.setAttribute('aria-selected', String(active));
         btn.className = active
-          ? 'lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm active:scale-95 transition'
-          : 'lib-lang-tab min-h-[40px] px-2 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 active:scale-95 transition';
+          ? 'lib-lang-tab min-h-[32px] px-2 py-1 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-2xs active:scale-95 transition'
+          : 'lib-lang-tab min-h-[32px] px-2 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 active:scale-95 transition';
       });
     }
 
@@ -2441,13 +2506,14 @@
       return `Lecture : vers ${n} / ${total}`;
     }
 
-    function playSegment(idx, isRepeatPass = false) {
+    function playSegment(idx, isRepeatPass = false, isWholePass = false) {
       const pack = state.pack;
       if (!pack || !pack.segments[idx]) {
         stopAudio();
         return;
       }
       if (!isRepeatPass) state.segmentRepeatDone = 0;
+      if (!isRepeatPass && !isWholePass) state.wholeRepeatDone = 0;
       const reqId = ++playRequestSeq;
       clearTimeout(state.segmentPauseTimer);
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -2465,7 +2531,7 @@
         const targetReps = state.segmentRepeatCount;
         if (targetReps === 'inf') {
           state.segmentPauseTimer = setTimeout(() => {
-            if (reqId === playRequestSeq) playSegment(idx, true);
+            if (reqId === playRequestSeq) playSegment(idx, true, true);
           }, getTonePauseMs());
           return;
         }
@@ -2473,13 +2539,24 @@
         state.segmentRepeatDone = (state.segmentRepeatDone || 0) + 1;
         if (state.segmentRepeatDone < numericTarget) {
           state.segmentPauseTimer = setTimeout(() => {
-            if (reqId === playRequestSeq) playSegment(idx, true);
+            if (reqId === playRequestSeq) playSegment(idx, true, true);
           }, getTonePauseMs());
         } else if (state.playingAll && idx + 1 < pack.segments.length) {
           state.segmentRepeatDone = 0;
           state.segmentPauseTimer = setTimeout(() => {
-            if (reqId === playRequestSeq) playSegment(idx + 1, false);
+            if (reqId === playRequestSeq) playSegment(idx + 1, false, true);
           }, getTonePauseMs());
+        } else if (state.playingAll && state.wholeRepeatCount === 'inf') {
+          state.segmentRepeatDone = 0;
+          state.segmentPauseTimer = setTimeout(() => {
+            if (reqId === playRequestSeq) playSegment(0, false, true);
+          }, getTonePauseMs() + 250);
+        } else if (state.playingAll && (state.wholeRepeatDone + 1) < Math.max(1, Number(state.wholeRepeatCount) || 1)) {
+          state.segmentRepeatDone = 0;
+          state.wholeRepeatDone++;
+          state.segmentPauseTimer = setTimeout(() => {
+            if (reqId === playRequestSeq) playSegment(0, false, true);
+          }, getTonePauseMs() + 250);
         } else {
           stopAudio();
         }
@@ -2506,7 +2583,7 @@
 
       const audioSrc = getSegmentAudioSrc(seg);
       if (seg.optional && !audioSrc && state.playingAll && idx + 1 < pack.segments.length) {
-        playSegment(idx + 1, false);
+        playSegment(idx + 1, false, true);
         return;
       }
       if (audioSrc) {
@@ -2537,6 +2614,7 @@
       clearTimeout(state.segmentPauseTimer);
       state.playingAll = false;
       state.segmentRepeatDone = 0;
+      state.wholeRepeatDone = 0;
       state.repeatPlayingAudio = false;
       state.activeSegmentIdx = -1;
       state.audioEl.pause();
@@ -3570,14 +3648,101 @@
       }
     }
 
-    function updateSegRepeatPills() {
-      const curr = String(state.segmentRepeatCount);
+    const TOOLBAR_CHECK_SVG = '<svg class="w-3.5 h-3.5 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+    function updateListenLoopUI() {
+      const lineCurr = String(state.segmentRepeatCount);
+      const wholeCurr = String(state.wholeRepeatCount);
       document.querySelectorAll('.seg-repeat-pill').forEach((btn) => {
-        const active = btn.dataset.segRepeat === curr;
+        const active = btn.dataset.segRepeat === lineCurr;
         btn.setAttribute('aria-pressed', String(active));
         btn.className = active
-          ? 'seg-repeat-pill min-w-[34px] min-h-[30px] px-2 rounded-lg text-[11px] font-bold bg-white text-indigo-700 shadow-2xs transition active:scale-95'
-          : 'seg-repeat-pill min-w-[34px] min-h-[30px] px-2 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition active:scale-95';
+          ? 'seg-repeat-pill min-h-[28px] rounded-lg text-[11px] font-bold bg-white text-indigo-700 shadow-2xs transition active:scale-95'
+          : 'seg-repeat-pill min-h-[28px] rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition active:scale-95';
+      });
+      document.querySelectorAll('.whole-repeat-pill').forEach((btn) => {
+        const active = btn.dataset.wholeRepeat === wholeCurr;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = active
+          ? 'whole-repeat-pill min-h-[28px] rounded-lg text-[11px] font-bold bg-white text-indigo-700 shadow-2xs transition active:scale-95'
+          : 'whole-repeat-pill min-h-[28px] rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition active:scale-95';
+      });
+      const anyActive = lineCurr !== '1' || wholeCurr !== '1';
+      if (el.btnListenLoop) {
+        el.btnListenLoop.className = anyActive
+          ? 'min-h-[32px] px-2 rounded-xl bg-indigo-600 text-white active:scale-95 flex items-center justify-center gap-1 transition shadow-2xs'
+          : 'min-h-[32px] px-2 rounded-xl bg-slate-100/90 hover:bg-slate-200/80 text-slate-700 active:scale-95 flex items-center justify-center gap-1 transition';
+      }
+      if (el.listenLoopBadge) {
+        if (!anyActive) {
+          el.listenLoopBadge.classList.add('hidden');
+        } else {
+          const parts = [];
+          if (lineCurr !== '1') parts.push(lineCurr === 'inf' ? '∞' : `${lineCurr}×`);
+          if (wholeCurr !== '1') parts.push(wholeCurr === 'inf' ? 'T∞' : `T${wholeCurr}`);
+          el.listenLoopBadge.textContent = parts.join('·');
+          el.listenLoopBadge.classList.remove('hidden');
+        }
+      }
+    }
+
+    function renderToolbarPopovers() {
+      const lang = state.uiLang || 'fr';
+      const rtl = lang === 'ar';
+
+      // Listen Loop Drawer labels
+      if (el.lblLoopLine) el.lblLoopLine.textContent = rtl ? 'تكرار كل سطر' : (lang === 'en' ? 'Repeat each line' : 'Répéter chaque ligne');
+      if (el.lblLoopWhole) el.lblLoopWhole.textContent = rtl ? 'تكرار النص كامل' : (lang === 'en' ? 'Repeat whole text' : 'Répéter le texte entier');
+      if (el.listenLoopMenu) el.listenLoopMenu.dir = rtl ? 'rtl' : 'ltr';
+      updateListenLoopUI();
+
+      // Repeat Rounds Popover
+      if (el.lblRepeatRoundsTitle) el.lblRepeatRoundsTitle.textContent = rtl ? 'عدد الجولات' : (lang === 'en' ? 'Rounds' : 'Tours');
+      if (el.repeatRoundsMenu) el.repeatRoundsMenu.dir = rtl ? 'rtl' : 'ltr';
+      document.querySelectorAll('.repeat-round-opt').forEach((btn) => {
+        const val = Number(btn.dataset.repeatRounds);
+        const active = val === Number(state.repeatMaxRounds);
+        const label = rtl ? `${val} جولات` : (lang === 'en' ? `${val} rounds` : `${val} tours`);
+        btn.className = active
+          ? 'repeat-round-opt w-full px-2.5 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 flex items-center justify-between transition'
+          : 'repeat-round-opt w-full px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition';
+        btn.innerHTML = `<span>${label}</span>${active ? TOOLBAR_CHECK_SVG : ''}`;
+      });
+
+      // Repeat Blur Style Popover
+      if (el.lblRepeatBlurTitle) el.lblRepeatBlurTitle.textContent = rtl ? 'نوع الإخفاء' : (lang === 'en' ? 'Blur style' : 'Style de flou');
+      if (el.repeatBlurStyleMenu) el.repeatBlurStyleMenu.dir = rtl ? 'rtl' : 'ltr';
+      document.querySelectorAll('.repeat-blur-opt').forEach((btn) => {
+        const st = btn.dataset.blurStyle;
+        const active = st === state.repeatBlurStyle;
+        const label = st === 'words'
+          ? (rtl ? 'إخفاء الكلمات' : (lang === 'en' ? 'Hidden words' : 'Mots masqués'))
+          : (rtl ? 'ضبابية تدريجية' : (lang === 'en' ? 'Gradual blur' : 'Flou progressif'));
+        btn.className = active
+          ? 'repeat-blur-opt w-full px-2.5 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 flex items-center justify-between transition'
+          : 'repeat-blur-opt w-full px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition';
+        btn.innerHTML = `<span>${label}</span>${active ? TOOLBAR_CHECK_SVG : ''}`;
+      });
+
+      // Recite Pause/Hint Custom Dropdown Popover (localized AR / FR / EN)
+      if (el.lblPauseHintTitle) el.lblPauseHintTitle.textContent = rtl ? 'مهلة التلميح التلقائي' : (lang === 'en' ? 'Auto-hint delay' : 'Indice silencieux');
+      if (el.pauseHintMenu) el.pauseHintMenu.dir = rtl ? 'rtl' : 'ltr';
+      if (el.pauseHintLabel) {
+        const ps = Number(state.pauseSeconds);
+        el.pauseHintLabel.textContent = ps === 0
+          ? (rtl ? 'إيقاف' : (lang === 'en' ? 'Off' : 'Off'))
+          : (rtl ? `${ps} ث` : `${ps}s`);
+      }
+      document.querySelectorAll('.pause-hint-opt').forEach((btn) => {
+        const val = parseFloat(btn.dataset.pauseVal);
+        const active = Math.abs(val - Number(state.pauseSeconds)) < 0.01;
+        const label = val === 0
+          ? (rtl ? 'بدون تلميح' : (lang === 'en' ? 'No auto-hint' : 'Sans indice'))
+          : (rtl ? `تلميح ${val} ث` : (lang === 'en' ? `Hint after ${val}s` : `Indice ${val} s`));
+        btn.className = active
+          ? 'pause-hint-opt w-full px-2.5 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 flex items-center justify-between transition'
+          : 'pause-hint-opt w-full px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between transition';
+        btn.innerHTML = `<span>${label}</span>${active ? TOOLBAR_CHECK_SVG : ''}`;
       });
     }
 
@@ -3586,15 +3751,15 @@
       if (!btn) return;
       btn.setAttribute('aria-pressed', String(state.repeatAutoListen));
       btn.className = state.repeatAutoListen
-        ? 'min-h-[34px] px-2.5 py-1 rounded-xl border border-indigo-600 bg-indigo-600 text-white text-[11px] font-semibold flex items-center gap-1.5 transition active:scale-95 shadow-2xs'
-        : 'min-h-[34px] px-2.5 py-1 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900 text-[11px] font-semibold flex items-center gap-1.5 transition active:scale-95';
+        ? 'w-8 h-8 rounded-xl border border-indigo-600 bg-indigo-600 text-white active:scale-95 flex items-center justify-center transition shadow-2xs'
+        : 'w-8 h-8 rounded-xl border border-slate-200/80 bg-slate-100/90 text-slate-600 hover:text-slate-900 active:scale-95 flex items-center justify-center transition';
     }
 
     function updateReciteMaskButtons() {
       document.querySelectorAll('.recite-mask-btn').forEach((b) => {
         b.className = b.dataset.reciteMask === state.reciteMaskMode
-          ? 'recite-mask-btn w-9 h-9 rounded-lg flex items-center justify-center bg-white text-indigo-700 shadow-sm active:scale-95 transition'
-          : 'recite-mask-btn w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-900 active:scale-95 transition';
+          ? 'recite-mask-btn w-7 h-7 rounded-md flex items-center justify-center bg-white text-indigo-700 shadow-2xs active:scale-95 transition'
+          : 'recite-mask-btn w-7 h-7 rounded-md flex items-center justify-center text-slate-500 hover:text-slate-900 active:scale-95 transition';
       });
     }
 
@@ -3614,10 +3779,20 @@
         const val = btn.dataset.segRepeat;
         state.segmentRepeatCount = val === 'inf' ? 'inf' : (parseInt(val, 10) || 1);
         state.segmentRepeatDone = 0;
-        updateSegRepeatPills();
+        updateListenLoopUI();
         if (state.activeSegmentIdx !== -1 && state.pack) {
           setListenStatus('bg-indigo-500', getListenPlayingMessage(state.activeSegmentIdx, state.pack.segments.length, 1, state.segmentRepeatCount));
         }
+        savePrefs();
+      });
+    });
+
+    document.querySelectorAll('.whole-repeat-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.wholeRepeat;
+        state.wholeRepeatCount = val === 'inf' ? 'inf' : (parseInt(val, 10) || 1);
+        state.wholeRepeatDone = 0;
+        updateListenLoopUI();
         savePrefs();
       });
     });
@@ -3646,17 +3821,17 @@
 
     function setRepeatMaxRounds(val) {
       state.repeatMaxRounds = parseInt(val, 10) || 10;
-      if (el.quickRepeatRounds) el.quickRepeatRounds.value = String(state.repeatMaxRounds);
       if (state.repeatRound > state.repeatMaxRounds) state.repeatRound = state.repeatMaxRounds;
       updateRepeatHeaderBadges();
       renderRepeatBoard();
+      renderToolbarPopovers();
       savePrefs();
     }
 
     function setRepeatBlurStyle(val) {
       state.repeatBlurStyle = val === 'words' ? 'words' : 'gradual';
-      if (el.quickRepeatBlurStyle) el.quickRepeatBlurStyle.value = state.repeatBlurStyle;
       renderRepeatBoard();
+      renderToolbarPopovers();
       savePrefs();
     }
 
@@ -3666,8 +3841,27 @@
       savePrefs();
     }
 
-    if (el.quickRepeatRounds) el.quickRepeatRounds.addEventListener('change', (e) => setRepeatMaxRounds(e.target.value));
-    if (el.quickRepeatBlurStyle) el.quickRepeatBlurStyle.addEventListener('change', (e) => setRepeatBlurStyle(e.target.value));
+    document.querySelectorAll('.repeat-round-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setRepeatMaxRounds(btn.dataset.repeatRounds);
+        hideQuickSpeedMenu();
+      });
+    });
+    document.querySelectorAll('.repeat-blur-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setRepeatBlurStyle(btn.dataset.blurStyle);
+        hideQuickSpeedMenu();
+      });
+    });
+    document.querySelectorAll('.pause-hint-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.pauseSeconds = parseFloat(btn.dataset.pauseVal);
+        state.lastProgressTs = Date.now();
+        renderToolbarPopovers();
+        savePrefs();
+        hideQuickSpeedMenu();
+      });
+    });
     if (el.btnQuickRepeatAutoListen) el.btnQuickRepeatAutoListen.addEventListener('click', toggleRepeatAutoListen);
     if (el.arabicSttLangSelect) {
       el.arabicSttLangSelect.addEventListener('change', (e) => {
@@ -3753,10 +3947,33 @@
         clearTimeout(quickSpeedCloseTimer);
         quickSpeedCloseTimer = null;
       }
-      if (el.quickSpeedMenu) el.quickSpeedMenu.classList.add('hidden');
-      if (el.btnQuickSpeed) el.btnQuickSpeed.setAttribute('aria-expanded', 'false');
-      if (el.repeatSpeedMenu) el.repeatSpeedMenu.classList.add('hidden');
-      if (el.btnRepeatSpeed) el.btnRepeatSpeed.setAttribute('aria-expanded', 'false');
+      const pairs = [
+        [el.listenLoopMenu, el.btnListenLoop],
+        [el.quickSpeedMenu, el.btnQuickSpeed],
+        [el.repeatRoundsMenu, el.btnRepeatRounds],
+        [el.repeatBlurStyleMenu, el.btnRepeatBlurStyle],
+        [el.repeatSpeedMenu, el.btnRepeatSpeed],
+        [el.pauseHintMenu, el.btnPauseHint]
+      ];
+      pairs.forEach(([menu, btn]) => {
+        if (menu) menu.classList.add('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    function bindSimplePopover(btn, menu, onOpen) {
+      if (!btn || !menu) return;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = menu.classList.contains('hidden');
+        hideQuickSpeedMenu();
+        if (willOpen) {
+          if (onOpen) onOpen();
+          menu.classList.remove('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+      menu.addEventListener('click', (e) => e.stopPropagation());
     }
 
     function setPlaybackSpeed(spd, persist = true) {
@@ -3772,69 +3989,30 @@
       }
     }
 
-    if (el.btnQuickSpeed && el.quickSpeedMenu) {
-      el.btnQuickSpeed.addEventListener('click', (e) => {
-        e.stopPropagation();
+    bindSimplePopover(el.btnListenLoop, el.listenLoopMenu, updateListenLoopUI);
+    bindSimplePopover(el.btnQuickSpeed, el.quickSpeedMenu, updateQuickSpeedUI);
+    bindSimplePopover(el.btnRepeatRounds, el.repeatRoundsMenu, renderToolbarPopovers);
+    bindSimplePopover(el.btnRepeatBlurStyle, el.repeatBlurStyleMenu, renderToolbarPopovers);
+    bindSimplePopover(el.btnRepeatSpeed, el.repeatSpeedMenu, updateQuickSpeedUI);
+    bindSimplePopover(el.btnPauseHint, el.pauseHintMenu, renderToolbarPopovers);
+
+    [el.quickSpeedSlider, el.repeatSpeedSlider].forEach((slider) => {
+      if (!slider) return;
+      slider.addEventListener('input', (e) => {
         if (quickSpeedCloseTimer) {
           clearTimeout(quickSpeedCloseTimer);
           quickSpeedCloseTimer = null;
         }
-        const willOpen = el.quickSpeedMenu.classList.contains('hidden');
-        updateQuickSpeedUI();
-        el.quickSpeedMenu.classList.toggle('hidden', !willOpen);
-        el.btnQuickSpeed.setAttribute('aria-expanded', String(willOpen));
+        setPlaybackSpeed(e.target.value, false);
       });
-      if (el.quickSpeedSlider) {
-        el.quickSpeedSlider.addEventListener('input', (e) => {
-          if (quickSpeedCloseTimer) {
-            clearTimeout(quickSpeedCloseTimer);
-            quickSpeedCloseTimer = null;
-          }
-          setPlaybackSpeed(e.target.value, false);
-        });
-        el.quickSpeedSlider.addEventListener('change', (e) => {
-          setPlaybackSpeed(e.target.value, true);
-          quickSpeedCloseTimer = setTimeout(hideQuickSpeedMenu, 220);
-        });
-      }
-      el.quickSpeedMenu.addEventListener('click', (e) => {
-        e.stopPropagation();
+      slider.addEventListener('change', (e) => {
+        setPlaybackSpeed(e.target.value, true);
+        quickSpeedCloseTimer = setTimeout(hideQuickSpeedMenu, 220);
       });
-    }
+    });
 
-    if (el.btnRepeatSpeed && el.repeatSpeedMenu) {
-      el.btnRepeatSpeed.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const willOpen = el.repeatSpeedMenu.classList.contains('hidden');
-        hideQuickSpeedMenu();
-        if (willOpen) {
-          updateQuickSpeedUI();
-          el.repeatSpeedMenu.classList.remove('hidden');
-          el.btnRepeatSpeed.setAttribute('aria-expanded', 'true');
-        }
-      });
-      if (el.repeatSpeedSlider) {
-        el.repeatSpeedSlider.addEventListener('input', (e) => {
-          if (quickSpeedCloseTimer) {
-            clearTimeout(quickSpeedCloseTimer);
-            quickSpeedCloseTimer = null;
-          }
-          setPlaybackSpeed(e.target.value, false);
-        });
-        el.repeatSpeedSlider.addEventListener('change', (e) => {
-          setPlaybackSpeed(e.target.value, true);
-          quickSpeedCloseTimer = setTimeout(hideQuickSpeedMenu, 220);
-        });
-      }
-      el.repeatSpeedMenu.addEventListener('click', (e) => e.stopPropagation());
-    }
-
-    document.addEventListener('click', (e) => {
-      const inListenSpeed = (el.quickSpeedMenu && el.quickSpeedMenu.contains(e.target)) || (el.btnQuickSpeed && el.btnQuickSpeed.contains(e.target));
-      const inRepeatSpeed = (el.repeatSpeedMenu && el.repeatSpeedMenu.contains(e.target)) || (el.btnRepeatSpeed && el.btnRepeatSpeed.contains(e.target));
-      if (!inListenSpeed && !inRepeatSpeed) {
-        hideQuickSpeedMenu();
-      }
+    document.addEventListener('click', () => {
+      hideQuickSpeedMenu();
     });
 
     el.btnOpenSettings.addEventListener('click', openSettings);
@@ -3886,12 +4064,6 @@
     });
 
     el.btnResetRecite.addEventListener('click', resetRecitation);
-
-    el.pauseSelect.addEventListener('change', (e) => {
-      state.pauseSeconds = parseFloat(e.target.value);
-      state.lastProgressTs = Date.now();
-      savePrefs();
-    });
 
     el.hintModeSelect.addEventListener('change', (e) => {
       state.hintMode = e.target.value;

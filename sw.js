@@ -1,4 +1,4 @@
-const CACHE_NAME = 'reciteplayer-v16';
+const CACHE_NAME = 'reciteplayer-v17';
 const CORE_ASSETS = ['./', './index.html', './supabase-config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
