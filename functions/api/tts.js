@@ -16,10 +16,14 @@ export const VOICE_CATALOG = {
     { id: 'fr-FR-VivienneMultilingualNeural', label: 'Vivienne (FR · Naturelle)', lang: 'fr-FR' }
   ],
   ar: [
+    { id: 'ar-JO-TaimNeural', label: 'Taim (AR · Homme, Fusha naturel)', lang: 'ar-JO' },
     { id: 'ar-SA-HamedNeural', label: 'Hamed (AR · Homme, Fusha clair)', lang: 'ar-SA' },
+    { id: 'ar-AE-HamdanNeural', label: 'Hamdan (AR · Homme, Golfe Fusha)', lang: 'ar-AE' },
+    { id: 'ar-EG-ShakirNeural', label: 'Shakir (AR · Homme, posé)', lang: 'ar-EG' },
     { id: 'ar-SA-ZariyahNeural', label: 'Zariyah (AR · Femme, Fusha)', lang: 'ar-SA' },
+    { id: 'ar-AE-FatimaNeural', label: 'Fatima (AR · Femme, Fusha)', lang: 'ar-AE' },
+    { id: 'ar-JO-SanaNeural', label: 'Sana (AR · Femme, douce)', lang: 'ar-JO' },
     { id: 'ar-MA-JamalNeural', label: 'Jamal (AR · Homme, Maroc)', lang: 'ar-MA' },
-    { id: 'ar-MA-MounaNeural', label: 'Mouna (AR · Femme, Maroc)', lang: 'ar-MA' },
     { id: 'ar-EG-SalmaNeural', label: 'Salma (AR · Femme, expressive)', lang: 'ar-EG' }
   ],
   en: [
